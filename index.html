@@ -349,9 +349,11 @@
         }
         .cl.c-pstar b { color: var(--accent); font-weight: 600; }
         .cl.c-rev-max { color: var(--muted); }
+        .cl.c-mar-max { color: var(--accent); }
+        .cl { text-shadow: 0 0 3px var(--bg), 0 0 8px var(--bg), 0 0 14px var(--bg); }
         @media (max-width: 640px) {
             .cl { font-size: 0.6rem; }
-            .cl.c-demand, .cl.c-axis { display: none; }
+            .cl.c-demand, .cl.c-axis, .cl.c-revenue, .cl.c-margin { display: none; }
             .cl.c-rev-max { margin-left: -12px; }
         }
         #signal {
@@ -2229,13 +2231,18 @@
         const small = innerWidth < 820;
         const PER = small ? 200 : 360;
         const OC = P(0.5, 0.48);
+        // the whole chart lives in a group centred between the palms so it can grow out of the hands
+        const chartGroup = new THREE.Group();
+        chartGroup.position.copy(OC);
+        scene.add(chartGroup);
+        const L = v => v.sub(OC);
         const strokes = [];
         curves.forEach((c, ci) => {
             for (let i = 0; i < PER; i++) {
                 const u = c.from + (1 - c.from) * (i / (PER - 1));
                 const big = rand() < 0.12;
                 strokes.push({ ci, u, k: (u - c.from) / (1 - c.from),
-                    tgt: P(u, c.f(u)).add(V(0, (rand() - 0.5) * 0.004, (rand() - 0.5) * 0.008)),
+                    tgt: L(P(u, c.f(u))).add(V(0, (rand() - 0.5) * 0.004, (rand() - 0.5) * 0.008)),
                     spread: V((rand() - 0.5) * 0.025, (rand() - 0.5) * 0.025, (rand() - 0.5) * 0.025),
                     ph: rand() * 6.283, w: (0.25 + rand() * 0.35) * (rand() < 0.8 ? 1 : -1), tilt: rand() * 6.283,
                     rx: 0.1 + rand() * 0.2, ry: 0.05 + rand() * 0.11,
@@ -2243,6 +2250,7 @@
             }
         });
         const strokePts = makePoints(strokes.length);
+        chartGroup.add(strokePts);
         const DUST = small ? 220 : 460;
         const dust = Array.from({ length: DUST }, () => ({ home: V((rand() - 0.5) * 1.6, 0.1 + rand() * 0.8, (rand() - 0.5) * 0.6), side: rand() < 0.5 ? 0 : 1, ph: rand() * 6.28, delay: rand() * 0.9 }));
         const dustPts = makePoints(DUST);
@@ -2252,14 +2260,14 @@
 
         // axes + guides
         const lineMat = new THREE.LineBasicMaterial({ transparent: true, opacity: 0 });
-        const axes = new THREE.Line(new THREE.BufferGeometry().setFromPoints([P(0, 1.08), P(0, 0), P(1.04, 0)]), lineMat);
-        scene.add(axes);
+        const axes = new THREE.Line(new THREE.BufferGeometry().setFromPoints([P(0, 1.08), P(0, 0), P(1.04, 0)].map(L)), lineMat);
+        chartGroup.add(axes);
         const guideMat = new THREE.LineDashedMaterial({ dashSize: 0.006, gapSize: 0.005, transparent: true, opacity: 0 });
-        const guide = new THREE.Line(new THREE.BufferGeometry().setFromPoints([P(uMar, 0), P(uMar, mar(uMar) * scaleR)]), guideMat);
-        guide.computeLineDistances(); scene.add(guide);
+        const guide = new THREE.Line(new THREE.BufferGeometry().setFromPoints([P(uMar, 0), P(uMar, mar(uMar) * scaleR)].map(L)), guideMat);
+        guide.computeLineDistances(); chartGroup.add(guide);
         const guideMat2 = new THREE.LineDashedMaterial({ dashSize: 0.004, gapSize: 0.006, transparent: true, opacity: 0 });
-        const guide2 = new THREE.Line(new THREE.BufferGeometry().setFromPoints([P(uRev, 0), P(uRev, rev(uRev) * scaleR)]), guideMat2);
-        guide2.computeLineDistances(); scene.add(guide2);
+        const guide2 = new THREE.Line(new THREE.BufferGeometry().setFromPoints([P(uRev, 0), P(uRev, rev(uRev) * scaleR)].map(L)), guideMat2);
+        guide2.computeLineDistances(); chartGroup.add(guide2);
 
         const glowTex = (() => {
             const c = document.createElement('canvas'); c.width = c.height = 128;
@@ -2268,9 +2276,10 @@
             g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c);
         })();
         const sprite = () => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); scene.add(s); return s; };
-        const orbMar = sprite(); orbMar.position.copy(P(uMar, mar(uMar) * scaleR));
-        const orbRev = sprite(); orbRev.position.copy(P(uRev, rev(uRev) * scaleR));
+        const orbMar = sprite(); orbMar.position.copy(L(P(uMar, mar(uMar) * scaleR)));
+        const orbRev = sprite(); orbRev.position.copy(L(P(uRev, rev(uRev) * scaleR)));
         const pens = curves.map(() => sprite());
+        [orbMar, orbRev, ...pens].forEach(o => chartGroup.add(o));
 
         /* ----- HTML labels ----- */
         const labelLayer = document.querySelector('.chart-labels');
@@ -2280,7 +2289,7 @@
             { el: mk('c-revenue', 'Revenue'), at: () => P(0.86, rev(0.86) * scaleR), dx: -20, dy: -24, show: t => clamp((t - T0 - 1.2) / 0.4) },
             { el: mk('c-margin', 'Margin'), at: () => P(0.88, mar(0.88) * scaleR), dx: -20, dy: 8, show: t => clamp((t - T0 - 1.7) / 0.4) },
             { el: mk('c-rev-max', 'Max revenue'), at: () => P(uRev, rev(uRev) * scaleR), dx: -46, dy: -30, show: t => clamp((t - T0 - 2.1) / 0.4) },
-            { el: mk('c-pstar', '<b>p*</b> Max margin'), at: () => P(uMar, mar(uMar) * scaleR), dx: -40, dy: 14, show: t => clamp((t - T0 - 2.25) / 0.4) },
+            { el: mk('c-mar-max', 'Max margin'), at: () => P(uMar, mar(uMar) * scaleR), dx: 8, dy: -26, show: t => clamp((t - T0 - 2.25) / 0.4) },
             { el: mk('c-axis', 'Price →'), at: () => P(1.04, 0), dx: -58, dy: 8, show: t => clamp((t - T0 + 0.4) / 0.4) },
         ];
 
@@ -2363,29 +2372,22 @@
             camera.lookAt(0, 0.43, 0);
 
             // gesture timeline: hands rise, open, then sweep with the pen
-            const raise = easeIO(clamp((t - 0.15) / 0.75));
-            const open = easeIO(clamp((t - 0.85) / 0.9));
+            const raise = 1 - Math.cos(clamp((t - 0.15) / 0.7) * Math.PI / 2);   // accelerates into the open, no pause
+            const open = ease(clamp((t - 0.85) / 1.0));
             const draw = c => clamp((t - T0 - curves[c].delay) / 0.9);
             const penU = [0, 1, 2].map(c => curves[c].from + (1 - curves[c].from) * draw(c));
             const active = penU.findIndex((u, c) => draw(c) > 0 && draw(c) < 1);
             const breath = Math.sin(tt * 1.1);
             torso.scale.set(1 + breath * 0.006, 1 + breath * 0.004, 0.62 + breath * 0.004);
-            const gazeX = active >= 0 ? (penU[active] - 0.5) * 0.5 : Math.sin(tt * 0.4) * 0.08;
+            const gazeX = Math.sin(tt * 0.4) * 0.08 + (draw(0) > 0 && draw(2) < 1 ? (Math.min(1, (t - T0) / 2.2) - 0.5) * 0.35 * Math.sin(Math.PI * clamp((t - T0) / 2.2)) : 0);
             head.rotation.set(0.16 * open + (1 - open) * raise * 0.2, gazeX, -gazeX * 0.08);
 
             arms.forEach((a, k) => {
                 const A = pose(a.s, 'rest'), B = pose(a.s, 'closed'), Cp = pose(a.s, 'open');
                 const p = open > 0 ? mixPose(B, Cp, open) : mixPose(A, B, raise);
-                if (live && open > 0.9) {
-                    const w = tt * 1.6 + a.s;
-                    p.T.add(tmpV.set(Math.cos(w) * 0.008 * a.s, Math.sin(w * 1.3) * 0.008, 0));
-                    // the hand on the pen's side reaches toward it
-                    if (active >= 0) {
-                        const near = (a.s > 0) === (penU[active] >= 0.5) ? 1 : 0.25;
-                        const tgt = P(penU[active], curves[active].f(penU[active]));
-                        p.T.lerp(tmpV.set(tgt.x + a.s * 0.12, tgt.y - 0.04, 0.27), 0.22 * near);
-                    }
-                }
+                const hover = clamp((open - 0.5) / 0.5);            // idle float fades in instead of switching on
+                const w = tt * 1.2 + a.s;
+                p.T.add(tmpV.set(Math.cos(w) * 0.007 * a.s * hover, Math.sin(w * 1.3) * 0.007 * hover, 0));
                 p.T.y += breath * 0.003;
                 solveArm(a, p.T, p.fd, p.pn);
                 setHand(a, p.curl, p.spread, p.th, tt);
@@ -2400,6 +2402,11 @@
                 a.glow.intensity = rv * (theme.light ? 0.15 : 0.35);
             });
             fig.updateMatrixWorld(true);
+            // the chart is born small between the palms and swells as the arms open
+            const grow = live ? ease(clamp((t - 0.8) / 1.3)) : 1;
+            chartGroup.scale.setScalar(0.06 + 0.94 * grow);
+            chartGroup.rotation.set((1 - grow) * 0.5, (1 - grow) * 1.1, (1 - grow) * -0.35);
+            chartGroup.updateMatrixWorld(true);
             arms.forEach((a, k) => a.wrist.localToWorld(emits[k].set(0, -0.06, 0.05)));
             const emitFor = s => emits[s === 0 ? (arms[0].s < 0 ? 0 : 1) : (arms[0].s < 0 ? 1 : 0)];
 
@@ -2424,8 +2431,8 @@
                 const dc = draw(s.ci);
                 const f = live ? clamp((t - T0 - curves[s.ci].delay - s.k * 0.9) / 0.6) : 1;
                 const ang = s.ph + tt * s.w;
-                const ox = OC.x + Math.cos(ang) * s.rx, oy = OC.y + Math.sin(ang) * s.ry + Math.sin(ang * 2 + s.ph) * 0.01;
-                const oz = OC.z + Math.sin(ang + s.tilt) * 0.09;
+                const ox = Math.cos(ang) * s.rx, oy = Math.sin(ang) * s.ry + Math.sin(ang * 2 + s.ph) * 0.01;
+                const oz = Math.sin(ang + s.tilt) * 0.09;
                 const k = ease(f), a1 = 1 - k;
                 // swing in on a curl so orbs spiral onto the line instead of sliding
                 const sw = Math.sin(k * Math.PI) * 0.05;
@@ -2436,13 +2443,13 @@
                 const hd = (tt * 0.22 + s.ci * 0.33) % 1.4;
                 const hl = live && dc >= 1 ? Math.max(0, 1 - Math.abs(s.k - hd) * 14) : 0;
                 sp.setXYZ(i, lerp(x, s.tgt.x + s.spread.x * 10, mix), lerp(y, s.tgt.y + s.spread.y * 10, mix), z);
-                ss.setX(i, s.size * (1 + 0.35 * (1 - k)) + hl * 2.4);
+                ss.setX(i, (s.size * (1 + 0.35 * (1 - k)) + hl * 2.4) * (0.35 + 0.65 * grow));
                 sa.setX(i, (f > 0 ? 1 : 0.55 * swarm) * s.a * (1 - mix) * (live || f > 0 ? 1 : 0));
             });
             sp.needsUpdate = ss.needsUpdate = sa.needsUpdate = true;
             pens.forEach((p, c) => {
                 const on = draw(c) > 0 && draw(c) < 1 ? 1 : 0;
-                p.position.copy(P(penU[c], curves[c].f(penU[c])));
+                p.position.copy(L(P(penU[c], curves[c].f(penU[c]))));
                 p.scale.setScalar(Math.max(0.001, 0.035 * on * (1 - mix)));
             });
 
@@ -2472,7 +2479,7 @@
             orbRev.scale.setScalar(Math.max(0.001, 0.032 * gm)); orbRev.material.opacity = gm;
 
             labels.forEach(l => {
-                proj.copy(l.at()).project(camera);
+                chartGroup.localToWorld(proj.copy(l.at()).sub(OC)).project(camera);
                 const x = (proj.x * 0.5 + 0.5) * W + l.dx, y = (-proj.y * 0.5 + 0.5) * H + l.dy;
                 l.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
                 l.el.style.opacity = (live ? l.show(t) : 1) * (1 - mix * 2);
