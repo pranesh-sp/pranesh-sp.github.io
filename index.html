@@ -325,22 +325,35 @@
             opacity: 0.55;
         }
 
-        .hero { cursor: grab; touch-action: pan-y; }
-        .hero.grabbing { cursor: grabbing; }
-        .hero.grabbing * { user-select: none; }
-        .hero-copy, .ticker, .fit-label { cursor: auto; }
-        .pstar {
+        .chart-labels { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+        .cl {
             position: absolute;
             left: 0;
             top: 0;
-            z-index: 1;
             opacity: 0;
-            pointer-events: none;
-            color: var(--text);
-            padding: 0 0 0.35rem 0.6rem;
-            border-left: 1px solid rgba(var(--text-rgb), 0.5);
-            border-bottom: 1px solid rgba(var(--text-rgb), 0.5);
             white-space: nowrap;
+            font-size: 0.72rem;
+            color: var(--muted);
+            will-change: transform, opacity;
+        }
+        .cl.c-revenue { color: #ff9a3d; }
+        [data-theme="light"] .cl.c-revenue { color: #c2410c; }
+        .cl.c-margin, .cl.c-pstar { color: var(--accent); }
+        .cl.c-pstar {
+            color: var(--text);
+            padding: 0.3rem 0.6rem;
+            border: 1px solid rgba(var(--accent-rgb), 0.6);
+            border-radius: 999px;
+            background: color-mix(in srgb, var(--bg) 70%, transparent);
+            backdrop-filter: blur(4px);
+        }
+        .cl.c-pstar b { color: var(--accent); font-weight: 600; }
+        .cl.c-rev-max { color: var(--muted); }
+        @media (max-width: 640px) {
+            .cl { font-size: 0.6rem; }
+            .cl.c-demand, .cl.c-axis { display: none; }
+            .cl.c-revenue, .cl.c-margin { margin-left: -58px; margin-top: 14px; }
+            .cl.c-rev-max { margin-left: -12px; }
         }
         #signal {
             position: absolute;
@@ -393,6 +406,20 @@
             animation-delay: calc(var(--i) * 28ms + 150ms);
         }
 
+        .hero-punch {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            margin: -0.4rem 0 1.1rem;
+        }
+        .hero-punch span {
+            background: linear-gradient(90deg, var(--accent), #ff9a3d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
         .hero-pitch {
             font-size: clamp(1.05rem, 1.6vw, 1.2rem);
             color: var(--muted);
@@ -737,13 +764,14 @@
             transform: translateY(-50%) rotate(45deg);
         }
         .principles {
+            list-style: none;
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(4, 1fr);
             gap: 1rem;
         }
-        .principle { padding: 1.8rem; display: flex; flex-direction: column; gap: 0.6rem; }
+        .principle { padding: 1.8rem; display: flex; flex-direction: column; gap: 0.7rem; }
         .principle .mono { color: var(--accent); }
-        .principle h3 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+        .principle h3 { font-family: var(--font-display); font-size: clamp(1.35rem, 1.9vw, 1.6rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.12; }
         .principle p { color: var(--muted); font-size: 0.97rem; }
 
         /* trading extras */
@@ -1092,7 +1120,7 @@
             .hero { align-items: flex-start; }
             .hero-inner { padding-top: 7.5rem; padding-bottom: 22rem; }
             .fit-label { left: auto; right: 1.25rem; bottom: 4.6rem; }
-            .fit-label > span { display: none; }
+            
             .scroll-cue { display: none; }
             .container { padding-left: 1.25rem; padding-right: 1.25rem; }
             .section { padding: 5.5rem 0; }
@@ -1158,7 +1186,7 @@
         <ul class="nav-links">
             <li class="nav-indicator" aria-hidden="true"></li>
             <li><a href="#about">About</a></li>
-            <li><a href="#approach">Approach</a></li>
+            <li><a href="#approach">Principles</a></li>
             <li><a href="#skills">Stack</a></li>
             <li><a href="#experience">Journey</a></li>
             <li><a href="#projects">Work</a></li>
@@ -1181,7 +1209,7 @@
 
     <div class="mobile-menu" id="mobile-menu">
         <a href="#about"><span>01</span>About</a>
-        <a href="#approach"><span>02</span>Approach</a>
+        <a href="#approach"><span>02</span>Principles</a>
         <a href="#skills"><span>03</span>Stack</a>
         <a href="#experience"><span>04</span>Journey</a>
         <a href="#projects"><span>05</span>Work</a>
@@ -1193,7 +1221,7 @@
         <!-- ============ Hero ============ -->
         <header class="hero" id="top">
             <canvas id="signal" aria-hidden="true"></canvas>
-            <div class="pstar mono" aria-hidden="true">p* optimal price</div>
+            <div class="chart-labels" aria-hidden="true"></div>
 
             <div class="container hero-inner">
                 <div class="hero-copy">
@@ -1205,10 +1233,11 @@
                         <span class="line split" aria-hidden="true">Pranesh</span>
                         <span class="line split" aria-hidden="true">Senthilkumar<span class="accent-word">.</span></span>
                     </h1>
-                    <p class="hero-pitch hero-fade" style="--d:1">
-                        I build <strong>complete, cloud-native systems</strong> that turn noisy data into signal: pricing engines, ML platforms, GenAI workflows and, after hours, algorithmic trading strategies. Engineered properly, running in production.
+                    <p class="hero-punch hero-fade" style="--d:1">I don't guess prices. <span>I conjure them.</span></p>
+                    <p class="hero-pitch hero-fade" style="--d:2">
+                        <strong>$25M+ in margin across 8 markets</strong>, from non-linear elasticity models to cloud systems that run themselves. Pricing engines, ML platforms, GenAI and, after hours, algo trading.
                     </p>
-                    <div class="hero-ctas hero-fade" style="--d:2">
+                    <div class="hero-ctas hero-fade" style="--d:3">
                         <a href="#contact" class="btn btn-primary" data-magnetic>
                             Get in touch <svg class="icon icon-arrow"><use href="#i-arrow"/></svg>
                         </a>
@@ -1222,8 +1251,7 @@
             </div>
 
             <div class="fit-label mono hero-fade" style="--d:4" aria-hidden="true">
-                <span>Drag to turn · illustrative data</span>
-                <button type="button" id="refit" tabindex="-1">✦ Cast again</button>
+                <span>Illustrative pricing model</span>
             </div>
             <span class="scroll-cue hero-fade" style="--d:5" aria-hidden="true"></span>
 
@@ -1334,56 +1362,19 @@
             </div>
         </section>
 
-        <!-- ============ Approach ============ -->
+        <!-- ============ Principles ============ -->
         <section class="section" id="approach">
             <div class="container">
                 <div class="section-head" data-reveal>
-                    <span class="section-index mono">02 — Approach</span>
-                    <h2 class="section-title">Complete systems, <em>not notebooks.</em></h2>
-                    <p class="section-sub">Whether it's a pricing engine at work or a trading strategy at home, I build the same way: end to end, in the cloud, with real engineering behind it.</p>
+                    <span class="section-index mono">02 — Principles</span>
+                    <h2 class="section-title">The principles <em>I operate with.</em></h2>
                 </div>
-
-                <ol class="pipeline" data-reveal aria-label="How I take an idea to production">
-                    <li><span class="mono">01</span>Idea</li>
-                    <li><span class="mono">02</span>Data pipeline</li>
-                    <li><span class="mono">03</span>Research &amp; backtest</li>
-                    <li><span class="mono">04</span>Build &amp; test</li>
-                    <li><span class="mono">05</span>Deploy to cloud</li>
-                    <li><span class="mono">06</span>Monitor &amp; iterate</li>
+                <ol class="principles">
+                    <li class="spot principle" data-reveal><span class="mono">01</span><h3>Ship systems, not notebooks.</h3><p>End to end, in the cloud, with tests and CI/CD. If it doesn't run in production, it's a hypothesis.</p></li>
+                    <li class="spot principle" data-reveal style="--d:1"><span class="mono">02</span><h3>Backtest before you believe.</h3><p>A habit from the trading desk: out-of-sample, or it didn't happen.</p></li>
+                    <li class="spot principle" data-reveal style="--d:2"><span class="mono">03</span><h3>Guardrails before speed.</h3><p>Every automated decision ships with bounds, fallbacks and alerts.</p></li>
+                    <li class="spot principle" data-reveal style="--d:3"><span class="mono">04</span><h3>AI for speed. Me for judgment.</h3><p>AI tools help me build faster. The accountability stays with me.</p></li>
                 </ol>
-
-                <div class="principles">
-                    <article class="spot principle" data-reveal>
-                        <span class="mono">End to end</span>
-                        <h3>Ship the whole system</h3>
-                        <p>I own the full path: data ingestion, features, models, APIs, dashboards and the monitoring that says when something drifts. A model nobody can run is just a hypothesis.</p>
-                    </article>
-                    <article class="spot principle" data-reveal style="--d:1">
-                        <span class="mono">Cloud-native</span>
-                        <h3>Lives in the cloud, not on a laptop</h3>
-                        <p>Scheduled jobs, containerized services, managed secrets and isolated networks on Azure and Databricks, so systems keep running without anyone babysitting them.</p>
-                    </article>
-                    <article class="spot principle" data-reveal style="--d:2">
-                        <span class="mono">Engineering discipline</span>
-                        <h3>Software practices, not scripts</h3>
-                        <p>Version control, code review, unit tests, CI/CD and reproducible environments. My pricing releases pass full technical audit, and I hold everything else I ship to the same bar.</p>
-                    </article>
-                    <article class="spot principle" data-reveal>
-                        <span class="mono">From the trading desk</span>
-                        <h3>Backtest before you believe</h3>
-                        <p>Trading taught me to distrust a result that looks too good. Walk-forward validation, out-of-sample tests and guarding against look-ahead leakage are how I validate pricing and forecasting models too.</p>
-                    </article>
-                    <article class="spot principle" data-reveal style="--d:1">
-                        <span class="mono">Risk-first</span>
-                        <h3>Guardrails by design</h3>
-                        <p>Position limits and stop rules become bounds, sanity checks, fallbacks and alerts in production systems. They are designed in from day one, not bolted on after an incident.</p>
-                    </article>
-                    <article class="spot principle" data-reveal style="--d:2">
-                        <span class="mono">AI-augmented</span>
-                        <h3>AI speed, human judgment</h3>
-                        <p>I use AI coding assistants and LLM agents every day to scaffold code, write tests, review changes and explore data faster, and I build GenAI into the products themselves. The speed comes from the tools; the judgment and accountability stay with me.</p>
-                    </article>
-                </div>
             </div>
         </section>
 
@@ -1993,17 +1984,17 @@
     </script>
     <script type="module">
     import * as THREE from 'three';
+    import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
     import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
     import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
     import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
     import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
-    /* ---------- Hero: 3D character conjuring the optimal price ---------- */
+    /* ---------- Hero: a hand conjures the pricing curves from particles ---------- */
     function main() {
         const root = document.documentElement;
         const canvas = document.getElementById('signal');
         const hero = document.getElementById('top');
-        const label = document.querySelector('.pstar');
         const reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
         let reduce = reduceMQ.matches;
         const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -2016,446 +2007,409 @@
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1.05;
-
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(30, 1, 0.05, 20);
+        camera.position.set(0, 0, 2.4);
 
-        /* ----- theme ----- */
         const css = n => getComputedStyle(root).getPropertyValue(n).trim();
         const theme = {};
-        const skin = new THREE.MeshPhysicalMaterial({ roughness: 0.36, metalness: 0.2, clearcoat: 0.45, clearcoatRoughness: 0.3, sheen: 0.3 });
 
         /* ----- lights ----- */
-        const hemi = new THREE.HemisphereLight(0xffffff, 0x222233, 0.35);
-        const key = new THREE.DirectionalLight(0xfff1e6, 1.6); key.position.set(1.2, 1.6, 2.4);
-        const rimL = new THREE.DirectionalLight(0xff3b3b, 2.6); rimL.position.set(-2.2, 1.3, -1.6);
-        const rimR = new THREE.DirectionalLight(0xff8a3d, 1.6); rimR.position.set(2.4, 0.6, -1.4);
-        const fill = new THREE.DirectionalLight(0xffffff, 0.25); fill.position.set(-1.5, -0.5, 2);
-        scene.add(hemi, key, rimL, rimR, fill);
+        const hemi = new THREE.HemisphereLight(0xffffff, 0x1a1a22, 0.4);
+        const key = new THREE.DirectionalLight(0xfff0e4, 2.2); key.position.set(-1.2, 1.2, 2.5);
+        const rim = new THREE.DirectionalLight(0xff3b3b, 3.2); rim.position.set(2, 1.5, -1.5);
+        const rim2 = new THREE.DirectionalLight(0xff8a3d, 1.6); rim2.position.set(-2, -0.5, -1);
+        scene.add(hemi, key, rim, rim2);
 
-        /* ----- figure ----- */
-        const fig = new THREE.Group();
-        scene.add(fig);
-        const mesh = (geo, parent, pos) => { const m = new THREE.Mesh(geo, skin); if (pos) m.position.copy(pos); parent.add(m); return m; };
+        /* ----- the hand ----- */
+        const skin = new THREE.MeshPhysicalMaterial({ roughness: 0.3, metalness: 0.1, clearcoat: 0.8, clearcoatRoughness: 0.2, sheen: 0.25, sheenColor: new THREE.Color(0xffb08a) });
+        const hand = new THREE.Group();          // wrist pivot
+        hand.scale.setScalar(1.9);
+        scene.add(hand);
+        const add = (geo, parent, pos, rot) => { const m = new THREE.Mesh(geo, skin); if (pos) m.position.copy(pos); if (rot) m.rotation.set(...rot); parent.add(m); return m; };
 
-        const profile = [[0, 0], [0.135, 0], [0.14, 0.06], [0.15, 0.16], [0.172, 0.27], [0.198, 0.36], [0.205, 0.405], [0.19, 0.445], [0.13, 0.49], [0.06, 0.512], [0, 0.516]]
-            .map(([r, y]) => new THREE.Vector2(r, y));
-        const torso = mesh(new THREE.LatheGeometry(profile, 64), fig);
-        torso.scale.z = 0.62;
-        mesh(new THREE.CylinderGeometry(0.043, 0.052, 0.1, 32), fig, V(0, 0.55, 0.005));
-
-        const head = new THREE.Group();
-        head.position.set(0, 0.575, 0);
-        fig.add(head);
-        const skull = mesh(new THREE.SphereGeometry(0.1, 64, 48), head, V(0, 0.105, 0.006));
-        skull.scale.set(0.86, 1.13, 0.96);
-        const jaw = mesh(new THREE.SphereGeometry(0.07, 48, 32), head, V(0, 0.062, 0.022));
-        jaw.scale.set(0.9, 0.95, 0.95);
-
-        const L1 = 0.27, L2 = 0.25;
-        const FINGERS = [ // [local x (thumb side = +), lengths, radius, spread]
-            [0.026, [0.036, 0.024, 0.019], 0.0098, 0.3],
-            [0.009, [0.041, 0.027, 0.02], 0.0098, 0.1],
-            [-0.009, [0.038, 0.025, 0.019], 0.0094, -0.1],
-            [-0.026, [0.029, 0.02, 0.016], 0.0086, -0.3],
+        // forearm, extends "down" (-y) from the wrist and off screen
+        const fore = new THREE.CylinderGeometry(0.046, 0.06, 0.9, 40, 1, true);
+        add(fore, hand, V(0, -0.46, -0.004));
+        add(new THREE.SphereGeometry(0.047, 32, 24), hand, V(0, -0.005, 0)).scale.set(1, 0.7, 0.72);
+        // palm: rounded slab, fingers point +y, palm faces +z
+        const palm = add(new RoundedBoxGeometry(0.1, 0.11, 0.036, 6, 0.017), hand, V(0, 0.056, 0));
+        add(new THREE.SphereGeometry(0.03, 24, 16), hand, V(-0.028, 0.03, 0.008)).scale.set(1.1, 1.4, 0.7); // thenar pad
+        const DIG = [ // x, length of 3 phalanges, radius, base splay
+            { x: -0.034, L: [0.044, 0.027, 0.022], r: 0.0108, splay: 0.2 },
+            { x: -0.0115, L: [0.049, 0.031, 0.024], r: 0.011, splay: 0.06 },
+            { x: 0.0115, L: [0.046, 0.029, 0.023], r: 0.0105, splay: -0.07 },
+            { x: 0.034, L: [0.036, 0.022, 0.019], r: 0.0095, splay: -0.2 },
         ];
-        const arms = [-1, 1].map(s => {
-            const shoulder = new THREE.Group();
-            shoulder.position.set(s * 0.2, 0.43, 0);
-            fig.add(shoulder);
-            mesh(new THREE.SphereGeometry(0.062, 32, 24), shoulder);
-            const upper = new THREE.Group(); shoulder.add(upper);
-            mesh(new THREE.CapsuleGeometry(0.048, L1 - 0.06, 8, 24), upper, V(0, -L1 / 2, 0));
-            const fore = new THREE.Group(); fore.position.y = -L1; upper.add(fore);
-            mesh(new THREE.SphereGeometry(0.043, 24, 16), fore);
-            mesh(new THREE.CapsuleGeometry(0.038, L2 - 0.05, 8, 24), fore, V(0, -L2 / 2, 0));
-            const wrist = new THREE.Group(); wrist.position.y = -L2; fore.add(wrist);
-            const palm = mesh(new THREE.SphereGeometry(1, 32, 24), wrist, V(0, -0.052, 0));
-            palm.scale.set(0.044, 0.054, 0.019);
-            const fingers = FINGERS.map(([x, lens, r]) => {
-                const joints = [];
-                let parent = wrist, y0 = -0.098;
-                lens.forEach((len, k) => {
-                    const j = new THREE.Group();
-                    j.position.set(k ? 0 : s * x, k ? -lens[k - 1] : y0, 0);
-                    parent.add(j);
-                    mesh(new THREE.CapsuleGeometry(r * (1 - k * 0.08), len, 4, 12), j, V(0, -len / 2, 0));
-                    joints.push(j); parent = j;
-                });
-                return joints;
+        const fingers = DIG.map(d => {
+            const joints = [];
+            let parent = hand, y = 0.104;
+            d.L.forEach((len, k) => {
+                const j = new THREE.Group();
+                j.position.set(k ? 0 : d.x, k ? d.L[k - 1] : y, 0);
+                parent.add(j);
+                const r = d.r * (1 - k * 0.1);
+                add(new THREE.SphereGeometry(r * 1.08, 20, 14), j);                       // knuckle
+                add(new THREE.CapsuleGeometry(r, len - r, 6, 16), j, V(0, len / 2, 0));     // phalanx
+                joints.push(j); parent = j;
             });
-            const thumb = [];
-            {
-                let parent = wrist;
-                [0.03, 0.026, 0.02].forEach((len, k) => {
-                    const j = new THREE.Group();
-                    j.position.set(k ? 0 : s * 0.034, k ? -[0.03, 0.026][k - 1] : -0.028, k ? 0 : 0.01);
-                    parent.add(j);
-                    mesh(new THREE.CapsuleGeometry(0.0115 - k * 0.001, len, 4, 12), j, V(0, -len / 2, 0));
-                    thumb.push(j); parent = j;
-                });
-            }
-            // conjuring mandala + palm light
-            const ringA = new THREE.Mesh(new THREE.PlaneGeometry(0.13, 0.13), new THREE.MeshBasicMaterial({ map: mandala(0), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
-            const ringB = new THREE.Mesh(new THREE.PlaneGeometry(0.19, 0.19), new THREE.MeshBasicMaterial({ map: mandala(1), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
-            ringA.position.set(0, -0.06, 0.045); ringB.position.set(0, -0.06, 0.06);
-            wrist.add(ringA, ringB);
-            const glow = new THREE.PointLight(0xff8a3d, 0, 0.9, 2);
-            glow.position.set(0, -0.07, 0.09);
-            wrist.add(glow);
-            return { s, shoulder, upper, fore, wrist, fingers, thumb, ringA, ringB, glow };
+            const tip = new THREE.Mesh(new THREE.SphereGeometry(0.006, 12, 8), new THREE.MeshBasicMaterial({ color: 0xff8a3d }));
+            tip.position.y = d.L[2]; joints[2].add(tip);
+            return { d, joints, tip };
         });
-
-        function mandala(kind) {
-            const c = document.createElement('canvas');
-            c.width = c.height = 512;
-            const g = c.getContext('2d');
-            g.translate(256, 256);
-            g.strokeStyle = '#fff'; g.fillStyle = '#fff';
-            const circle = (r, w, dash) => { g.lineWidth = w; g.setLineDash(dash || []); g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.stroke(); };
-            if (kind === 0) {
-                circle(150, 5); circle(118, 2.5); circle(70, 2, [8, 8]);
-                g.setLineDash([]);
-                for (let s = 0; s < 2; s++) {
-                    g.save(); g.rotate(s * Math.PI / 4); g.lineWidth = 2.5; g.strokeRect(-104, -104, 208, 208); g.restore();
-                }
-                for (let i = 0; i < 60; i++) {
-                    g.save(); g.rotate(i / 60 * Math.PI * 2); g.lineWidth = i % 5 ? 1.5 : 3;
-                    g.beginPath(); g.moveTo(0, -152); g.lineTo(0, i % 5 ? -166 : -180); g.stroke(); g.restore();
-                }
-            } else {
-                circle(236, 3); circle(214, 1.5, [4, 10]); circle(182, 2);
-                g.font = '500 22px monospace'; g.textAlign = 'center';
-                const glyphs = '∂q/∂p · ε · p* · σ · Δ · λ · β · ∑ · ';
-                const chars = (glyphs + glyphs).split('');
-                chars.forEach((ch, i) => {
-                    g.save(); g.rotate(i / chars.length * Math.PI * 2); g.fillText(ch, 0, -192); g.restore();
-                });
-            }
-            const radial = g.createRadialGradient(0, 0, 0, 0, 0, 256);
-            radial.addColorStop(0, 'rgba(255,255,255,0.25)'); radial.addColorStop(0.25, 'rgba(255,255,255,0)');
-            g.fillStyle = radial; g.setLineDash([]);
-            if (kind === 0) g.fillRect(-256, -256, 512, 512);
-            const t = new THREE.CanvasTexture(c);
-            t.colorSpace = THREE.SRGBColorSpace;
-            return t;
-        }
-
-        /* ----- two-bone IK ----- */
-        const tmp = { m: new THREE.Matrix4(), q: new THREE.Quaternion(), qi: new THREE.Quaternion() };
-        const basisQ = (x, y, z, out) => out.setFromRotationMatrix(tmp.m.makeBasis(x, y, z));
-        function solveArm(a, T, fd, pn) {
-            const S = a.shoulder.position;
-            const d = T.clone().sub(S);
-            const dist = clamp(d.length(), 0.08, L1 + L2 - 0.002);
-            const dir = d.normalize();
-            const pole = V(a.s * 0.7, -1, -0.45).normalize();
-            const n = dir.clone().cross(pole).normalize();
-            const b = n.clone().cross(dir).normalize();
-            const ang = Math.acos(clamp((L1 * L1 + dist * dist - L2 * L2) / (2 * L1 * dist), -1, 1));
-            const E = S.clone().add(dir.clone().multiplyScalar(Math.cos(ang) * L1)).add(b.clone().multiplyScalar(Math.sin(ang) * L1));
-            const Tc = S.clone().add(dir.clone().multiplyScalar(dist));
-            const u = E.clone().sub(S).normalize();
-            const f = Tc.clone().sub(E).normalize();
-            const qU = basisQ(n, u.clone().negate(), n.clone().cross(u.clone().negate()), new THREE.Quaternion());
-            const qF = basisQ(n, f.clone().negate(), n.clone().cross(f.clone().negate()), new THREE.Quaternion());
-            const yH = fd.clone().normalize().negate();
-            const zH = pn.clone().sub(yH.clone().multiplyScalar(pn.dot(yH))).normalize();
-            const xH = yH.clone().cross(zH);
-            const qH = basisQ(xH, yH, zH, new THREE.Quaternion());
-            a.upper.quaternion.copy(qU);
-            a.fore.quaternion.copy(qU.clone().invert().multiply(qF));
-            a.wrist.quaternion.copy(qF.clone().invert().multiply(qH));
-        }
-
-        function setHand(a, curl, spread, thumbOpen, t) {
-            a.fingers.forEach((joints, i) => {
-                const wave = Math.sin(t * 2.2 + i * 0.9) * 0.08 * (1 - curl);
-                const c = curl + wave;
-                joints[0].rotation.set(-c * 1.15, 0, a.s * FINGERS[i][3] * spread);
-                joints[1].rotation.set(-c * 1.5, 0, 0);
-                joints[2].rotation.set(-c * 1.05, 0, 0);
+        const thumb = [];
+        {
+            let parent = hand;
+            [[0.04, 0.0135], [0.033, 0.0125], [0.026, 0.0115]].forEach(([len, r], k) => {
+                const j = new THREE.Group();
+                if (!k) j.position.set(-0.05, 0.03, 0.01);
+                else j.position.y = [0.04, 0.033][k - 1];
+                parent.add(j);
+                add(new THREE.SphereGeometry(r * 1.08, 20, 14), j);
+                add(new THREE.CapsuleGeometry(r, len - r, 6, 16), j, V(0, len / 2, 0));
+                thumb.push(j); parent = j;
             });
-            const th = a.thumb;
-            th[0].rotation.set(-0.55 * (1 - thumbOpen) - 0.2, 0, a.s * (0.45 + 0.55 * thumbOpen));
-            th[1].rotation.set(-0.7 * (1 - thumbOpen), 0, 0);
-            th[2].rotation.set(-0.6 * (1 - thumbOpen), 0, 0);
         }
+        // palm sigil + light
+        const sigil = (() => {
+            const c = document.createElement('canvas'); c.width = c.height = 512;
+            const g = c.getContext('2d'); g.translate(256, 256); g.strokeStyle = '#fff'; g.fillStyle = '#fff';
+            const ring = (r, w, dash) => { g.lineWidth = w; g.setLineDash(dash || []); g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.stroke(); };
+            ring(236, 4); ring(212, 1.5, [3, 9]); ring(150, 3); ring(96, 2, [10, 8]);
+            g.setLineDash([]);
+            for (let s = 0; s < 2; s++) { g.save(); g.rotate(s * Math.PI / 4); g.lineWidth = 2.5; g.strokeRect(-128, -128, 256, 256); g.restore(); }
+            for (let i = 0; i < 72; i++) { g.save(); g.rotate(i / 72 * Math.PI * 2); g.lineWidth = i % 6 ? 1.5 : 3; g.beginPath(); g.moveTo(0, -152); g.lineTo(0, i % 6 ? -164 : -180); g.stroke(); g.restore(); }
+            g.font = '500 24px monospace'; g.textAlign = 'center';
+            'max (p − c)·q(p) · ∂q/∂p · ε · '.split('').forEach((ch, i, a) => { g.save(); g.rotate(i / a.length * Math.PI * 2); g.fillText(ch, 0, -186); g.restore(); });
+            const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+        })();
+        const sigilMat = new THREE.MeshBasicMaterial({ map: sigil, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+        const sigilMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.2), sigilMat);
+        sigilMesh.position.set(0, 0.07, 0.07);
+        hand.add(sigilMesh);
+        const palmLight = new THREE.PointLight(0xff8a3d, 0, 0.8, 2);
+        palmLight.position.set(0, 0.06, 0.09);
+        hand.add(palmLight);
 
-        /* ----- poses ----- */
-        const pose = (s, p) => {
-            const P = {
-                rest:   { T: V(s * 0.21, 0.1, 0.14), fd: V(s * 0.1, -0.6, 0.6), pn: V(-s, 0, 0.1), curl: 0.75, spread: 0.1, th: 0.1 },
-                closed: { T: V(s * 0.075, 0.3, 0.26), fd: V(-s * 0.25, 0.75, 0.4), pn: V(-s, 0.1, 0.25), curl: 0.9, spread: 0.0, th: 0.0 },
-                open:   { T: V(s * 0.27, 0.33, 0.27), fd: V(s * 0.55, 0.8, 0.25), pn: V(-s * 0.2, 0.45, 0.9), curl: 0.08, spread: 1, th: 1 },
-            };
-            return P[p];
+        const setDigits = (open, t) => {
+            fingers.forEach(({ d, joints }, i) => {
+                const flow = Math.sin(t * 1.6 - i * 0.7) * 0.12 * open;
+                const c = (1 - open) * 1.0 + 0.08 + flow;
+                joints[0].rotation.set(c * 1.0, 0, d.splay * (0.4 + 0.9 * open));
+                joints[1].rotation.set(c * 1.35, 0, 0);
+                joints[2].rotation.set(c * 0.95, 0, 0);
+            });
+            thumb[0].rotation.set(0.45 * (1 - open) + 0.2, -0.35 + 0.2 * open, 0.45 + 0.3 * open);
+            thumb[1].rotation.set(0.5 * (1 - open) + 0.1, 0, 0);
+            thumb[2].rotation.set(0.45 * (1 - open) + 0.08, 0, 0);
         };
-        const mixPose = (A, B, k) => ({
-            T: A.T.clone().lerp(B.T, k), fd: A.fd.clone().lerp(B.fd, k).normalize(), pn: A.pn.clone().lerp(B.pn, k).normalize(),
-            curl: lerp(A.curl, B.curl, k), spread: lerp(A.spread, B.spread, k), th: lerp(A.th, B.th, k),
-        });
 
-        /* ----- particles: noise spirals into the demand curve ----- */
-        const demand = u => 0.9 * Math.exp(-2.6 * u) + 0.06;
-        const pStar = 1 / 2.6;
-        const chart = (u, v) => V(-0.21 + 0.42 * u, 0.305 + 0.25 * v, 0.34);
-        let seed = 7;
-        const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-        const gauss = () => { let u = 0, v = 0; while (!u) u = rand(); while (!v) v = rand(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+        /* ----- the pricing model ----- */
+        const C = 0.2, K = 2.7;
+        const q = u => 0.95 * Math.exp(-K * u) + 0.03;
+        const rev = u => u * q(u);
+        const mar = u => Math.max(0, (u - C) * q(u));
+        const uRev = 1 / K, uMar = C + 1 / K;
+        const scaleR = 0.8 / rev(uRev);
+        const curves = [
+            { name: 'demand', f: u => q(u), from: 0.0, delay: 0.0 },
+            { name: 'revenue', f: u => rev(u) * scaleR, from: 0.0, delay: 1.0 },
+            { name: 'margin', f: u => mar(u) * scaleR, from: C, delay: 2.0 },
+        ];
+        const CH = { x: -0.6, y: -0.26, w: 0.98, h: 0.6 };       // chart box in world space
+        const P = (u, v) => V(CH.x + u * CH.w, CH.y + v * CH.h, 0);
 
+        /* ----- particle helper ----- */
         function makePoints(n) {
             const geo = new THREE.BufferGeometry();
-            geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
-            geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
-            geo.setAttribute('size', new THREE.BufferAttribute(new Float32Array(n), 1));
-            geo.setAttribute('alpha', new THREE.BufferAttribute(new Float32Array(n), 1));
+            ['position', 'color'].forEach(k => geo.setAttribute(k, new THREE.BufferAttribute(new Float32Array(n * 3), 3)));
+            ['size', 'alpha'].forEach(k => geo.setAttribute(k, new THREE.BufferAttribute(new Float32Array(n), 1)));
             const mat = new THREE.ShaderMaterial({
                 transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-                uniforms: { uScale: { value: 1 } },
+                uniforms: { uScale: { value: 1 }, uHard: { value: 0 } },
                 vertexShader: `uniform float uScale; attribute float size; attribute float alpha; attribute vec3 color; varying vec3 vC; varying float vA;
                     void main(){ vC = color; vA = alpha; vec4 mv = modelViewMatrix * vec4(position, 1.0);
                     gl_PointSize = size * uScale / -mv.z; gl_Position = projectionMatrix * mv; }`,
-                fragmentShader: `varying vec3 vC; varying float vA;
+                fragmentShader: `uniform float uHard; varying vec3 vC; varying float vA;
                     void main(){ float d = length(gl_PointCoord - 0.5); if (d > 0.5) discard;
-                    float a = smoothstep(0.5, 0.05, d); gl_FragColor = vec4(vC, a * vA); }`,
+                    float a = mix(smoothstep(0.5, 0.0, d), smoothstep(0.5, 0.3, d), uHard);
+                    gl_FragColor = vec4(vC, min(1.0, a * vA * (1.0 + uHard))); }`,
             });
             const pts = new THREE.Points(geo, mat);
             pts.frustumCulled = false;
             scene.add(pts);
             return pts;
         }
+        let seed = 5;
+        const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
-        const N = innerWidth < 820 ? 520 : 1000;
-        const data = [];
-        for (let i = 0; i < N; i++) {
-            const curve = i < N * 0.5;
-            const u = curve ? rand() : 0.02 + rand() * 0.96;
-            const v = demand(u) + (curve ? gauss() * 0.004 : gauss() * 0.07);
-            data.push({ curve, u, tgt: chart(u, v), noise: V(0, 0, 0), ph: rand() * 6.28, size: curve ? 7 : 6 + rand() * 6, a: curve ? 1 : 0.35 + rand() * 0.45 });
-        }
-        const scatter = () => data.forEach(p => p.noise.set((rand() - 0.5) * 2.6, -0.1 + rand() * 1.2, (rand() - 0.5) * 1.3));
-        scatter();
-        const dataPts = makePoints(N);
-        const SPARKS = 320;
-        const sparks = Array.from({ length: SPARKS }, () => ({ p: V(0, -9, 0), v: V(0, 0, 0), life: 0 }));
+        const small = innerWidth < 820;
+        const PER = small ? 220 : 420;
+        const strokes = [];
+        curves.forEach((c, ci) => {
+            for (let i = 0; i < PER; i++) {
+                const u = c.from + (1 - c.from) * (i / (PER - 1));
+                const j = (rand() - 0.5) * 0.006;
+                strokes.push({ ci, u, k: (u - c.from) / (1 - c.from), tgt: P(u, c.f(u)).add(V(0, j, (rand() - 0.5) * 0.01)), ctrl: V(0, 0, 0), spread: V((rand() - 0.5) * 0.05, (rand() - 0.5) * 0.05, (rand() - 0.5) * 0.05), ph: rand() * 6.28 });
+            }
+        });
+        const strokePts = makePoints(strokes.length);
+        const DUST = small ? 220 : 460;
+        const dust = Array.from({ length: DUST }, () => ({ home: V((rand() - 0.3) * 2.6, (rand() - 0.5) * 1.4, (rand() - 0.5) * 0.8), ph: rand() * 6.28, delay: rand() * 0.9 }));
+        const dustPts = makePoints(DUST);
+        const SPARKS = 220;
+        const sparks = Array.from({ length: SPARKS }, () => ({ p: V(0, -9, 0), v: V(), life: 0 }));
         const sparkPts = makePoints(SPARKS);
 
-        // p* orb
+        // axes + guides (lines)
+        const lineMat = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.35 });
+        const axes = new THREE.Line(new THREE.BufferGeometry().setFromPoints([P(0, 1.08), P(0, 0), P(1.04, 0)]), lineMat);
+        scene.add(axes);
+        const guideMat = new THREE.LineDashedMaterial({ dashSize: 0.012, gapSize: 0.01, transparent: true, opacity: 0 });
+        const guide = new THREE.Line(new THREE.BufferGeometry().setFromPoints([P(uMar, 0), P(uMar, mar(uMar) * scaleR)]), guideMat);
+        guide.computeLineDistances(); scene.add(guide);
+        const guideMat2 = new THREE.LineDashedMaterial({ dashSize: 0.008, gapSize: 0.012, transparent: true, opacity: 0 });
+        const guide2 = new THREE.Line(new THREE.BufferGeometry().setFromPoints([P(uRev, 0), P(uRev, rev(uRev) * scaleR)]), guideMat2);
+        guide2.computeLineDistances(); scene.add(guide2);
+
         const glowTex = (() => {
             const c = document.createElement('canvas'); c.width = c.height = 128;
             const g = c.getContext('2d'); const r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-            r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.2, 'rgba(255,255,255,0.6)'); r.addColorStop(1, 'rgba(255,255,255,0)');
-            g.fillStyle = r; g.fillRect(0, 0, 128, 128);
-            return new THREE.CanvasTexture(c);
+            r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.18, 'rgba(255,255,255,0.7)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+            g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c);
         })();
-        const orb = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
-        orb.position.copy(chart(pStar, demand(pStar)));
-        scene.add(orb);
-        const core = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffffff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
-        core.position.copy(orb.position);
-        scene.add(core);
+        const sprite = () => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); scene.add(s); return s; };
+        const orbMar = sprite(); orbMar.position.copy(P(uMar, mar(uMar) * scaleR));
+        const orbRev = sprite(); orbRev.position.copy(P(uRev, rev(uRev) * scaleR));
+        const palmOrb = sprite();
+        const pens = curves.map(() => sprite());
+
+        /* ----- HTML labels ----- */
+        const labelLayer = document.querySelector('.chart-labels');
+        const mk = (cls, html) => { const d = document.createElement('div'); d.className = 'cl mono ' + cls; d.innerHTML = html; labelLayer.appendChild(d); return d; };
+        const labels = [
+            { el: mk('c-demand', 'Demand'), at: () => P(0.02, q(0.02)), dx: 10, dy: -6, show: t => clamp((t - 3.0) / 0.5) },
+            { el: mk('c-revenue', 'Revenue'), at: () => P(1, rev(1) * scaleR), dx: 8, dy: -16, show: t => clamp((t - 4.0) / 0.5) },
+            { el: mk('c-margin', 'Margin'), at: () => P(1, mar(1) * scaleR), dx: 8, dy: 4, show: t => clamp((t - 5.0) / 0.5) },
+            { el: mk('c-rev-max', 'Max revenue'), at: () => P(uRev, rev(uRev) * scaleR), dx: -46, dy: -34, show: t => clamp((t - 5.4) / 0.5) },
+            { el: mk('c-pstar', '<b>p*</b> Max margin'), at: () => P(uMar, mar(uMar) * scaleR), dx: 16, dy: -40, show: t => clamp((t - 5.6) / 0.5) },
+            { el: mk('c-axis', 'Price →'), at: () => P(1.04, 0), dx: -60, dy: 10, show: t => clamp((t - 1.2) / 0.5) },
+        ];
 
         /* ----- post ----- */
         const composer = new EffectComposer(renderer);
         composer.addPass(new RenderPass(scene, camera));
-        const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.6, 0.5, 0.78);
+        const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.7, 0.5, 0.7);
         composer.addPass(bloom);
         composer.addPass(new OutputPass());
 
+        const curveCol = [];
         function applyTheme() {
             theme.light = root.getAttribute('data-theme') === 'light';
-            theme.bg = new THREE.Color(css('--bg') || '#09090b');
-            theme.accent = new THREE.Color(`rgb(${css('--accent-rgb') || '255,66,66'})`);
-            theme.ink = new THREE.Color(`rgb(${css('--text-rgb') || '242,242,243'})`);
-            theme.ember = new THREE.Color(theme.light ? '#e2561a' : '#ff8a3d');
-            scene.background = theme.bg;
-            skin.color.set(theme.light ? '#e9e5dd' : '#17171b');
-            skin.roughness = theme.light ? 0.5 : 0.36;
-            hemi.intensity = theme.light ? 1.1 : 0.35;
-            key.intensity = theme.light ? 1.8 : 1.6;
-            rimL.intensity = theme.light ? 1.6 : 2.6;
-            bloom.strength = theme.light ? 0.2 : 0.6;
+            scene.background = new THREE.Color(css('--bg') || '#09090b');
+            const accent = new THREE.Color(`rgb(${css('--accent-rgb') || '255,66,66'})`);
+            const ink = new THREE.Color(`rgb(${css('--text-rgb') || '242,242,243'})`);
+            const ember = new THREE.Color(theme.light ? '#d9541a' : '#ff9a3d');
+            theme.ember = ember;
+            curveCol[0] = ink; curveCol[1] = ember; curveCol[2] = accent;
+            skin.color.set(theme.light ? '#ece8e1' : '#3a3a42');
+            skin.roughness = theme.light ? 0.45 : 0.3;
+            hemi.intensity = theme.light ? 1.2 : 0.4;
+            rim.intensity = theme.light ? 1.4 : 3.2;
+            bloom.strength = theme.light ? 0.15 : 0.55;
             const blend = theme.light ? THREE.NormalBlending : THREE.AdditiveBlending;
-            [dataPts, sparkPts].forEach(p => { p.material.blending = blend; p.material.needsUpdate = true; });
-            arms.forEach(a => [a.ringA, a.ringB].forEach(r => { r.material.color.copy(theme.ember); r.material.blending = blend; r.material.needsUpdate = true; }));
-            orb.material.color.copy(theme.accent);
-            const col = dataPts.geometry.attributes.color;
-            data.forEach((p, i) => (p.curve ? theme.accent : theme.ink).toArray(col.array, i * 3));
-            col.needsUpdate = true;
-            const sc = sparkPts.geometry.attributes.color;
-            for (let i = 0; i < SPARKS; i++) theme.ember.toArray(sc.array, i * 3);
-            sc.needsUpdate = true;
+            [strokePts, dustPts, sparkPts].forEach(p => { p.material.blending = blend; p.material.uniforms.uHard.value = theme.light ? 1 : 0; p.material.needsUpdate = true; });
+            [orbMar, orbRev, palmOrb, ...pens].forEach(o => { o.material.blending = blend; o.material.needsUpdate = true; });
+            sigilMat.color.copy(ember); sigilMat.blending = blend; sigilMat.needsUpdate = true;
+            lineMat.color.copy(ink); guideMat.color.copy(accent); guideMat2.color.copy(ember);
+            orbMar.material.color.copy(accent); orbRev.material.color.copy(ember); palmOrb.material.color.copy(ember);
+            pens.forEach((p, i) => p.material.color.copy(curveCol[i]));
+            fingers.forEach(f => f.tip.material.color.copy(ember));
+            palmLight.color.copy(ember);
+            const sc = strokePts.geometry.attributes.color;
+            strokes.forEach((s, i) => curveCol[s.ci].toArray(sc.array, i * 3)); sc.needsUpdate = true;
+            const dc = dustPts.geometry.attributes.color;
+            dust.forEach((d, i) => (i % 3 ? ink : ember).toArray(dc.array, i * 3)); dc.needsUpdate = true;
+            const kc = sparkPts.geometry.attributes.color;
+            sparks.forEach((s, i) => ember.toArray(kc.array, i * 3)); kc.needsUpdate = true;
         }
 
-        /* ----- layout ----- */
-        let W = 1, H = 1, view = { cx: 0.7, cy: 0.5, dist: 1.5 };
+        /* ----- layout: chart + hand framed in the right half (below the copy on phones) ----- */
+        let W = 1, H = 1, handBase = { pos: V(0.6, -0.46, 0.3), fd: V(-0.5, 0.85, 0.15), pn: V(-0.35, 0.1, 0.93) };
         function layout() {
             const r = hero.getBoundingClientRect();
             W = r.width; H = r.height;
             const dpr = Math.min(devicePixelRatio || 1, 2);
-            renderer.setPixelRatio(dpr);
-            renderer.setSize(W, H, false);
-            composer.setPixelRatio(dpr);
-            composer.setSize(W, H);
+            renderer.setPixelRatio(dpr); renderer.setSize(W, H, false);
+            composer.setPixelRatio(dpr); composer.setSize(W, H);
             bloom.resolution.set(W / 2, H / 2);
             camera.aspect = W / H;
-            const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+            const tan = Math.tan(THREE.MathUtils.degToRad(15));
+            let cx, cy, span;   // span = world width that must fit
             if (W < 820) {
                 const cb = document.querySelector('.hero-copy').getBoundingClientRect().bottom - r.top;
-                const room = Math.max(260, H - cb - 120);
-                const span = 0.86 * H / room;
-                view = { cx: 0.5, cy: (cb + room / 2 + 10) / H, dist: span / (2 * tan) };
+                const room = Math.max(240, H - cb - 110);
+                span = 1.95;
+                handBase.pos.set(0.52, -0.4, 0.3);
+                const distW = span / (2 * tan * camera.aspect), distH = 1.05 / (2 * tan) * (H / room);
+                camera.position.z = Math.max(distW, distH);
+                cx = 0.5; cy = (cb + room / 2 + 10) / H;
             } else {
-                const span = 1.2;
-                view = { cx: W < 1100 ? 0.76 : 0.73, cy: 0.5, dist: span / (2 * tan) };
+                span = 1.55;
+                handBase.pos.set(0.6, -0.46, 0.3);
+                const avail = W * (W < 1100 ? 0.5 : 0.5);
+                camera.position.z = Math.max(span / (2 * tan * camera.aspect) * (W / avail), 1.25 / (2 * tan));
+                cx = 0.73; cy = 0.5;
             }
-            camera.setViewOffset(W, H, -(view.cx - 0.5) * W, -(view.cy - 0.5) * H, W, H);
+            camera.setViewOffset(W, H, -(cx - 0.5) * W, -(cy - 0.5) * H, W, H);
+            camera.lookAt(0.05, 0, 0);
             camera.updateProjectionMatrix();
             const px = renderer.getPixelRatio() * H / (2 * tan);
-            [dataPts, sparkPts].forEach(p => p.material.uniforms.uScale.value = px * 0.0011);
+            [strokePts, dustPts, sparkPts].forEach(p => p.material.uniforms.uScale.value = px * 0.0011);
         }
 
-        /* ----- interaction ----- */
-        let hoverX = 0, hoverY = 0, lookX = 0, lookY = 0, yaw = 0, yawV = 0, dragging = false, lastX = 0;
-        const interactive = el => el.closest('a, button, .hero-copy, .ticker, .fit-label');
-        hero.addEventListener('pointermove', e => {
-            const r = hero.getBoundingClientRect();
-            if (dragging) {
-                const dx = e.clientX - lastX; lastX = e.clientX;
-                yaw = clamp(yaw + dx * 0.006, -0.9, 0.9); yawV = dx * 0.001;
-                if (reduce) frame(performance.now(), false);
-            } else if (e.pointerType === 'mouse') {
-                hoverX = clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1);
-                hoverY = clamp((e.clientY - r.top) / r.height * 2 - 1, -1, 1);
-            }
-        });
-        hero.addEventListener('pointerdown', e => {
-            if (interactive(e.target)) return;
-            dragging = true; lastX = e.clientX; hero.classList.add('grabbing');
-            try { hero.setPointerCapture(e.pointerId); } catch (err) {}
-        });
-        const endDrag = e => { if (!dragging) return; dragging = false; hero.classList.remove('grabbing'); try { hero.releasePointerCapture(e.pointerId); } catch (err) {} };
-        hero.addEventListener('pointerup', endDrag);
-        hero.addEventListener('pointercancel', endDrag);
-        hero.addEventListener('pointerleave', () => { hoverX = hoverY = 0; });
+        /* ----- hand pose ----- */
+        const tmpM = new THREE.Matrix4();
+        function orient(obj, fd, pn) {
+            const y = fd.clone().normalize();
+            const z = pn.clone().sub(y.clone().multiplyScalar(pn.dot(y))).normalize();
+            const x = y.clone().cross(z);
+            obj.quaternion.setFromRotationMatrix(tmpM.makeBasis(x, y, z));
+        }
 
-        /* ----- animation ----- */
+        /* ----- frame ----- */
         let t0 = performance.now(), raf = 0, visible = true;
-        const tmpV = V(0, 0, 0), proj = V(0, 0, 0);
+        const emit = V(), proj = V(), tmp = V();
         function frame(now, live) {
             const t = live ? (now - t0) / 1000 : 30;
             const mix = clamp(scrollY / (H * 0.85));
 
-            // look + drag
-            lookX += (hoverX - lookX) * 0.05; lookY += (hoverY - lookY) * 0.05;
-            if (!dragging) { yaw += yawV; yawV *= 0.92; yaw *= 0.985; }
-            fig.rotation.y = yaw + Math.sin(now / 3200) * 0.04 * (live ? 1 : 0);
-            camera.position.set(lookX * 0.05, 0.43 - lookY * 0.03, view.dist);
-            camera.lookAt(0, 0.43, 0);
+            // timeline
+            const enter = easeIO(clamp((t - 0.1) / 1.2));
+            const open = easeIO(clamp((t - 0.8) / 1.3));
+            const draw = c => clamp((t - 2.2 - curves[c].delay) / 1.7);
+            const penU = [0, 1, 2].map(c => curves[c].from + (1 - curves[c].from) * ease(draw(c)));
+            const active = penU.findIndex((u, c) => draw(c) > 0 && draw(c) < 1);
+            const tt = live ? now / 1000 : 0;
 
-            // gesture timeline
-            const raise = easeIO(clamp((t - 0.3) / 1.1));
-            const open = easeIO(clamp((t - 1.7) / 1.3));
-            const breath = Math.sin(now / 900) * (live ? 1 : 0);
-            torso.scale.set(1 + breath * 0.006, 1 + breath * 0.004, 0.62 + breath * 0.004);
-            head.rotation.set(0.14 * open * (1 - Math.abs(lookY)) + lookY * 0.18 + (1 - open) * raise * 0.2, lookX * 0.45, -lookX * 0.04);
+            // hand: rises in, opens, then follows the pen as it draws
+            const follow = active >= 0 ? P(penU[active], curves[active].f(penU[active])) : null;
+            const sway = Math.sin(tt * 0.9) * 0.012;
+            hand.position.set(handBase.pos.x + (1 - enter) * 0.35, handBase.pos.y - (1 - enter) * 0.6 + sway, handBase.pos.z);
+            const fd = handBase.fd.clone();
+            const pn = handBase.pn.clone();
+            if (follow) { tmp.copy(follow).sub(hand.position).normalize(); pn.lerp(tmp.add(V(0, 0, 0.6)).normalize(), 0.35); }
+            fd.x += Math.sin(tt * 0.7) * 0.05; pn.x += Math.cos(tt * 0.8) * 0.04;
+            orient(hand, fd, pn);
+            setDigits(open, tt);
+            hand.updateMatrixWorld(true);
+            emit.set(0, 0.06, 0.045); hand.localToWorld(emit);
 
-            arms.forEach(a => {
-                const A = pose(a.s, 'rest'), B = pose(a.s, 'closed'), C = pose(a.s, 'open');
-                const p = open > 0 ? mixPose(B, C, open) : mixPose(A, B, raise);
-                if (live && open > 0.9) {
-                    const w = now / 600 + a.s;
-                    p.T.add(tmpV.set(Math.cos(w) * 0.01 * a.s, Math.sin(w * 1.3) * 0.01, 0));
+            const glowAmt = clamp((t - 1.0) / 0.8) * (1 - mix);
+            sigilMesh.scale.setScalar(Math.max(0.001, glowAmt * (0.6 + 0.4 * open)));
+            sigilMesh.rotation.z = -tt * 0.6;
+            sigilMat.opacity = glowAmt * 0.3;
+            palmLight.intensity = glowAmt * (theme.light ? 0.12 : 0.3);
+            palmOrb.position.copy(emit);
+            const gather = clamp((t - 0.8) / 1.4);
+            palmOrb.scale.setScalar(Math.max(0.001, (0.035 + 0.025 * gather + Math.sin(tt * 6) * 0.004) * glowAmt));
+            palmOrb.material.opacity = glowAmt * 0.7;
+            fingers.forEach(f => f.tip.scale.setScalar(Math.max(0.001, glowAmt)));
+
+            // dust: drifts, then is pulled into the palm
+            const dp = dustPts.geometry.attributes.position, ds = dustPts.geometry.attributes.size, da = dustPts.geometry.attributes.alpha;
+            dust.forEach((d, i) => {
+                const k = ease(clamp((t - 0.6 - d.delay) / 1.4));
+                const sw = tt * 0.4 + d.ph;
+                const hx = d.home.x + Math.sin(sw) * 0.04, hy = d.home.y + Math.cos(sw * 1.2) * 0.04;
+                const ang = (1 - k) * 4 + d.ph, r = 1 - k;
+                const ox = (hx - emit.x) * r, oy = (hy - emit.y) * r;
+                dp.setXYZ(i, emit.x + ox * Math.cos(ang) - oy * Math.sin(ang), emit.y + ox * Math.sin(ang) + oy * Math.cos(ang), lerp(d.home.z, emit.z, k));
+                ds.setX(i, 5); da.setX(i, (k < 1 ? 0.5 * (1 - k * k) : 0) * (live ? 1 : 0) * (1 - mix));
+            });
+            dp.needsUpdate = ds.needsUpdate = da.needsUpdate = true;
+
+            // strokes: each particle launches from the palm when the pen passes its x and flies in on an arc
+            const sp = strokePts.geometry.attributes.position, ss = strokePts.geometry.attributes.size, sa = strokePts.geometry.attributes.alpha;
+            strokes.forEach((s, i) => {
+                const dc = ease(draw(s.ci));
+                const launch = t - 2.2 - curves[s.ci].delay - s.k * 1.2;         // seconds since launch
+                const f = live ? clamp(launch / 0.75) : 1;
+                let x, y, z, a;
+                if (f <= 0) { x = emit.x; y = emit.y; z = emit.z; a = 0; }
+                else {
+                    const e = ease(f);
+                    const cx = (emit.x + s.tgt.x) / 2 + s.spread.x * 4, cy = Math.max(emit.y, s.tgt.y) + 0.18 + s.spread.y * 3, cz = 0.25 + s.spread.z;
+                    const a1 = 1 - e;
+                    x = a1 * a1 * emit.x + 2 * a1 * e * cx + e * e * s.tgt.x;
+                    y = a1 * a1 * emit.y + 2 * a1 * e * cy + e * e * s.tgt.y;
+                    z = a1 * a1 * emit.z + 2 * a1 * e * cz + e * e * s.tgt.z;
+                    a = s.ci === 0 ? 0.75 : 1;
                 }
-                p.T.y += breath * 0.003;
-                solveArm(a, p.T, p.fd, p.pn);
-                setHand(a, p.curl, p.spread, p.th, live ? now / 1000 : 0);
-                const rv = clamp((open - 0.15) / 0.6) * (1 - mix);
-                const pulse = 1 + Math.sin(now / 300 + a.s) * 0.03;
-                a.ringA.scale.setScalar(Math.max(0.001, rv * pulse));
-                a.ringB.scale.setScalar(Math.max(0.001, rv * (0.9 + 0.1 * open)));
-                a.ringA.rotation.z = now / 1000 * 0.9 * a.s;
-                a.ringB.rotation.z = -now / 1000 * 0.35 * a.s;
-                a.ringA.material.opacity = rv; a.ringB.material.opacity = rv * 0.8;
-                a.glow.color.copy(theme.ember);
-                a.glow.intensity = rv * (theme.light ? 0.15 : 0.35);
+                const shimmer = Math.sin(tt * 2 + s.u * 18 + s.ci) * 0.0015 * (f >= 1 ? 1 : 0);
+                // a travelling highlight runs along each finished curve
+                const head = (tt * 0.22 + s.ci * 0.33) % 1.4;
+                const hl = live && dc >= 1 ? Math.max(0, 1 - Math.abs(s.k - head) * 14) : 0;
+                const sc = 1 - mix;
+                sp.setXYZ(i, lerp(x, s.tgt.x + s.spread.x * 8, mix), lerp(y + shimmer, s.tgt.y + s.spread.y * 8, mix), z);
+                ss.setX(i, (s.ci === 2 ? 7.5 : 6) * (f < 1 ? 1.3 : 1) + hl * 2.5);
+                sa.setX(i, a * sc * (theme.light && s.ci === 0 ? 0.8 : 1));
             });
-            fig.updateMatrixWorld(true);
-
-            // data particles
-            const pos = dataPts.geometry.attributes.position, size = dataPts.geometry.attributes.size, alpha = dataPts.geometry.attributes.alpha;
-            data.forEach((p, i) => {
-                const fit = ease(clamp((t - 2.1 - p.u * 0.7) / 1.8)) * (1 - mix);
-                const th = (1 - fit) * 5 + p.ph;
-                const dx = (p.noise.x - p.tgt.x) * (1 - fit), dy = (p.noise.y - p.tgt.y) * (1 - fit), dz = (p.noise.z - p.tgt.z) * (1 - fit);
-                const c = Math.cos(th), sn = Math.sin(th);
-                const w = now * 0.0005 + p.ph;
-                const x = p.tgt.x + dx * c - dy * sn + Math.sin(w) * 0.03 * (1 - fit);
-                const y = p.tgt.y + dx * sn + dy * c + Math.cos(w * 1.2) * 0.03 * (1 - fit) + (p.curve ? Math.sin(now * 0.002 + p.u * 12) * 0.0015 * fit : 0);
-                pos.setXYZ(i, x, y, p.tgt.z + dz);
-                size.setX(i, p.size * (0.7 + 0.3 * fit));
-                alpha.setX(i, p.a * (theme.light && !p.curve ? 0.7 : 1) * (0.35 + 0.65 * fit));
+            sp.needsUpdate = ss.needsUpdate = sa.needsUpdate = true;
+            pens.forEach((p, c) => {
+                const on = draw(c) > 0 && draw(c) < 1 ? 1 : 0;
+                p.position.copy(P(penU[c], curves[c].f(penU[c])));
+                p.scale.setScalar(Math.max(0.001, 0.07 * on * (1 - mix)));
             });
-            pos.needsUpdate = size.needsUpdate = alpha.needsUpdate = true;
 
-            // sparks from palms
-            const sp = sparkPts.geometry.attributes.position, ss = sparkPts.geometry.attributes.size, sa = sparkPts.geometry.attributes.alpha;
-            if (live && open > 0.2 && mix < 1) {
-                for (let k = 0; k < 4; k++) {
+            // sparks off the fingertips and palm
+            const kp = sparkPts.geometry.attributes.position, ks = sparkPts.geometry.attributes.size, ka = sparkPts.geometry.attributes.alpha;
+            if (live && open > 0.3 && mix < 1) {
+                for (let n = 0; n < 3; n++) {
                     const s = sparks.find(x => x.life <= 0); if (!s) break;
-                    const a = arms[k % 2];
-                    a.wrist.localToWorld(s.p.set((Math.random() - 0.5) * 0.06, -0.06 + (Math.random() - 0.5) * 0.06, 0.05));
+                    const src = Math.random() < 0.5 ? emit : fingers[(Math.random() * 4) | 0].tip.getWorldPosition(tmp);
+                    s.p.copy(src);
                     const ang = Math.random() * Math.PI * 2;
-                    s.v.set(Math.cos(ang) * 0.004, Math.sin(ang) * 0.004 + 0.002, Math.random() * 0.003);
+                    s.v.set(Math.cos(ang) * 0.003, Math.sin(ang) * 0.003 + 0.0015, Math.random() * 0.002);
                     s.life = 1;
                 }
             }
             sparks.forEach((s, i) => {
-                if (live && s.life > 0) { s.p.add(s.v); s.v.multiplyScalar(0.97); s.v.y += 0.00004; s.life -= 0.018; }
-                sp.setXYZ(i, s.p.x, s.p.y, s.p.z);
-                ss.setX(i, 5 * Math.max(0, s.life) + 1);
-                sa.setX(i, Math.max(0, s.life) * (1 - mix));
+                if (live && s.life > 0) { s.p.add(s.v); s.v.multiplyScalar(0.97); s.life -= 0.02; }
+                kp.setXYZ(i, s.p.x, s.p.y, s.p.z); ks.setX(i, 4 * Math.max(0, s.life) + 1); ka.setX(i, Math.max(0, s.life) * (1 - mix));
             });
-            sp.needsUpdate = ss.needsUpdate = sa.needsUpdate = true;
+            kp.needsUpdate = ks.needsUpdate = ka.needsUpdate = true;
 
-            // p* orb + label
-            const oa = clamp((t - 4.0) / 0.6) * (1 - mix * 2);
-            const pulse = 1 + Math.sin(now / 420) * 0.15 * (live ? 1 : 0);
-            orb.scale.setScalar(0.11 * pulse * Math.max(0.001, oa));
-            core.scale.setScalar(0.025 * Math.max(0.001, oa));
-            orb.material.opacity = oa; core.material.opacity = oa;
-            proj.copy(orb.position).project(camera);
-            const lx = (proj.x * 0.5 + 0.5) * W, ly = (-proj.y * 0.5 + 0.5) * H;
-            label.style.transform = `translate(${lx + 18}px, ${ly - 46}px)`;
-            label.style.opacity = oa;
+            // axes, guides, optimum markers
+            lineMat.opacity = 0.35 * clamp((t - 1.2) / 0.6) * (1 - mix);
+            const gm = clamp((t - 5.3) / 0.6) * (1 - mix);
+            guideMat.opacity = 0.8 * gm; guideMat2.opacity = 0.55 * gm;
+            const pulse = 1 + Math.sin(tt * 3) * 0.15;
+            orbMar.scale.setScalar(Math.max(0.001, 0.11 * pulse * gm)); orbMar.material.opacity = gm;
+            orbRev.scale.setScalar(Math.max(0.001, 0.06 * gm)); orbRev.material.opacity = gm;
+
+            labels.forEach(l => {
+                proj.copy(l.at()).project(camera);
+                const x = (proj.x * 0.5 + 0.5) * W + l.dx, y = (-proj.y * 0.5 + 0.5) * H + l.dy;
+                l.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+                l.el.style.opacity = (live ? l.show(t) : 1) * (1 - mix * 2);
+            });
 
             composer.render();
         }
 
-        function loop(now) {
-            frame(now, true);
-            raf = visible && !document.hidden && !reduce ? requestAnimationFrame(loop) : 0;
-        }
+        function loop(now) { frame(now, true); raf = visible && !document.hidden && !reduce ? requestAnimationFrame(loop) : 0; }
         const play = () => { if (!raf && !reduce) raf = requestAnimationFrame(loop); };
         const still = () => frame(performance.now(), false);
 
-        applyTheme();
-        layout();
-        hero.classList.add('has-3d');
+        applyTheme(); layout();
         if (reduce) still(); else play();
-
         new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) play(); }).observe(hero);
         document.addEventListener('visibilitychange', () => { if (!document.hidden) play(); });
         let rt;
         addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { layout(); if (reduce) still(); }, 120); });
         addEventListener('themechange', () => { applyTheme(); if (reduce) still(); });
         reduceMQ.addEventListener('change', e => { reduce = e.matches; if (reduce) { cancelAnimationFrame(raf); raf = 0; still(); } else play(); });
-        document.getElementById('refit').addEventListener('click', () => {
-            scatter();
-            t0 = performance.now() - 1500;
-            if (reduce) still();
-        });
         if (document.fonts) document.fonts.ready.then(() => { if (reduce) still(); });
     }
 
