@@ -267,6 +267,7 @@
         .mobile-menu.open a:nth-child(5) { transition-delay: 0.2s; }
         .mobile-menu.open a:nth-child(6) { transition-delay: 0.25s; }
         .mobile-menu.open a:nth-child(7) { transition-delay: 0.3s; }
+        .mobile-menu.open a:nth-child(8) { transition-delay: 0.35s; }
 
         /* ============ Buttons ============ */
         .btn {
@@ -770,6 +771,51 @@
             grid-template-columns: repeat(4, 1fr);
             gap: 1rem;
         }
+
+        /* ----- Story: good vs great, storyboard frames ----- */
+        .goodgreat { display: grid; grid-template-columns: 1fr 1.25fr; gap: 1rem; margin-bottom: 1rem; }
+        .gg { padding: 1.8rem; }
+        .gg h3 { font-family: var(--font-display); font-size: clamp(1.3rem, 1.8vw, 1.55rem); font-weight: 600; letter-spacing: -0.03em; margin: 0.6rem 0 1rem; }
+        .gg ul { list-style: none; display: grid; gap: 0.7rem; }
+        .gg li { display: flex; gap: 0.7rem; color: var(--muted); font-size: 0.97rem; }
+        .gg li::before { content: '—'; color: var(--dim); }
+        .gg.good .mono { color: var(--dim); }
+        .gg.great { border-color: rgba(var(--accent-rgb), 0.35); background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.08), var(--card) 55%); }
+        .gg.great .mono { color: var(--accent); }
+        .gg.great li { color: var(--text); }
+        .gg.great li::before { content: '✦'; color: var(--accent); }
+
+        .storyboard { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; position: relative; counter-reset: sc; }
+        .frame { padding: 1.2rem 1.2rem 1.4rem; display: flex; flex-direction: column; gap: 0.55rem; }
+        .frame .sc { display: flex; justify-content: space-between; color: var(--dim); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; }
+        .frame .sc b { color: var(--accent); font-weight: 500; }
+        .frame .sketch { aspect-ratio: 16 / 10; border: 1px dashed var(--line-strong, var(--line)); border-radius: 10px; display: grid; place-items: center; background: rgba(var(--text-rgb), 0.02); margin-bottom: 0.3rem; }
+        .frame .sketch svg { width: 78%; height: 78%; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+        .frame .sketch .hot { stroke: var(--accent); }
+        .frame .sketch .hotf { fill: var(--accent); stroke: none; }
+        .frame .sketch text { fill: var(--muted); stroke: none; font-family: var(--font-mono); font-size: 14px; }
+        .frame .sketch .draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.1s var(--ease-out) calc(var(--d, 0) * 120ms + 250ms); }
+        .frame.in .sketch .draw, html:not(.js) .frame .sketch .draw { stroke-dashoffset: 0; }
+        .frame h3 { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; letter-spacing: -0.02em; }
+        .frame p { color: var(--muted); font-size: 0.9rem; }
+        .frame .eg { margin-top: auto; padding-top: 0.6rem; border-top: 1px solid var(--line); color: var(--text); font-size: 0.86rem; font-style: italic; }
+        .story-foot { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 0.9rem; color: var(--dim); font-size: 0.72rem; }
+        .consult { margin-top: 1rem; padding: 1.8rem; display: grid; grid-template-columns: 0.9fr 1.6fr; gap: 1.5rem; align-items: start; }
+        .consult h3 { font-family: var(--font-display); font-size: clamp(1.3rem, 1.9vw, 1.6rem); font-weight: 600; letter-spacing: -0.03em; margin-top: 0.5rem; }
+        .consult .mono { color: var(--accent); }
+        .consult p { color: var(--muted); }
+        .consult p + p { margin-top: 0.7rem; }
+        @media (max-width: 1100px) { .storyboard { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 760px) {
+            .goodgreat, .consult { grid-template-columns: 1fr; }
+            .storyboard { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 560px) {
+            .storyboard { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 0.8rem; margin: 0 -1.25rem; padding: 0 1.25rem 0.6rem; scrollbar-width: none; }
+            .storyboard::-webkit-scrollbar { display: none; }
+            .frame { flex: 0 0 80%; scroll-snap-align: center; }
+            .story-foot span:first-child::after { content: ' · swipe →'; }
+        }
         .principle { padding: 1.8rem; display: flex; flex-direction: column; gap: 0.7rem; }
         .principle .mono { color: var(--accent); }
         .principle h3 { font-family: var(--font-display); font-size: clamp(1.35rem, 1.9vw, 1.6rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.12; }
@@ -1187,6 +1233,7 @@
         <ul class="nav-links">
             <li class="nav-indicator" aria-hidden="true"></li>
             <li><a href="#about">About</a></li>
+            <li><a href="#story">Story</a></li>
             <li><a href="#approach">Principles</a></li>
             <li><a href="#skills">Stack</a></li>
             <li><a href="#experience">Journey</a></li>
@@ -1210,12 +1257,13 @@
 
     <div class="mobile-menu" id="mobile-menu">
         <a href="#about"><span>01</span>About</a>
-        <a href="#approach"><span>02</span>Principles</a>
-        <a href="#skills"><span>03</span>Stack</a>
-        <a href="#experience"><span>04</span>Journey</a>
-        <a href="#projects"><span>05</span>Work</a>
-        <a href="#hobby"><span>06</span>Trading</a>
-        <a href="#contact"><span>07</span>Contact</a>
+        <a href="#story"><span>02</span>Story</a>
+        <a href="#approach"><span>03</span>Principles</a>
+        <a href="#skills"><span>04</span>Stack</a>
+        <a href="#experience"><span>05</span>Journey</a>
+        <a href="#projects"><span>06</span>Work</a>
+        <a href="#hobby"><span>07</span>Trading</a>
+        <a href="#contact"><span>08</span>Contact</a>
     </div>
 
     <main id="main">
@@ -1269,6 +1317,7 @@
                         <span class="tick mono"><b>GENAI</b> RAG · TEXT-TO-SQL · SENTIMENT</span>
                         <span class="tick mono"><b>BUILD</b> END-TO-END · CLOUD-NATIVE · SECURE</span>
                         <span class="tick mono"><b>EPAT</b> ALGO TRADING CERTIFIED</span>
+                        <span class="tick mono"><b>CRAFT</b> STORYBOARD · CONSULT · SHIP</span>
                     </div>
                     <div class="ticker-group" aria-hidden="true">
                         <span class="tick mono"><b>MARGIN</b> $25M+ <span class="up">▲</span></span>
@@ -1280,6 +1329,7 @@
                         <span class="tick mono"><b>GENAI</b> RAG · TEXT-TO-SQL · SENTIMENT</span>
                         <span class="tick mono"><b>BUILD</b> END-TO-END · CLOUD-NATIVE · SECURE</span>
                         <span class="tick mono"><b>EPAT</b> ALGO TRADING CERTIFIED</span>
+                        <span class="tick mono"><b>CRAFT</b> STORYBOARD · CONSULT · SHIP</span>
                     </div>
                 </div>
             </div>
@@ -1289,9 +1339,9 @@
         <section class="section" id="about">
             <div class="container">
                 <div class="section-head" data-reveal>
-                    <span class="section-index mono">01 — Expertise</span>
-                    <h2 class="section-title">Signal, not noise. <em>Measured in margin.</em></h2>
-                    <p class="section-sub">Practical, production-ready intelligence with lift you can put a number on.</p>
+                    <span class="section-index mono">01 — The ending first</span>
+                    <h2 class="section-title">Every good story starts with the ending. <em>Mine is measured in margin.</em></h2>
+                    <p class="section-sub">Here is where the work lands. The rest of this page is how it gets there.</p>
                 </div>
 
                 <div class="bento">
@@ -1365,11 +1415,95 @@
         </section>
 
         <!-- ============ Principles ============ -->
+
+        <!-- ============ Story ============ -->
+        <section class="section" id="story">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <span class="section-index mono">02 — The craft</span>
+                    <h2 class="section-title">Good data scientists find insights. <em>Great ones storyboard them.</em></h2>
+                    <p class="section-sub">A model nobody acts on is a very expensive opinion. Before I build anything, I sketch the story the data has to tell, and who has to believe it.</p>
+                </div>
+
+                <div class="goodgreat">
+                    <div class="spot gg good" data-reveal>
+                        <span class="mono">A good data scientist</span>
+                        <h3>Gets the model right.</h3>
+                        <ul>
+                            <li>Finds the signal in the noise</li>
+                            <li>Picks the right model and tunes it well</li>
+                            <li>Reports the accuracy metric</li>
+                        </ul>
+                    </div>
+                    <div class="spot gg great" data-reveal style="--d:1">
+                        <span class="mono">A great one</span>
+                        <h3>Gets the decision right.</h3>
+                        <ul>
+                            <li>Starts from the decision someone has to make, in their words</li>
+                            <li>Turns the insight into a story a leader can repeat in one sentence</li>
+                            <li>Stays until the number moves, and proves it did</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <ol class="storyboard" aria-label="How I storyboard a pricing decision">
+                    <li class="spot frame" data-reveal style="--d:0">
+                        <div class="sc mono"><span><b>SC 01</b></span><span>The hook</span></div>
+                        <div class="sketch" aria-hidden="true"><svg viewBox="0 0 160 100"><path class="draw" pathLength="1" d="M30 20 h100 a10 10 0 0 1 10 10 v30 a10 10 0 0 1 -10 10 h-62 l-18 16 v-16 h-20 a10 10 0 0 1 -10 -10 v-30 a10 10 0 0 1 10 -10z"/><text x="74" y="56" style="fill:var(--accent);font-size:30px;font-family:var(--font-display)">?</text></svg></div>
+                        <h3>Start with their question</h3>
+                        <p>Not "build a model". The business question, in the words of the person who owns it.</p>
+                        <p class="eg">"Can we raise price without losing customers?"</p>
+                    </li>
+                    <li class="spot frame" data-reveal style="--d:1">
+                        <div class="sc mono"><span><b>SC 02</b></span><span>The tension</span></div>
+                        <div class="sketch" aria-hidden="true"><svg viewBox="0 0 160 100"><path class="draw" pathLength="1" d="M14 80 C50 70 70 50 146 22"/><path class="draw hot" pathLength="1" d="M14 80 C60 78 90 76 146 84"/><text x="112" y="16">gut</text><text x="108" y="98">data</text></svg></div>
+                        <h3>Name what's at stake</h3>
+                        <p>Where the gut and the data disagree. That gap is the story.</p>
+                        <p class="eg">Volume is slipping and the instinct is to cut price.</p>
+                    </li>
+                    <li class="spot frame" data-reveal style="--d:2">
+                        <div class="sc mono"><span><b>SC 03</b></span><span>The insight</span></div>
+                        <div class="sketch" aria-hidden="true"><svg viewBox="0 0 160 100"><path pathLength="1" d="M16 12 v74 h132"/><path class="draw hot" pathLength="1" d="M18 20 C50 24 70 30 86 40 C96 48 100 70 146 80"/><circle class="hotf" cx="86" cy="40" r="5"/></svg></div>
+                        <h3>One chart, one sentence</h3>
+                        <p>GAMs show where demand really breaks, so the insight fits on a single slide.</p>
+                        <p class="eg">Customers barely react until a price gap, then fall off a cliff.</p>
+                    </li>
+                    <li class="spot frame" data-reveal style="--d:3">
+                        <div class="sc mono"><span><b>SC 04</b></span><span>The decision</span></div>
+                        <div class="sketch" aria-hidden="true"><svg viewBox="0 0 160 100"><path class="draw" pathLength="1" d="M20 50 H66 M66 50 L120 22 M66 50 L120 78"/><circle class="hotf" cx="126" cy="20" r="6"/><circle cx="126" cy="80" r="6"/><text x="134" y="25" style="fill:var(--accent)">✓</text></svg></div>
+                        <h3>Make the trade-off visible</h3>
+                        <p>Margin against volume, with the options laid out. Leaders pick; the model informs.</p>
+                        <p class="eg">Price at the margin peak, not past the cliff: margin up, volume held.</p>
+                    </li>
+                    <li class="spot frame" data-reveal style="--d:4">
+                        <div class="sc mono"><span><b>SC 05</b></span><span>The proof</span></div>
+                        <div class="sketch" aria-hidden="true"><svg viewBox="0 0 160 100"><path pathLength="1" d="M16 86 h132"/><path class="draw" pathLength="1" d="M34 86 v-20 M62 86 v-28 M90 86 v-36"/><path class="draw hot" pathLength="1" d="M118 86 v-66"/><path class="draw hot" pathLength="1" d="M110 28 l8 -8 8 8"/></svg></div>
+                        <h3>Close the loop</h3>
+                        <p>Test against a control, roll out, then report the number that moved, not the R².</p>
+                        <p class="eg">Pilot, rollout, then $25M+ in margin across 8 markets.</p>
+                    </li>
+                </ol>
+                <div class="story-foot mono"><span>Storyboard · how I frame a pricing decision</span><span>Example simplified for illustration</span></div>
+
+                <div class="spot consult" data-reveal>
+                    <div>
+                        <span class="mono">Where I learned it</span>
+                        <h3>Three years of consulting taught me the room matters as much as the model.</h3>
+                    </div>
+                    <div>
+                        <p>At The Math Company I worked with Fortune 500 clients, where every engagement started with framing an ambiguous business question and ended with a leadership readout. I learned to storyboard before I modeled, to cut a deck to the three slides that matter, and to leave every meeting with a decision.</p>
+                        <p>At Shell, that habit is why pricing recommendations land with market teams in 8 countries: the GAM does the math, and the story gets it adopted.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section class="section" id="approach">
             <div class="container">
                 <div class="section-head" data-reveal>
-                    <span class="section-index mono">02 — Principles</span>
+                    <span class="section-index mono">03 — The rules of the craft</span>
                     <h2 class="section-title">The principles <em>I operate with.</em></h2>
+                    <p class="section-sub">A story is only as good as the system behind it. These keep mine honest.</p>
                 </div>
                 <ol class="principles">
                     <li class="spot principle" data-reveal><span class="mono">01</span><h3>Ship systems, not notebooks.</h3><p>End to end, in the cloud, with tests and CI/CD. If it doesn't run in production, it's a hypothesis.</p></li>
@@ -1384,8 +1518,8 @@
         <section class="section" id="skills">
             <div class="container">
                 <div class="section-head" data-reveal>
-                    <span class="section-index mono">03 — Stack</span>
-                    <h2 class="section-title">Tools chosen for signal, <em>stability and speed to ship.</em></h2>
+                    <span class="section-index mono">04 — The toolkit</span>
+                    <h2 class="section-title">Every story needs props. <em>These are mine.</em></h2>
                 </div>
                 <div class="skills-grid">
                     <div class="spot skill-col" data-reveal>
@@ -1401,9 +1535,9 @@
                         </ul>
                     </div>
                     <div class="spot skill-col" data-reveal style="--d:2">
-                        <header><h3>Business & Strategy</h3><span class="mono">C</span></header>
+                        <header><h3>Story & Strategy</h3><span class="mono">C</span></header>
                         <ul class="chips">
-                            <li>Pricing Strategy</li><li>Solution Architecture</li><li>Technical Auditing</li><li>Governance</li><li>Stakeholder Management</li><li>Agile & Scrum</li><li>Azure</li><li>GCP</li>
+                            <li>Data Storytelling</li><li>Storyboarding</li><li>Executive Readouts</li><li>Client Consulting</li><li>Pricing Strategy</li><li>Solution Architecture</li><li>Technical Auditing</li><li>Governance</li><li>Stakeholder Management</li><li>Agile & Scrum</li><li>Azure</li><li>GCP</li>
                         </ul>
                     </div>
                     <div class="spot skill-col wide" data-reveal>
@@ -1426,9 +1560,9 @@
         <section class="section" id="experience">
             <div class="container">
                 <div class="section-head" data-reveal>
-                    <span class="section-index mono">04 — Journey</span>
-                    <h2 class="section-title">From classroom to <em>$25M in production.</em></h2>
-                    <p class="section-sub">Driving data-led decisions at global organizations.</p>
+                    <span class="section-index mono">05 — The journey</span>
+                    <h2 class="section-title">Consultant, then builder, <em>then owner of the number.</em></h2>
+                    <p class="section-sub">Each stop added a chapter: client craft at a consultancy, then production scale at Shell.</p>
                 </div>
 
                 <div class="timeline">
@@ -1461,7 +1595,7 @@
                             <div class="t-meta mono"><span>Jan 2021 — Oct 2023</span><span>Bangalore, IN</span></div>
                             <h3>Associate, Data Science & Engineering</h3>
                             <p class="t-org">The Math Company</p>
-                            <p><strong>GenAI & MLOps.</strong> Built enterprise GenAI tools with OpenAI, Hugging Face and LangChain for sentiment analysis, text-to-SQL and document querying. Developed real-time alert classification and multi-SKU forecasting on Azure ML and Databricks, secure CI/CD for Streamlit apps, and assortment and brand platforms for Fortune 500 CPG clients.</p>
+                            <p><strong>Consulting for Fortune 500 clients.</strong> Framed ambiguous business questions with client teams and storyboarded findings into leadership readouts. Built enterprise GenAI tools with OpenAI, Hugging Face and LangChain for sentiment analysis, text-to-SQL and document querying. Developed real-time alert classification and multi-SKU forecasting on Azure ML and Databricks, secure CI/CD for Streamlit apps, and assortment and brand platforms for CPG clients.</p>
                         </div>
                     </div>
 
@@ -1483,8 +1617,8 @@
         <section class="section" id="projects">
             <div class="container">
                 <div class="section-head" data-reveal>
-                    <span class="section-index mono">05 — Work</span>
-                    <h2 class="section-title">Selected builds <em>that ship, scale and stay maintainable.</em></h2>
+                    <span class="section-index mono">06 — The proof</span>
+                    <h2 class="section-title">Three stories, <em>told in shipped systems.</em></h2>
                 </div>
 
                 <div class="projects">
@@ -1571,7 +1705,7 @@
         <section class="section" id="hobby">
             <div class="container">
                 <div class="section-head" data-reveal>
-                    <span class="section-index mono">06 — After hours</span>
+                    <span class="section-index mono">07 — The side quest</span>
                     <h2 class="section-title">Algorithmic trading, <em>engineered like production.</em></h2>
                     <p class="section-sub">Trading is where I practice what I preach: small, rules-based strategies, built and run as complete systems.</p>
                 </div>
@@ -1610,9 +1744,9 @@
     <!-- ============ Footer ============ -->
     <footer id="contact">
         <div class="container">
-            <span class="cta-kicker mono">07 — Contact</span>
+            <span class="cta-kicker mono">08 — The next chapter</span>
             <a class="big-cta" href="mailto:pranesh1213@gmail.com">Let's talk<span class="dot">.</span></a>
-            <p class="section-sub" style="margin-top:1.6rem">Interested in data-driven solutions, AI innovation, pricing analytics or quant systems? My inbox is open.</p>
+            <p class="section-sub" style="margin-top:1.6rem">Have a question the data hasn't answered yet? Pricing, GenAI, ML platforms or quant systems: let's storyboard it together.</p>
             <div class="contact-row">
                 <a class="btn btn-primary" href="mailto:pranesh1213@gmail.com" data-magnetic><svg class="icon"><use href="#i-mail"/></svg> pranesh1213@gmail.com</a>
                 <button class="btn btn-ghost" type="button" id="copy-email" data-email="pranesh1213@gmail.com" data-magnetic><svg class="icon"><use href="#i-copy"/></svg> Copy email</button>
