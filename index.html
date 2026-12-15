@@ -1212,8 +1212,9 @@
             .menu-btn { display: inline-grid; }
             .nav { background: var(--nav-bg); border-color: var(--line); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
             .hero { align-items: flex-start; }
-            .hero-inner { padding-top: 7.5rem; padding-bottom: 29rem; }
-            .fit-label { left: auto; right: 1.25rem; bottom: 4.6rem; }
+            .hero { --stage: min(25rem, 52svh); }
+            .hero-inner { padding-top: calc(5.5rem + var(--stage)); padding-bottom: 5.5rem; }
+            .fit-label { left: auto; right: 1.25rem; bottom: auto; top: calc(5.5rem + var(--stage) - 2.6rem); }
             
             .scroll-cue { display: none; }
             .container { padding-left: 1.25rem; padding-right: 1.25rem; }
@@ -1367,7 +1368,7 @@
                         <span class="line split" aria-hidden="true">Pranesh</span>
                         <span class="line split" aria-hidden="true">Senthilkumar<span class="accent-word">.</span></span>
                     </h1>
-                    <p class="hero-punch hero-fade" style="--d:1">Data into decisions. <span>Decisions into margin.</span></p>
+                    <p class="hero-punch hero-fade" style="--d:1">I do the math, ship the system, <span>and own the number.</span></p>
                     <p class="hero-pitch hero-fade" style="--d:2">
                         <strong>$25M+ in margin across 8 markets</strong>, from non-linear elasticity models to cloud systems that run themselves. Pricing engines, ML platforms, GenAI and, after hours, algo trading.
                     </p>
@@ -2565,10 +2566,11 @@
             camera.aspect = W / H;
             const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
             if (W < 820) {
-                const cb = document.querySelector('.hero-copy').getBoundingClientRect().bottom - r.top;
-                const room = Math.max(300, H - cb - 100);
-                const span = 0.8 * H / room;
-                view = { cx: 0.5, cy: (cb + room / 2 + 10) / H, dist: span / (2 * tan) };
+                // phones: the stage sits above the copy, between the nav and the badge
+                const ct = document.querySelector('.hero-copy').getBoundingClientRect().top - r.top;
+                const top = 76, room = Math.max(260, ct - top - 8);
+                const span = 0.84 * H / room;
+                view = { cx: 0.5, cy: (top + room / 2) / H, dist: span / (2 * tan) };
             } else {
                 const span = 1.2;
                 view = { cx: W < 1100 ? 0.76 : 0.73, cy: 0.5, dist: span / (2 * tan) };
@@ -2709,7 +2711,7 @@
             composer.render();
         }
 
-        const stageBottom = () => Math.min(H, view.cy * H + H * 0.32);
+        const stageBottom = () => Math.min(H, W < 820 ? view.cy * H * 2 : view.cy * H + H * 0.32);
         // on phones the stage starts below the fold: hold the intro until the chart scrolls into view
         let armed = false;
         const stageInView = () => scrollY + innerHeight > view.cy * H + 40;
