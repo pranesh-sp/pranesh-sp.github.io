@@ -1267,7 +1267,7 @@
                         <span class="tick mono"><b>STACK</b> AZURE · DATABRICKS · MLFLOW</span>
                         <span class="tick mono"><b>MODELS</b> GAM · NON-LINEAR ELASTICITY · PRICE SURFACES</span>
                         <span class="tick mono"><b>GENAI</b> RAG · TEXT-TO-SQL · SENTIMENT</span>
-                        <span class="tick mono"><b>BUILD</b> END-TO-END · CLOUD-NATIVE</span>
+                        <span class="tick mono"><b>BUILD</b> END-TO-END · CLOUD-NATIVE · SECURE</span>
                         <span class="tick mono"><b>EPAT</b> ALGO TRADING CERTIFIED</span>
                     </div>
                     <div class="ticker-group" aria-hidden="true">
@@ -1278,7 +1278,7 @@
                         <span class="tick mono"><b>STACK</b> AZURE · DATABRICKS · MLFLOW</span>
                         <span class="tick mono"><b>MODELS</b> GAM · NON-LINEAR ELASTICITY · PRICE SURFACES</span>
                         <span class="tick mono"><b>GENAI</b> RAG · TEXT-TO-SQL · SENTIMENT</span>
-                        <span class="tick mono"><b>BUILD</b> END-TO-END · CLOUD-NATIVE</span>
+                        <span class="tick mono"><b>BUILD</b> END-TO-END · CLOUD-NATIVE · SECURE</span>
                         <span class="tick mono"><b>EPAT</b> ALGO TRADING CERTIFIED</span>
                     </div>
                 </div>
@@ -1374,7 +1374,7 @@
                 <ol class="principles">
                     <li class="spot principle" data-reveal><span class="mono">01</span><h3>Ship systems, not notebooks.</h3><p>End to end, in the cloud, with tests and CI/CD. If it doesn't run in production, it's a hypothesis.</p></li>
                     <li class="spot principle" data-reveal style="--d:1"><span class="mono">02</span><h3>Backtest before you believe.</h3><p>A habit from the trading desk: out-of-sample, or it didn't happen.</p></li>
-                    <li class="spot principle" data-reveal style="--d:2"><span class="mono">03</span><h3>Guardrails before speed.</h3><p>Every automated decision ships with bounds, fallbacks and alerts.</p></li>
+                    <li class="spot principle" data-reveal style="--d:2"><span class="mono">03</span><h3>Secure by default.</h3><p>Private networks, least-privilege access and no secrets in code. Every automated decision ships with bounds, fallbacks and alerts.</p></li>
                     <li class="spot principle" data-reveal style="--d:3"><span class="mono">04</span><h3>AI for speed. Me for judgment.</h3><p>AI tools help me build faster. The accountability stays with me.</p></li>
                 </ol>
             </div>
@@ -1397,7 +1397,7 @@
                     <div class="spot skill-col" data-reveal style="--d:1">
                         <header><h3>Engineering & DevOps</h3><span class="mono">B</span></header>
                         <ul class="chips">
-                            <li>PySpark</li><li>Azure Pipelines</li><li>Git</li><li>CI/CD</li><li>Unit Testing</li><li>API Development</li><li>Azure DevOps</li><li>Azure App Service</li><li>Streamlit</li><li>Co.dx</li><li>Tableau</li><li>Azure Data Engineering</li>
+                            <li>PySpark</li><li>Azure Pipelines</li><li>Git</li><li>CI/CD</li><li>Unit Testing</li><li>API Development</li><li>Azure DevOps</li><li>Azure App Service</li><li>Tailscale & Zero-trust Networking</li><li>Secrets Management</li><li>Streamlit</li><li>Co.dx</li><li>Tableau</li><li>Azure Data Engineering</li>
                         </ul>
                     </div>
                     <div class="spot skill-col" data-reveal style="--d:2">
@@ -1409,7 +1409,7 @@
                     <div class="spot skill-col wide" data-reveal>
                         <header><h3>Quant & Algo Trading</h3><span class="mono">D</span></header>
                         <ul class="chips">
-                            <li>EPAT (QuantInsti)</li><li>Strategy Backtesting</li><li>Walk-forward Validation</li><li>Quant Research in Python</li><li>Time-series & Statistical Modeling</li><li>Risk & Position Sizing</li><li>Broker APIs & Execution</li><li>Market Data Pipelines</li>
+                            <li>EPAT (QuantInsti)</li><li>Strategy Backtesting</li><li>Walk-forward Validation</li><li>Quant Research in Python</li><li>Time-series & Statistical Modeling</li><li>Risk & Position Sizing</li><li>Broker APIs & Execution</li><li>Forward Testing</li><li>Market Data Pipelines</li>
                         </ul>
                     </div>
                     <div class="spot skill-col wide" data-reveal style="--d:1">
@@ -1579,25 +1579,26 @@
                     <div class="spot hobby-copy" data-reveal>
                         <span class="badge mono"><span class="logo-dot" aria-hidden="true"></span>EPAT certified · QuantInsti</span>
                         <h3>A trading desk that runs itself</h3>
-                        <p>I completed EPAT, the Executive Programme in Algorithmic Trading, and treat every strategy like a production service. Market data flows in on a schedule, research and backtests live in versioned, tested code, and execution, logging and alerts run in the cloud instead of on a laptop.</p>
+                        <p>I completed EPAT, the Executive Programme in Algorithmic Trading, and treat every strategy like a production service. Market data flows in on a schedule, research and backtests live in versioned, tested code, and execution, logging and alerts run in the cloud instead of on a laptop. Security is part of the build: the forward-testing system sits on a private Tailscale network, with no ports open to the internet and access limited to my own devices.</p>
                         <ul class="rules">
                             <li><span class="mono">01</span>Backtest before belief: walk-forward and out-of-sample</li>
                             <li><span class="mono">02</span>Risk controls over clever signals</li>
                             <li><span class="mono">03</span>Automate everything, monitor everything</li>
-                            <li><span class="mono">04</span>Every trade is a data point</li>
+                            <li><span class="mono">04</span>Private by default: Tailscale, zero open ports</li>
+                            <li><span class="mono">05</span>Every trade is a data point</li>
                         </ul>
                     </div>
                     <div class="spot chart-card" data-reveal style="--d:1">
                         <div class="chart-head mono"><span class="sym">STRAT-01 · 1D</span><span>MA(7)</span></div>
                         <svg id="candles" viewBox="0 0 600 240" role="img" aria-label="Illustrative candlestick chart with a moving average"></svg>
-                        <div class="stages mono" aria-label="Strategy lifecycle"><span>Data</span>→<span>Signal</span>→<span>Backtest</span>→<span>Paper</span>→<span>Live</span>→<span>Monitor</span></div>
+                        <div class="stages mono" aria-label="Strategy lifecycle"><span>Data</span>→<span>Signal</span>→<span>Backtest</span>→<span>Forward test</span>→<span>Live</span>→<span>Monitor</span></div>
                         <div class="chart-foot mono">Illustrative data · not financial advice</div>
                     </div>
                     <div class="spot bridge" data-reveal>
                         <h3>How the desk sharpens the day job</h3>
                         <div class="bridge-rows">
                             <div><span class="from mono">Backtesting rigor →</span><span class="to">Model validation</span><p>Walk-forward tests and leakage checks carry straight into how I validate elasticity and forecasting models.</p></div>
-                            <div><span class="from mono">Risk limits →</span><span class="to">Production guardrails</span><p>Thinking in drawdowns and position limits shapes the bounds and fallbacks I put around automated decisions.</p></div>
+                            <div><span class="from mono">Risk limits →</span><span class="to">Production guardrails</span><p>Thinking in drawdowns and position limits, and keeping the desk on a private network, shapes the bounds, fallbacks and access controls I put around production systems.</p></div>
                             <div><span class="from mono">Reading price action →</span><span class="to">Pricing intuition</span><p>Watching how markets react to price builds instinct for elasticity and competitive response in fuel pricing.</p></div>
                         </div>
                     </div>
