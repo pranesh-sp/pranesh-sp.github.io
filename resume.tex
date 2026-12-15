@@ -1,164 +1,151 @@
 %-------------------------
-% Resume in Latex
-% Author : Sourabh Bajaj
-% Website: https://github.com/sb2nov/resume
-% License : MIT
-%------------------------
+% Resume in LaTeX
+% Based on Sourabh Bajaj's template (MIT): https://github.com/sb2nov/resume
+%-------------------------
 
-\documentclass[letterpaper,11pt]{article}
+\documentclass[letterpaper,10pt]{article}
 
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
 \usepackage{latexsym}
 \usepackage[empty]{fullpage}
 \usepackage{titlesec}
-\usepackage{marvosym}
-\usepackage[usenames,dvipsnames]{color}
-\usepackage{verbatim}
+\usepackage[dvipsnames]{xcolor}
 \usepackage{enumitem}
-\usepackage[pdftex]{hyperref}
+\usepackage[hidelinks]{hyperref}
 \usepackage{fancyhdr}
 
+\hypersetup{
+  pdftitle={Pranesh Senthilkumar - Resume},
+  pdfauthor={Pranesh Senthilkumar},
+  pdfsubject={Data Scientist / AI Engineer}
+}
 
 \pagestyle{fancy}
-\fancyhf{} % clear all header and footer fields
-\fancyfoot{}
+\fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
+\setlength{\footskip}{12pt}
 
-% Adjust margins
-\addtolength{\oddsidemargin}{-0.375in}
-\addtolength{\evensidemargin}{-0.375in}
+% Margins
+\addtolength{\oddsidemargin}{-0.4in}
+\addtolength{\evensidemargin}{-0.4in}
 \addtolength{\textwidth}{1in}
-\addtolength{\topmargin}{-.5in}
-\addtolength{\textheight}{1.0in}
+\addtolength{\topmargin}{-0.55in}
+\addtolength{\textheight}{1.2in}
 
 \urlstyle{same}
-
 \raggedbottom
 \raggedright
 \setlength{\tabcolsep}{0in}
 
-% Sections formatting
-\titleformat{\section}{
-  \vspace{-4pt}\scshape\raggedright\large
-}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+\definecolor{accent}{HTML}{B5141A}
+
+% Section headings
+\titleformat{\section}
+  {\vspace{-3pt}\scshape\raggedright\large\color{accent}}
+  {}{0em}{}
+  [\color{black}\titlerule]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
 
 %-------------------------
 % Custom commands
-\newcommand{\resumeItem}[2]{
-  \item\small{
-    \textbf{#1}{: #2 \vspace{-2pt}}
-  }
-}
+\newcommand{\resumeItem}[2]{\item\small{\textbf{#1}: #2}}
+\newcommand{\resumeLine}[1]{\item\small{#1}}
 
-\newcommand{\resumeSubheading}[4]{
-  \vspace{-1pt}\item
-    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & #2 \\
-      \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-5pt}
-}
+% Company / school line: name, location
+\newcommand{\resumeCompany}[2]{%
+  \item[]\begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & \small #2 \\
+  \end{tabular*}\vspace{-2pt}}
 
-\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-4pt}}
+% Role line: title, dates
+\newcommand{\resumeRole}[2]{%
+  \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+    \textit{\small #1} & \textit{\small #2} \\
+  \end{tabular*}\vspace{-3pt}}
 
-\renewcommand{\labelitemii}{$\circ$}
-
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*]}
-\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+\newcommand{\resumeHeadingListStart}{\begin{itemize}[leftmargin=0pt,label={},itemsep=2pt,topsep=0pt]}
+\newcommand{\resumeHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=14pt,label=\textbullet,itemsep=0.5pt,topsep=1pt,parsep=0pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{1pt}}
 
 %-------------------------------------------
-%%%%%%  CV STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-
 \begin{document}
 
 %----------HEADING-----------------
 \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
-  \textbf{\href{https://www.linkedin.com/in/pranesh-senthilkumar-049303150/}{\Large Pranesh Senthilkumar}} & Email : \href{mailto:pranesh1213@gmail.com}{pranesh1213@gmail.com}\\
-  \href{https://www.linkedin.com/in/pranesh-senthilkumar-049303150/}{https://www.linkedin.com/in/pranesh-senthilkumar-049303150/} & Mobile : +91 88701 82376 \\
+  {\LARGE\textbf{Pranesh Senthilkumar}} & Email: \href{mailto:pranesh1213@gmail.com}{pranesh1213@gmail.com} \\[2pt]
+  \small Data Scientist / AI Engineer $\cdot$ Chennai, IN & Mobile: +91 88701 82376 \\
+  \small\href{https://pranesh-sp.github.io/}{pranesh-sp.github.io} $|$ \href{https://www.linkedin.com/in/pranesh-senthilkumar-049303150/}{LinkedIn} & Open to relocation: Dubai, UAE \\
 \end{tabular*}
 
+%-----------SUMMARY-----------------
+\section{Summary}
+\small{Data Scientist / AI Engineer with 5+ years shipping production ML, pricing optimisation and GenAI systems. I own delivery end to end, from framing the business question and storyboarding the insight for decision-makers to modelling, deployment and governance. \$25M+ measured margin across 8 fuel markets; 12x faster market rollout. Consulting background; EPAT-certified.}
 
-%-----------EDUCATION-----------------
-\section{Education}
-  \resumeSubHeadingListStart
-    \resumeSubheading
-      {Amrita Vishwa Vidyapeetham}{Coimbatore, IN}
-      {B.Tech in Computer Science and Engineering;  CGPA: 7.45}{June 2017 -- May. 2021}
-  \resumeSubHeadingListEnd
-
+%-----------SKILLS-----------------
 \section{Skills}
- \resumeSubHeadingListStart
-   \item{\textbf{Technical Skills}{: Python, OOP, Design Patterns, SOLID Principles, SQL, PySpark, Databricks, Azure ML, Azure DevOps, Git, Streamlit, mlflow, Co.dx, Tableau, Huggingface, OpenAI, Langchain, LLAMA Index, Azure App Service, Azure Pipelines, API Development, Unit Testing, CI/CD, Cloud Computing}}
-   \item{\textbf{Data Science and ML}{: Elasticity Modelling, Linear Regression, Random Forest, XGBoost, Time Series Forecasting, Generative AI (RAG Systems)}}
-   \item{\textbf{Core Competencies}{: Pricing Analytics, Solution Architecture, Technical Auditing, Story-boarding , Stakeholder Management, Agile Delivery}}
-   \item{\textbf{Certifications}{: DataIKU Core Designer, Google Cloud Big Data \& ML Fundamentals, Introduction to Generative AI}}
- \resumeSubHeadingListEnd
-
+\resumeItemListStart
+  \resumeItem{Pricing, ML \& Optimisation}{Price elasticity modelling, Generalized Additive Models (GAMs), prescriptive optimisation, pricing-surface and scenario simulation, time-series forecasting, XGBoost, Random Forest, regression, classification, segmentation}
+  \resumeItem{GenAI \& AI Engineering}{RAG systems, agentic AI, LLM orchestration (LangChain, LlamaIndex), OpenAI, Hugging Face, prompt and context engineering, text-to-SQL, LLM evaluation and monitoring}
+  \resumeItem{Engineering \& MLOps}{Python (OOP, SOLID, design patterns), SQL, PySpark, Databricks, Azure ML, MLflow, Git, CI/CD (Azure DevOps), API development, unit testing, SonarQube, model deployment and monitoring}
+  \resumeItem{Cloud, Security \& Storytelling}{Azure (ML, App Service, Pipelines), VNet isolation, Tailscale zero-trust networking, Streamlit, Tableau; problem framing, data storyboarding, executive readouts}
+\resumeItemListEnd
 
 %-----------EXPERIENCE-----------------
 \section{Experience}
-  \resumeSubHeadingListStart
+\resumeHeadingListStart
 
-        \resumeSubheading
-          {Shell India Markets Pvt Ltd}{Chennai, IN}
-          {Data Scientist}{Nov 2025 – Present}
-          \resumeItemListStart
-            \resumeItem{Global Pricing Strategy}
-              {Lead B2C and B2B fuels pricing using product-level price elasticities across US, UK, Czech Republic, and Philippines; drive $25M business value via optimized rack and retail recommendations.}
-            \resumeItem{B2B Wholesale Pricing}
-              {Shape US wholesale rack pricing frameworks with elasticity-driven guardrails and scenario analysis.}
-            \resumeItem{Delivery Discipline}
-              {Keep production systems reliable with audit-ready workflows, clean repos, and tight stakeholder rhythms.}
-          \resumeItemListEnd
+  \resumeCompany{Shell India Markets Pvt Ltd}{Chennai, IN}
+  \resumeRole{Data Scientist}{Nov 2025 -- Present}
+  \resumeItemListStart
+    \resumeItem{Prescriptive Pricing \& Scenario Simulation}{Lead B2C and B2B fuels pricing across 8 markets (US, UK, PH, CZ, AT, CH, PL, NL) with product-level elasticity and optimisation models; rack and retail price recommendations drive \$25M+ in margin.}
+    \resumeItem{GAM-Based Price Response Modelling}{Model non-linear price-volume response with GAMs to capture threshold effects linear elasticity misses; simulate pricing surfaces and margin trade-offs.}
+    \resumeItem{Large-Scale Data \& Production Ownership}{Engineer PySpark/Databricks pipelines over high-volume data; keep live pricing systems reliable with CI/CD, monitoring and audit-ready governance.}
+    \resumeItem{AI \& Code Quality Assurance Auditor}{Audit peer teams' projects for code quality, reproducibility and responsible AI practice.}
+  \resumeItemListEnd
 
-        \resumeSubheading
-          {Shell India Markets Pvt Ltd}{Chennai, IN}
-          {Associate Data Scientist}{Nov 2023 – Nov 2025}
-          \resumeItemListStart
-            \resumeItem{Retail Fuels Optimization}
-              {Delivered OptiML pricing solutions across US, UK, Czech Republic, and Philippines with elasticity models; realized $25M margin lift.}
-            \resumeItem{Deployment Accelerator}
-              {Built accelerator that cut market rollout from 4 months to 2 weeks while preserving reproducibility and audit compliance.}
-            \resumeItem{Governance & Collaboration}
-              {Maintained silver inner-source standards (Git, Apiiro, SonarQube) and coordinated pricing, data engineering, and leadership stakeholders.}
-          \resumeItemListEnd
+  \resumeRole{Associate Data Scientist}{Nov 2023 -- Nov 2025}
+  \resumeItemListStart
+    \resumeItem{Reusable Frameworks \& Accelerators}{Built a config-driven deployment accelerator with reusable libraries that cut new-market rollout from 4 months to 2 weeks (12x), with reproducibility and audit compliance intact.}
+    \resumeItem{Retail Fuels Optimisation \& Governance}{Delivered OptiML elasticity and optimisation under silver inner-source standards (Git, SonarQube, Apiiro, unit tests, CI/CD); shipped Streamlit and Tableau decision interfaces.}
+  \resumeItemListEnd
 
-    \resumeSubheading
-      {The Math Company Pvt Ltd}{Bangalore, IN}
-      {Associate – Data Science and Engineering}{Jan 2021 – Oct 2023}
-      \resumeItemListStart
-        \resumeItem{GenAI Delivery}
-          {Built RAG, text-to-SQL, and sentiment tools on OpenAI/Huggingface/Langchain with enterprise controls.}
-        \resumeItem{MLOps Platforms}
-          {Shipped real-time alert classification and multi-SKU forecasting on Databricks and Azure ML with CI/CD and mlflow.}
-        \resumeItem{Secure Deployments}
-          {Hardened Streamlit apps with VNet isolation, monitoring, and repeatable pipelines.}
-        \resumeItem{Retail/CPG Solutions}
-          {Delivered assortment optimization and brand management tooling for Fortune 500 clients.}
-      \resumeItemListEnd
+  \resumeCompany{The Math Company Pvt Ltd}{Bangalore, IN}
+  \resumeRole{Associate -- Data Science and Engineering (analytics consulting)}{Jan 2021 -- Oct 2023}
+  \resumeItemListStart
+    \resumeItem{Consulting for Fortune 500 Clients}{Framed ambiguous business questions with client teams and turned findings into storyboarded leadership readouts that led to decisions.}
+    \resumeItem{GenAI \& LLM Applications}{Built enterprise RAG document querying, text-to-SQL and sentiment products on OpenAI, Hugging Face, LangChain and LlamaIndex, with evaluation and access controls.}
+    \resumeItem{Production ML Platforms}{Shipped real-time alert classification, multi-SKU forecasting and assortment optimisation on Databricks and Azure ML with MLflow tracking and CI/CD.}
+    \resumeItem{APIs \& Secure Deployment}{Delivered API and Streamlit services hardened with VNet isolation, monitoring and repeatable Azure pipelines.}
+  \resumeItemListEnd
 
-  \resumeSubHeadingListEnd
-
+\resumeHeadingListEnd
 
 %-----------PROJECTS-----------------
+\section{Projects}
+\resumeItemListStart
+  \resumeItem{Algorithmic Trading Platform (personal)}{Rules-based strategies run as a complete cloud system: scheduled market-data pipelines, tested research code, walk-forward backtests, automated execution and alerts; forward testing secured on a private Tailscale network.}
+\resumeItemListEnd
+
+%-----------EDUCATION-----------------
+\section{Education \& Certifications}
+\resumeHeadingListStart
+  \resumeCompany{Amrita Vishwa Vidyapeetham}{Coimbatore, IN}
+  \resumeRole{B.Tech in Computer Science and Engineering; CGPA: 7.45}{Jun 2017 -- May 2021}
+\resumeHeadingListEnd
+\resumeItemListStart
+  \resumeLine{\textbf{EPAT}, Executive Programme in Algorithmic Trading (QuantInsti); Dataiku Core Designer; Google Cloud Big Data \& ML Fundamentals; Introduction to Generative AI}
+\resumeItemListEnd
+
+%-----------ACHIEVEMENTS-----------------
 \section{Achievements}
-  \resumeSubHeadingListStart
-    \resumeSubItem{Higher Rating in Annual Performance Review in 2024}
-      {Awarded Higher rating in the annual performance review for the year 2024 based on cosistent performance.}
-    \resumeSubItem{Runner Up in Story Telling Competition}
-      {Runner-up in a story telling competition that required analysing, hypothesising and storyboarding based on data.}
-    \resumeSubItem{Workshops,Trainings and Sessions Conducted}
-      {Conducted sessions for peers in topics - GenAi - RAG Systems, Python Programming and Best Practices, MLOPS using Databricks, MLOPS using Azure ML, mlflow, Streamlit, pyspark }
+\resumeItemListStart
+  \resumeItem{APEX Award}{Recognised at Shell for the quality of project deliverables.}
+  \resumeItem{Higher Performance Rating, 2024 \& 2025}{Higher rating in the annual performance review in back-to-back years.}
+  \resumeItem{Enablement \& Storytelling}{Ran internal sessions on GenAI/RAG, Python best practices, MLOps (Databricks, Azure ML), MLflow and PySpark; runner-up in a data storyboarding competition.}
+\resumeItemListEnd
 
-  \resumeSubHeadingListEnd
-
-%
-%--------PROGRAMMING SKILLS------------
-
- \resumeSubHeadingListEnd
-
-
-%-------------------------------------------
 \end{document}
