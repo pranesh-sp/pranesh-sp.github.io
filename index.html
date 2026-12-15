@@ -421,10 +421,15 @@
         .hero-punch {
             font-family: var(--font-display);
             font-weight: 600;
-            font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+            font-size: clamp(1.45rem, 2.15vw, 1.95rem);
             line-height: 1.15;
             letter-spacing: -0.03em;
             margin: -0.4rem 0 1.1rem;
+            white-space: nowrap;
+        }
+        @media (max-width: 820px) {
+            .hero-punch { white-space: normal; }
+            .hero-punch span { display: block; }
         }
         .hero-punch span {
             background: linear-gradient(90deg, var(--accent), #ff9a3d);
@@ -1362,7 +1367,7 @@
                         <span class="line split" aria-hidden="true">Pranesh</span>
                         <span class="line split" aria-hidden="true">Senthilkumar<span class="accent-word">.</span></span>
                     </h1>
-                    <p class="hero-punch hero-fade" style="--d:1">Every price tells a story. <span>I write the ending.</span></p>
+                    <p class="hero-punch hero-fade" style="--d:1">Data into decisions. <span>Decisions into margin.</span></p>
                     <p class="hero-pitch hero-fade" style="--d:2">
                         <strong>$25M+ in margin across 8 markets</strong>, from non-linear elasticity models to cloud systems that run themselves. Pricing engines, ML platforms, GenAI and, after hours, algo trading.
                     </p>
