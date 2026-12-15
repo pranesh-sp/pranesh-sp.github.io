@@ -1249,8 +1249,9 @@
                 </div>
             </div>
 
-            <div class="fit-label mono hero-fade" style="--d:4" aria-hidden="true">
-                <span>Illustrative pricing model</span>
+            <div class="fit-label mono hero-fade" style="--d:4">
+                <span aria-hidden="true">Illustrative pricing model</span>
+                <button type="button" id="refit" aria-label="Redraw the pricing curves">↻ Redraw</button>
             </div>
             <span class="scroll-cue hero-fade" style="--d:5" aria-hidden="true"></span>
 
@@ -2193,11 +2194,11 @@
         const mar = u => Math.max(0, (u - C) * q(u));
         const uRev = 1 / K, uMar = C + 1 / K;
         const scaleR = 0.8 / rev(uRev);
-        const T0 = 2.7;                                            // drawing starts once the hands are open
+        const T0 = 1.35;                                           // drawing starts as the hands open
         const curves = [
             { f: u => q(u), from: 0.0, delay: 0.0 },
-            { f: u => rev(u) * scaleR, from: 0.0, delay: 1.0 },
-            { f: u => mar(u) * scaleR, from: C, delay: 2.0 },
+            { f: u => rev(u) * scaleR, from: 0.0, delay: 0.45 },
+            { f: u => mar(u) * scaleR, from: C, delay: 0.9 },
         ];
         const CH = { x: -0.205, y: 0.29, w: 0.41, h: 0.27, z: 0.34 };
         const P = (u, v) => V(CH.x + u * CH.w, CH.y + v * CH.h, CH.z);
@@ -2275,12 +2276,12 @@
         const labelLayer = document.querySelector('.chart-labels');
         const mk = (cls, html) => { const d = document.createElement('div'); d.className = 'cl mono ' + cls; d.innerHTML = html; labelLayer.appendChild(d); return d; };
         const labels = [
-            { el: mk('c-demand', 'Demand'), at: () => P(0.02, q(0.02)), dx: 10, dy: -6, show: t => clamp((t - T0 - 0.8) / 0.5) },
-            { el: mk('c-revenue', 'Revenue'), at: () => P(0.86, rev(0.86) * scaleR), dx: -20, dy: -24, show: t => clamp((t - T0 - 1.8) / 0.5) },
-            { el: mk('c-margin', 'Margin'), at: () => P(0.88, mar(0.88) * scaleR), dx: -20, dy: 8, show: t => clamp((t - T0 - 2.8) / 0.5) },
-            { el: mk('c-rev-max', 'Max revenue'), at: () => P(uRev, rev(uRev) * scaleR), dx: -46, dy: -30, show: t => clamp((t - T0 - 3.2) / 0.5) },
-            { el: mk('c-pstar', '<b>p*</b> Max margin'), at: () => P(uMar, mar(uMar) * scaleR), dx: -40, dy: 14, show: t => clamp((t - T0 - 3.4) / 0.5) },
-            { el: mk('c-axis', 'Price →'), at: () => P(1.04, 0), dx: -58, dy: 8, show: t => clamp((t - T0 + 0.6) / 0.5) },
+            { el: mk('c-demand', 'Demand'), at: () => P(0.02, q(0.02)), dx: 10, dy: -6, show: t => clamp((t - T0 - 0.7) / 0.4) },
+            { el: mk('c-revenue', 'Revenue'), at: () => P(0.86, rev(0.86) * scaleR), dx: -20, dy: -24, show: t => clamp((t - T0 - 1.2) / 0.4) },
+            { el: mk('c-margin', 'Margin'), at: () => P(0.88, mar(0.88) * scaleR), dx: -20, dy: 8, show: t => clamp((t - T0 - 1.7) / 0.4) },
+            { el: mk('c-rev-max', 'Max revenue'), at: () => P(uRev, rev(uRev) * scaleR), dx: -46, dy: -30, show: t => clamp((t - T0 - 2.1) / 0.4) },
+            { el: mk('c-pstar', '<b>p*</b> Max margin'), at: () => P(uMar, mar(uMar) * scaleR), dx: -40, dy: 14, show: t => clamp((t - T0 - 2.25) / 0.4) },
+            { el: mk('c-axis', 'Price →'), at: () => P(1.04, 0), dx: -58, dy: 8, show: t => clamp((t - T0 + 0.4) / 0.4) },
         ];
 
         /* ----- post ----- */
@@ -2362,10 +2363,10 @@
             camera.lookAt(0, 0.43, 0);
 
             // gesture timeline: hands rise, open, then sweep with the pen
-            const raise = easeIO(clamp((t - 0.3) / 1.1));
-            const open = easeIO(clamp((t - 1.5) / 1.2));
-            const draw = c => clamp((t - T0 - curves[c].delay) / 1.7);
-            const penU = [0, 1, 2].map(c => curves[c].from + (1 - curves[c].from) * ease(draw(c)));
+            const raise = easeIO(clamp((t - 0.15) / 0.75));
+            const open = easeIO(clamp((t - 0.85) / 0.9));
+            const draw = c => clamp((t - T0 - curves[c].delay) / 0.9);
+            const penU = [0, 1, 2].map(c => curves[c].from + (1 - curves[c].from) * draw(c));
             const active = penU.findIndex((u, c) => draw(c) > 0 && draw(c) < 1);
             const breath = Math.sin(tt * 1.1);
             torso.scale.set(1 + breath * 0.006, 1 + breath * 0.004, 0.62 + breath * 0.004);
@@ -2406,7 +2407,7 @@
             const dp = dustPts.geometry.attributes.position, ds = dustPts.geometry.attributes.size, da = dustPts.geometry.attributes.alpha;
             dust.forEach((d, i) => {
                 const e = emitFor(d.side);
-                const k = ease(clamp((t - 0.9 - d.delay) / 1.5));
+                const k = ease(clamp((t - 0.4 - d.delay * 0.6) / 1.1));
                 const sw = tt * 0.4 + d.ph;
                 const hx = d.home.x + Math.sin(sw) * 0.03, hy = d.home.y + Math.cos(sw * 1.2) * 0.03;
                 const ang = (1 - k) * 4 + d.ph, r = 1 - k;
@@ -2418,10 +2419,10 @@
 
             // orbs: a swarm drifts in orbit between the hands, then each orb glides onto its curve as the pen passes
             const sp = strokePts.geometry.attributes.position, ss = strokePts.geometry.attributes.size, sa = strokePts.geometry.attributes.alpha;
-            const swarm = clamp((t - 1.2) / 1.2);
+            const swarm = clamp((t - 0.5) / 0.8);
             strokes.forEach((s, i) => {
                 const dc = draw(s.ci);
-                const f = live ? clamp((t - T0 - curves[s.ci].delay - s.k * 1.2) / 0.9) : 1;
+                const f = live ? clamp((t - T0 - curves[s.ci].delay - s.k * 0.9) / 0.6) : 1;
                 const ang = s.ph + tt * s.w;
                 const ox = OC.x + Math.cos(ang) * s.rx, oy = OC.y + Math.sin(ang) * s.ry + Math.sin(ang * 2 + s.ph) * 0.01;
                 const oz = OC.z + Math.sin(ang + s.tilt) * 0.09;
@@ -2463,8 +2464,8 @@
             kp.needsUpdate = ks.needsUpdate = ka.needsUpdate = true;
 
             // axes, guides, optimum markers
-            lineMat.opacity = 0.35 * clamp((t - T0 + 0.6) / 0.6) * (1 - mix);
-            const gm = clamp((t - T0 - 3.1) / 0.6) * (1 - mix);
+            lineMat.opacity = 0.35 * clamp((t - T0 + 0.4) / 0.4) * (1 - mix);
+            const gm = clamp((t - T0 - 2.0) / 0.5) * (1 - mix);
             guideMat.opacity = 0.8 * gm; guideMat2.opacity = 0.55 * gm;
             const pulse = 1 + Math.sin(tt * 3) * 0.15;
             orbMar.scale.setScalar(Math.max(0.001, 0.055 * pulse * gm)); orbMar.material.opacity = gm;
@@ -2493,6 +2494,10 @@
         addEventListener('themechange', () => { applyTheme(); if (reduce) still(); });
         reduceMQ.addEventListener('change', e => { reduce = e.matches; if (reduce) { cancelAnimationFrame(raf); raf = 0; still(); } else play(); });
         if (document.fonts) document.fonts.ready.then(() => { if (reduce) still(); });
+        document.getElementById('refit').addEventListener('click', () => {
+            t0 = performance.now() - 300;            // replay from the hands rising
+            if (reduce) still(); else play();
+        });
     }
 
     try { main(); } catch (err) { console.warn('3D hero unavailable', err); }
