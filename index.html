@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pranesh Senthilkumar | Data Scientist & GenAI Engineer</title>
-    <meta name="description" content="Pranesh Senthilkumar - Data Scientist at Shell. Expert in pricing analytics, generative AI, MLOps. Delivered $25M in business value.">
+    <meta name="description" content="Pranesh Senthilkumar - Data Scientist at Shell who builds complete, cloud-native systems: pricing analytics, generative AI, MLOps and EPAT-certified algorithmic trading. Delivered $25M in business value.">
     <meta name="theme-color" content="#09090b">
     <script>
         (function () {
@@ -266,6 +266,7 @@
         .mobile-menu.open a:nth-child(4) { transition-delay: 0.15s; }
         .mobile-menu.open a:nth-child(5) { transition-delay: 0.2s; }
         .mobile-menu.open a:nth-child(6) { transition-delay: 0.25s; }
+        .mobile-menu.open a:nth-child(7) { transition-delay: 0.3s; }
 
         /* ============ Buttons ============ */
         .btn {
@@ -324,6 +325,10 @@
             opacity: 0.55;
         }
 
+        .hero { cursor: grab; touch-action: pan-y; }
+        .hero.grabbing { cursor: grabbing; }
+        .hero.grabbing * { user-select: none; }
+        .hero-copy, .ticker, .fit-label { cursor: auto; }
         #signal {
             position: absolute;
             inset: 0;
@@ -663,9 +668,92 @@
         /* ============ Skills ============ */
         .skills-grid {
             display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 1rem;
+        }
+        .skill-col { grid-column: span 2; }
+        .skill-col.wide { grid-column: span 3; }
+
+        /* ============ Approach ============ */
+        .pipeline {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            position: relative;
+            margin-bottom: 1rem;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: var(--card);
+            overflow: hidden;
+        }
+        .pipeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            background-size: 40% 100%;
+            background-repeat: no-repeat;
+            animation: flow 3.2s linear infinite;
+        }
+        .pipeline li {
+            position: relative;
+            padding: 1.3rem 1.2rem;
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.02rem;
+            letter-spacing: -0.01em;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+        .pipeline li + li { border-left: 1px solid var(--line); }
+        .pipeline li .mono { color: var(--accent); }
+        .pipeline li + li::before {
+            content: '';
+            position: absolute;
+            left: -5px;
+            top: 50%;
+            width: 8px;
+            height: 8px;
+            border-top: 1px solid var(--line-strong);
+            border-right: 1px solid var(--line-strong);
+            background: var(--bg);
+            transform: translateY(-50%) rotate(45deg);
+        }
+        .principles {
+            display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 1rem;
         }
+        .principle { padding: 1.8rem; display: flex; flex-direction: column; gap: 0.6rem; }
+        .principle .mono { color: var(--accent); }
+        .principle h3 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+        .principle p { color: var(--muted); font-size: 0.97rem; }
+
+        /* trading extras */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            align-self: flex-start;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            border: 1px solid rgba(var(--accent-rgb), 0.45);
+            background: rgba(var(--accent-rgb), 0.08);
+            color: var(--accent);
+        }
+        .stages { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; color: var(--dim); }
+        .stages span { padding: 0.25rem 0.55rem; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); }
+        .bridge { grid-column: 1 / -1; padding: 2rem 2.2rem; }
+        .bridge h3 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 1.4rem; }
+        .bridge-rows { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+        .bridge-rows div { display: grid; gap: 0.4rem; }
+        .bridge-rows .from { color: var(--dim); }
+        .bridge-rows .to { font-weight: 500; color: var(--text); }
+        .bridge-rows p { color: var(--muted); font-size: 0.95rem; }
         .skill-col { padding: 1.8rem; }
         .skill-col header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.4rem; }
         .skill-col h3 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; letter-spacing: -0.02em; }
@@ -958,6 +1046,7 @@
         @keyframes scrollCue { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(10px); opacity: 0; } 100% { opacity: 0; } }
         @keyframes scan { from { background-position: 0 120%; } to { background-position: 0 -120%; } }
         @keyframes dash { to { stroke-dashoffset: -18; } }
+        @keyframes flow { from { background-position: -40% 0; } to { background-position: 140% 0; } }
         @keyframes dialogIn { from { opacity: 0; transform: translateY(24px) scale(0.97); } }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
@@ -971,6 +1060,14 @@
             .tile-half, .tile-third { grid-column: span 1; }
             .tile-third:last-child { grid-column: span 2; }
             .skills-grid, .projects { grid-template-columns: 1fr 1fr; }
+            .skill-col, .skill-col.wide { grid-column: span 1; }
+            .skill-col.wide:last-child { grid-column: span 2; }
+            .pipeline { grid-template-columns: repeat(3, 1fr); }
+            .pipeline li:nth-child(4) { border-left: 0; }
+            .pipeline li:nth-child(n+4) { border-top: 1px solid var(--line); }
+            .pipeline li:nth-child(4)::before { display: none; }
+            .principles { grid-template-columns: 1fr 1fr; }
+            .bridge-rows { grid-template-columns: 1fr; }
             .projects .project:last-child { grid-column: span 2; }
             .hobby { grid-template-columns: 1fr; }
         }
@@ -988,7 +1085,15 @@
         }
 
         @media (max-width: 640px) {
-            .bento, .skills-grid, .projects { grid-template-columns: 1fr; }
+            .bento, .skills-grid, .projects, .principles { grid-template-columns: 1fr; }
+            .skill-col.wide:last-child { grid-column: span 1; }
+            .pipeline { grid-template-columns: 1fr 1fr; }
+            .pipeline li { padding: 1rem; }
+            .pipeline li:nth-child(4) { border-left: 1px solid var(--line); }
+            .pipeline li:nth-child(odd) { border-left: 0; }
+            .pipeline li:nth-child(n+3) { border-top: 1px solid var(--line); }
+            .pipeline li::before { display: none; }
+            .bridge { padding: 1.6rem; }
             .tile-portrait, .tile-big, .tile-half, .tile-third, .tile-third:last-child, .projects .project:last-child { grid-column: span 1; }
             .tile-portrait { grid-row: span 1; min-height: 420px; }
             .timeline { padding-left: 2.4rem; }
@@ -1010,6 +1115,7 @@
             }
             .ticker-track { animation: none; }
             .tile-portrait .scan { display: none; }
+            .pipeline::before { animation: none; }
         }
     </style>
 </head>
@@ -1038,6 +1144,7 @@
         <ul class="nav-links">
             <li class="nav-indicator" aria-hidden="true"></li>
             <li><a href="#about">About</a></li>
+            <li><a href="#approach">Approach</a></li>
             <li><a href="#skills">Stack</a></li>
             <li><a href="#experience">Journey</a></li>
             <li><a href="#projects">Work</a></li>
@@ -1060,11 +1167,12 @@
 
     <div class="mobile-menu" id="mobile-menu">
         <a href="#about"><span>01</span>About</a>
-        <a href="#skills"><span>02</span>Stack</a>
-        <a href="#experience"><span>03</span>Journey</a>
-        <a href="#projects"><span>04</span>Work</a>
-        <a href="#hobby"><span>05</span>Trading</a>
-        <a href="#contact"><span>06</span>Contact</a>
+        <a href="#approach"><span>02</span>Approach</a>
+        <a href="#skills"><span>03</span>Stack</a>
+        <a href="#experience"><span>04</span>Journey</a>
+        <a href="#projects"><span>05</span>Work</a>
+        <a href="#hobby"><span>06</span>Trading</a>
+        <a href="#contact"><span>07</span>Contact</a>
     </div>
 
     <main id="main">
@@ -1083,7 +1191,7 @@
                         <span class="line split" aria-hidden="true">Senthilkumar<span class="accent-word">.</span></span>
                     </h1>
                     <p class="hero-pitch hero-fade" style="--d:1">
-                        I turn noisy data into <strong>signal that earns its keep</strong>: pricing engines, ML platforms and GenAI workflows that run in production and stay elegant under load.
+                        I build <strong>complete, cloud-native systems</strong> that turn noisy data into signal: pricing engines, ML platforms, GenAI workflows and, after hours, algorithmic trading strategies. Engineered properly, running in production.
                     </p>
                     <div class="hero-ctas hero-fade" style="--d:2">
                         <a href="#contact" class="btn btn-primary" data-magnetic>
@@ -1099,7 +1207,7 @@
             </div>
 
             <div class="fit-label mono hero-fade" style="--d:4" aria-hidden="true">
-                <span>Elasticity fit · illustrative</span>
+                <span>Drag to rotate · illustrative</span>
                 <button type="button" id="refit" tabindex="-1">↻ Re-run</button>
             </div>
             <span class="scroll-cue hero-fade" style="--d:5" aria-hidden="true"></span>
@@ -1113,6 +1221,8 @@
                         <span class="tick mono"><b>MARKETS</b> US · UK · CZ · PH</span>
                         <span class="tick mono"><b>STACK</b> AZURE · DATABRICKS · MLFLOW</span>
                         <span class="tick mono"><b>GENAI</b> RAG · TEXT-TO-SQL · SENTIMENT</span>
+                        <span class="tick mono"><b>BUILD</b> END-TO-END · CLOUD-NATIVE</span>
+                        <span class="tick mono"><b>EPAT</b> ALGO TRADING CERTIFIED</span>
                     </div>
                     <div class="ticker-group" aria-hidden="true">
                         <span class="tick mono"><b>MARGIN</b> $25M+ <span class="up">▲</span></span>
@@ -1121,6 +1231,8 @@
                         <span class="tick mono"><b>MARKETS</b> US · UK · CZ · PH</span>
                         <span class="tick mono"><b>STACK</b> AZURE · DATABRICKS · MLFLOW</span>
                         <span class="tick mono"><b>GENAI</b> RAG · TEXT-TO-SQL · SENTIMENT</span>
+                        <span class="tick mono"><b>BUILD</b> END-TO-END · CLOUD-NATIVE</span>
+                        <span class="tick mono"><b>EPAT</b> ALGO TRADING CERTIFIED</span>
                     </div>
                 </div>
             </div>
@@ -1147,7 +1259,7 @@
                         <div class="caption">
                             <span class="mono">Fig. 01 · Chennai, IN</span>
                             <h3>The human in the loop</h3>
-                            <p>Data scientist at Shell, building since 2021 across pricing, GenAI and MLOps.</p>
+                            <p>Data scientist at Shell, building since 2021 across pricing, GenAI and MLOps. EPAT-certified algo trader after hours.</p>
                         </div>
                     </article>
 
@@ -1205,11 +1317,64 @@
             </div>
         </section>
 
+        <!-- ============ Approach ============ -->
+        <section class="section" id="approach">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <span class="section-index mono">02 — Approach</span>
+                    <h2 class="section-title">Complete systems, <em>not notebooks.</em></h2>
+                    <p class="section-sub">Whether it's a pricing engine at work or a trading strategy at home, I build the same way: end to end, in the cloud, with real engineering behind it.</p>
+                </div>
+
+                <ol class="pipeline" data-reveal aria-label="How I take an idea to production">
+                    <li><span class="mono">01</span>Idea</li>
+                    <li><span class="mono">02</span>Data pipeline</li>
+                    <li><span class="mono">03</span>Research &amp; backtest</li>
+                    <li><span class="mono">04</span>Build &amp; test</li>
+                    <li><span class="mono">05</span>Deploy to cloud</li>
+                    <li><span class="mono">06</span>Monitor &amp; iterate</li>
+                </ol>
+
+                <div class="principles">
+                    <article class="spot principle" data-reveal>
+                        <span class="mono">End to end</span>
+                        <h3>Ship the whole system</h3>
+                        <p>I own the full path: data ingestion, features, models, APIs, dashboards and the monitoring that says when something drifts. A model nobody can run is just a hypothesis.</p>
+                    </article>
+                    <article class="spot principle" data-reveal style="--d:1">
+                        <span class="mono">Cloud-native</span>
+                        <h3>Lives in the cloud, not on a laptop</h3>
+                        <p>Scheduled jobs, containerized services, managed secrets and isolated networks on Azure and Databricks, so systems keep running without anyone babysitting them.</p>
+                    </article>
+                    <article class="spot principle" data-reveal style="--d:2">
+                        <span class="mono">Engineering discipline</span>
+                        <h3>Software practices, not scripts</h3>
+                        <p>Version control, code review, unit tests, CI/CD and reproducible environments. My pricing releases pass full technical audit, and I hold everything else I ship to the same bar.</p>
+                    </article>
+                    <article class="spot principle" data-reveal>
+                        <span class="mono">From the trading desk</span>
+                        <h3>Backtest before you believe</h3>
+                        <p>Trading taught me to distrust a result that looks too good. Walk-forward validation, out-of-sample tests and guarding against look-ahead leakage are how I validate pricing and forecasting models too.</p>
+                    </article>
+                    <article class="spot principle" data-reveal style="--d:1">
+                        <span class="mono">Risk-first</span>
+                        <h3>Guardrails by design</h3>
+                        <p>Position limits and stop rules become bounds, sanity checks, fallbacks and alerts in production systems. They are designed in from day one, not bolted on after an incident.</p>
+                    </article>
+                    <article class="spot principle" data-reveal style="--d:2">
+                        <span class="mono">AI-augmented</span>
+                        <h3>AI speed, human judgment</h3>
+                        <p>I use AI coding assistants and LLM agents every day to scaffold code, write tests, review changes and explore data faster, and I build GenAI into the products themselves. The speed comes from the tools; the judgment and accountability stay with me.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
         <!-- ============ Skills ============ -->
         <section class="section" id="skills">
             <div class="container">
                 <div class="section-head" data-reveal>
-                    <span class="section-index mono">02 — Stack</span>
+                    <span class="section-index mono">03 — Stack</span>
                     <h2 class="section-title">Tools chosen for signal, <em>stability and speed to ship.</em></h2>
                 </div>
                 <div class="skills-grid">
@@ -1231,6 +1396,18 @@
                             <li>Pricing Strategy</li><li>Solution Architecture</li><li>Technical Auditing</li><li>Governance</li><li>Stakeholder Management</li><li>Agile & Scrum</li><li>Azure</li><li>GCP</li>
                         </ul>
                     </div>
+                    <div class="spot skill-col wide" data-reveal>
+                        <header><h3>Quant & Algo Trading</h3><span class="mono">D</span></header>
+                        <ul class="chips">
+                            <li>EPAT (QuantInsti)</li><li>Strategy Backtesting</li><li>Walk-forward Validation</li><li>Quant Research in Python</li><li>Time-series & Statistical Modeling</li><li>Risk & Position Sizing</li><li>Broker APIs & Execution</li><li>Market Data Pipelines</li>
+                        </ul>
+                    </div>
+                    <div class="spot skill-col wide" data-reveal style="--d:1">
+                        <header><h3>AI-augmented Engineering</h3><span class="mono">E</span></header>
+                        <ul class="chips">
+                            <li>AI Coding Assistants</li><li>LLM Agents</li><li>Prompt Engineering</li><li>AI-assisted Testing & Review</li><li>OpenAI API</li><li>LangChain</li><li>Hugging Face</li><li>RAG</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1239,7 +1416,7 @@
         <section class="section" id="experience">
             <div class="container">
                 <div class="section-head" data-reveal>
-                    <span class="section-index mono">03 — Journey</span>
+                    <span class="section-index mono">04 — Journey</span>
                     <h2 class="section-title">From classroom to <em>$25M in production.</em></h2>
                     <p class="section-sub">Driving data-led decisions at global organizations.</p>
                 </div>
@@ -1284,7 +1461,8 @@
                             <div class="t-meta mono"><span>Jun 2017 — May 2021</span><span>Coimbatore, IN</span></div>
                             <h3>B.Tech, Computer Science & Engineering</h3>
                             <p class="t-org">Amrita Vishwa Vidyapeetham</p>
-                            <p>CGPA 7.45. Certifications: Dataiku Core Designer, Google Cloud Big Data & ML Fundamentals, Introduction to Generative AI.</p>
+                            <p>CGPA 7.45.</p>
+                            <p style="margin-top:0.6rem"><strong>Certifications.</strong> EPAT, Executive Programme in Algorithmic Trading (QuantInsti); Dataiku Core Designer; Google Cloud Big Data & ML Fundamentals; Introduction to Generative AI.</p>
                         </div>
                     </div>
                 </div>
@@ -1295,7 +1473,7 @@
         <section class="section" id="projects">
             <div class="container">
                 <div class="section-head" data-reveal>
-                    <span class="section-index mono">04 — Work</span>
+                    <span class="section-index mono">05 — Work</span>
                     <h2 class="section-title">Selected builds <em>that ship, scale and stay maintainable.</em></h2>
                 </div>
 
@@ -1383,23 +1561,35 @@
         <section class="section" id="hobby">
             <div class="container">
                 <div class="section-head" data-reveal>
-                    <span class="section-index mono">05 — After hours</span>
-                    <h2 class="section-title">Algorithmic trading, <em>small and rules-based.</em></h2>
+                    <span class="section-index mono">06 — After hours</span>
+                    <h2 class="section-title">Algorithmic trading, <em>engineered like production.</em></h2>
+                    <p class="section-sub">Trading is where I practice what I preach: small, rules-based strategies, built and run as complete systems.</p>
                 </div>
                 <div class="hobby">
                     <div class="spot hobby-copy" data-reveal>
-                        <h3>How I approach it</h3>
-                        <p>Evenings and weekends spent tinkering with small, systematic strategies. I backtest ideas, favor simple risk controls over flashy signals, and treat every experiment as a way to sharpen discipline.</p>
+                        <span class="badge mono"><span class="logo-dot" aria-hidden="true"></span>EPAT certified · QuantInsti</span>
+                        <h3>A trading desk that runs itself</h3>
+                        <p>I completed EPAT, the Executive Programme in Algorithmic Trading, and treat every strategy like a production service. Market data flows in on a schedule, research and backtests live in versioned, tested code, and execution, logging and alerts run in the cloud instead of on a laptop.</p>
                         <ul class="rules">
-                            <li><span class="mono">01</span>Backtest before belief</li>
+                            <li><span class="mono">01</span>Backtest before belief: walk-forward and out-of-sample</li>
                             <li><span class="mono">02</span>Risk controls over clever signals</li>
-                            <li><span class="mono">03</span>Every trade is a data point</li>
+                            <li><span class="mono">03</span>Automate everything, monitor everything</li>
+                            <li><span class="mono">04</span>Every trade is a data point</li>
                         </ul>
                     </div>
                     <div class="spot chart-card" data-reveal style="--d:1">
                         <div class="chart-head mono"><span class="sym">STRAT-01 · 1D</span><span>MA(7)</span></div>
                         <svg id="candles" viewBox="0 0 600 240" role="img" aria-label="Illustrative candlestick chart with a moving average"></svg>
+                        <div class="stages mono" aria-label="Strategy lifecycle"><span>Data</span>→<span>Signal</span>→<span>Backtest</span>→<span>Paper</span>→<span>Live</span>→<span>Monitor</span></div>
                         <div class="chart-foot mono">Illustrative data · not financial advice</div>
+                    </div>
+                    <div class="spot bridge" data-reveal>
+                        <h3>How the desk sharpens the day job</h3>
+                        <div class="bridge-rows">
+                            <div><span class="from mono">Backtesting rigor →</span><span class="to">Model validation</span><p>Walk-forward tests and leakage checks carry straight into how I validate elasticity and forecasting models.</p></div>
+                            <div><span class="from mono">Risk limits →</span><span class="to">Production guardrails</span><p>Thinking in drawdowns and position limits shapes the bounds and fallbacks I put around automated decisions.</p></div>
+                            <div><span class="from mono">Reading price action →</span><span class="to">Pricing intuition</span><p>Watching how markets react to price builds instinct for elasticity and competitive response in fuel pricing.</p></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1409,9 +1599,9 @@
     <!-- ============ Footer ============ -->
     <footer id="contact">
         <div class="container">
-            <span class="cta-kicker mono">06 — Contact</span>
+            <span class="cta-kicker mono">07 — Contact</span>
             <a class="big-cta" href="mailto:pranesh1213@gmail.com">Let's talk<span class="dot">.</span></a>
-            <p class="section-sub" style="margin-top:1.6rem">Interested in data-driven solutions, AI innovation or pricing analytics? My inbox is open.</p>
+            <p class="section-sub" style="margin-top:1.6rem">Interested in data-driven solutions, AI innovation, pricing analytics or quant systems? My inbox is open.</p>
             <div class="contact-row">
                 <a class="btn btn-primary" href="mailto:pranesh1213@gmail.com" data-magnetic><svg class="icon"><use href="#i-mail"/></svg> pranesh1213@gmail.com</a>
                 <button class="btn btn-ghost" type="button" id="copy-email" data-email="pranesh1213@gmail.com" data-magnetic><svg class="icon"><use href="#i-copy"/></svg> Copy email</button>
@@ -1776,33 +1966,38 @@
             svg.appendChild(ma);
         })();
 
-        /* ---------- Hero: noise → signal particle field ---------- */
+        /* ---------- Hero: interactive 3D price-demand surface ---------- */
         (function signalField() {
             const canvas = document.getElementById('signal');
             const hero = document.getElementById('top');
             const ctx = canvas.getContext('2d');
             if (!ctx) return;
 
-            let W = 0, H = 0, dpr = 1, box, parts = [], start = 0, raf = 0, visible = true;
+            let nu = 44, nw = 18, W = 0, H = 0, dpr = 1, cx = 0, cy = 0, S = 300, parts = [], start = 0, raf = 0, visible = true;
             let accent = '255,66,66', ink = '242,242,243';
-            const mouse = { x: -9999, y: -9999 };
-            const FIT_DELAY = 450, FIT_DUR = 1500, SWEEP = 900;
+            const FIT_DELAY = 450, FIT_DUR = 1600, SWEEP = 900;
             const settleAt = FIT_DELAY + SWEEP + FIT_DUR;
+
+            // rotation state
+            let yaw = -0.6, pitch = 0.62, yawV = 0, autoSpin = 1;
+            let hoverX = 0, hoverY = 0, tiltX = 0, tiltY = 0;
+            let dragging = false, lastX = 0, lastY = 0, lastMove = 0;
 
             let seed = 42;
             const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
             const gauss = () => { let u = 0, v = 0; while (!u) u = rand(); while (!v) v = rand(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
 
-            const demand = u => 0.9 * Math.exp(-2.6 * u) + 0.06;
-            const pStar = 1 / 2.6;
+            // demand surface: price u, market w (each market has its own elasticity)
+            const k = w => 1.7 + 2.4 * w;
+            const demand = (u, w) => 0.88 * Math.exp(-k(w) * u) + 0.06;
+            const pStar = w => 1 / k(w);
+            const to3 = (u, v, w) => ({ x: (u - 0.5), y: (v - 0.4) * 0.85, z: (w - 0.5) * 0.9 });
 
             const readColors = () => {
                 const cs = getComputedStyle(root);
                 accent = cs.getPropertyValue('--accent-rgb').trim() || accent;
                 ink = cs.getPropertyValue('--text-rgb').trim() || ink;
             };
-
-            const toXY = (u, v) => ({ x: box.x + u * box.w, y: box.y + (1 - v) * box.h });
 
             const build = () => {
                 const r = hero.getBoundingClientRect();
@@ -1814,81 +2009,77 @@
                 const mobile = W < 820;
                 if (mobile) {
                     const cb = document.querySelector('.hero-copy').getBoundingClientRect().bottom - r.top;
-                    const top = cb + 56;
-                    box = { x: W * 0.12, y: top, w: W * 0.8, h: Math.max(140, H - top - 150) };
+                    const room = Math.max(220, H - cb - 130);
+                    cx = W * 0.55; cy = cb + 30 + room * 0.5; S = Math.min(W * 0.58, room * 0.72);
                 } else {
-                    box = { x: W * 0.53, y: H * 0.17, w: W * 0.4, h: H * 0.56 };
+                    cx = W * 0.73; cy = H * 0.5; S = Math.min(W * 0.33, H * 0.56);
                 }
 
                 seed = 42;
-                const N = mobile ? 650 : Math.min(1700, Math.round(W * 1.1));
                 const old = parts;
                 parts = [];
-                for (let i = 0; i < N; i++) {
-                    const f = i / N;
-                    let kind, u, v;
-                    if (f < 0.42) {                // fitted curve
-                        kind = 0; u = rand(); v = demand(u) + gauss() * 0.004;
-                    } else if (f < 0.82) {         // observations
-                        kind = 1; u = rand() * 0.96 + 0.02; v = demand(u) + gauss() * 0.06;
-                    } else if (f < 0.94) {         // x axis
-                        kind = 2; u = rand(); v = 0;
-                    } else {                        // y axis
-                        kind = 2; u = 0; v = rand();
-                    }
-                    const t = toXY(u, clamp(v, -0.02, 1.02));
-                    const p = old[i] || { x: rand() * W, y: rand() * H, vx: 0, vy: 0 };
+                const add = (kind, u, v, w, s, a) => {
+                    const t = to3(u, v, w);
+                    const ang = rand() * Math.PI * 2, rad = 0.55 + rand() * 0.6, el = (rand() - 0.5) * 1.4;
+                    const p = old[parts.length];
                     parts.push({
-                        kind, u,
-                        tx: t.x, ty: t.y,
-                        nx: rand() * W, ny: rand() * H,
-                        x: p.x, y: p.y, vx: p.vx || 0, vy: p.vy || 0,
-                        s: kind === 1 ? 1.6 + rand() * 1.4 : kind === 0 ? 1.4 + rand() * 0.8 : 1,
-                        ph: rand() * Math.PI * 2,
-                        a: kind === 1 ? 0.35 + rand() * 0.45 : kind === 0 ? 0.75 + rand() * 0.25 : 0.25,
+                        kind, u, tx: t.x, ty: t.y, tz: t.z,
+                        nx: Math.cos(ang) * rad, ny: el * 0.6, nz: Math.sin(ang) * rad,
+                        x: p ? p.x : (rand() - 0.5) * 2, y: p ? p.y : (rand() - 0.5) * 1.2, z: p ? p.z : (rand() - 0.5) * 2,
+                        vx: 0, vy: 0, vz: 0, s, a, ph: rand() * Math.PI * 2,
                     });
+                };
+                nu = mobile ? 30 : 44; nw = mobile ? 12 : 18;
+                for (let j = 0; j < nw; j++) for (let i = 0; i < nu; i++) {
+                    const u = i / (nu - 1), w = j / (nw - 1);
+                    add(0, u, demand(u, w), w, 1.5, 0.5);                         // surface mesh
+                }
+                const obs = mobile ? 260 : 520;
+                for (let i = 0; i < obs; i++) {
+                    const u = rand(), w = rand();
+                    add(1, u, demand(u, w) + gauss() * 0.05, w, 2, 0.35 + rand() * 0.4); // observations
+                }
+                const ridge = mobile ? 90 : 160;
+                for (let i = 0; i < ridge; i++) {
+                    const w = i / (ridge - 1), u = pStar(w);
+                    add(3, u, demand(u, w), w, 2.6, 0.95);                       // optimal-price ridge
+                }
+                for (let i = 0; i < 120; i++) {
+                    const f = i / 119;
+                    add(2, f, 0, 0, 1.2, 0.3);                                     // price axis
+                    add(2, 0, f, 0, 1.2, 0.3);                                     // demand axis
+                    add(2, 0, 0, f, 1.2, 0.3);                                     // market axis
                 }
             };
 
             const scatterAgain = () => {
-                parts.forEach(p => { p.nx = Math.random() * W; p.ny = Math.random() * H; });
+                parts.forEach(p => { const a = Math.random() * Math.PI * 2, r = 0.55 + Math.random() * 0.6; p.nx = Math.cos(a) * r; p.nz = Math.sin(a) * r; p.ny = (Math.random() - 0.5) * 0.8; });
                 start = performance.now();
-                if (reduce) { start -= settleAt + 1000; drawStatic(); }
+                yawV += 0.08;
+                if (reduce) drawStatic();
             };
 
             const ease = t => 1 - Math.pow(1 - t, 3);
 
-            const drawOverlay = (alpha) => {
-                if (alpha <= 0) return;
-                ctx.save();
-                ctx.globalAlpha = alpha;
-                const ps = toXY(pStar, demand(pStar));
-                const base = toXY(pStar, 0);
-                ctx.strokeStyle = `rgba(${accent},0.7)`;
-                ctx.setLineDash([4, 5]);
-                ctx.lineWidth = 1;
-                ctx.beginPath(); ctx.moveTo(base.x, base.y); ctx.lineTo(ps.x, ps.y); ctx.stroke();
-                const left = toXY(0, demand(pStar));
-                ctx.strokeStyle = `rgba(${ink},0.18)`;
-                ctx.beginPath(); ctx.moveTo(left.x, left.y); ctx.lineTo(ps.x, ps.y); ctx.stroke();
-                ctx.setLineDash([]);
-                const pulse = 1 + Math.sin(performance.now() / 500) * 0.15;
-                ctx.strokeStyle = `rgba(${accent},0.9)`;
-                ctx.lineWidth = 1.5;
-                ctx.beginPath(); ctx.arc(ps.x, ps.y, 9 * pulse, 0, Math.PI * 2); ctx.stroke();
-                ctx.fillStyle = `rgb(${accent})`;
-                ctx.beginPath(); ctx.arc(ps.x, ps.y, 3.5, 0, Math.PI * 2); ctx.fill();
-                ctx.font = '500 11px "JetBrains Mono", monospace';
-                ctx.fillStyle = `rgba(${ink},0.9)`;
-                ctx.fillText('p* OPTIMAL PRICE', ps.x + 16, ps.y - 10);
-                ctx.fillStyle = `rgba(${ink},0.45)`;
-                ctx.fillText('PRICE →', box.x + box.w - 56, box.y + box.h + 22);
-                ctx.save();
-                ctx.translate(box.x - 14, box.y + 70);
-                ctx.rotate(-Math.PI / 2);
-                ctx.fillText('DEMAND →', 0, 0);
-                ctx.restore();
-                ctx.restore();
+            // project a 3D point with current rotation
+            let cyw, syw, cp, sp;
+            const setRot = () => {
+                const yy = yaw + tiltX * 0.25, pp = pitch + tiltY * 0.15;
+                cyw = Math.cos(yy); syw = Math.sin(yy); cp = Math.cos(pp); sp = Math.sin(pp);
+            };
+            const project = (x, y, z) => {
+                const x1 = x * cyw - z * syw;
+                const z1 = x * syw + z * cyw;
+                const y1 = y * cp - z1 * sp;
+                const z2 = y * sp + z1 * cp;
+                const f = 2.6 / (2.6 + z2);
+                return { X: cx + x1 * S * f, Y: cy - y1 * S * f, f, z: z2 };
+            };
+
+            const label = (txt, x, y, z, col, dx = 0, dy = 0) => {
+                const q = project(x, y, z);
+                ctx.fillStyle = col;
+                ctx.fillText(txt, q.X + dx, q.Y + dy);
             };
 
             const render = (now, step) => {
@@ -1896,34 +2087,93 @@
                 const scrollMix = clamp(window.scrollY / (H * 0.85));
                 ctx.clearRect(0, 0, W, H);
 
-                const colors = [`rgba(${accent},`, `rgba(${ink},`, `rgba(${ink},`];
-                for (let k = 0; k < 3; k++) {
+                if (step) {
+                    if (!dragging) {
+                        yaw += 0.0022 * autoSpin + yawV;
+                        yawV *= 0.95;
+                        if (now - lastMove > 2500) autoSpin = Math.min(1, autoSpin + 0.01);
+                    }
+                    tiltX += (hoverX - tiltX) * 0.05;
+                    tiltY += (hoverY - tiltY) * 0.05;
+                }
+                setRot();
+
+                const colors = [`rgba(${ink},`, `rgba(${ink},`, `rgba(${ink},`, `rgba(${accent},`];
+                for (let k2 = 0; k2 < 4; k2++) {
                     for (let i = 0; i < parts.length; i++) {
                         const p = parts[i];
-                        if (p.kind !== k) continue;
+                        if (p.kind !== k2) continue;
                         if (step) {
                             const local = clamp((el - FIT_DELAY - p.u * SWEEP) / FIT_DUR);
                             const fit = ease(local) * (1 - scrollMix);
                             const t = now * 0.0004 + p.ph;
-                            const nx = p.nx + Math.sin(t) * 24, ny = p.ny + Math.cos(t * 1.3) * 24;
-                            const idle = p.kind === 0 ? Math.sin(now * 0.002 + p.u * 12) * 1.2 : 0;
-                            let gx = lerp(nx, p.tx, fit), gy = lerp(ny, p.ty + idle, fit);
-                            p.vx += (gx - p.x) * 0.045;
-                            p.vy += (gy - p.y) * 0.045;
-                            const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
-                            if (d2 < 9000) {
-                                const f = (1 - d2 / 9000) * 2.2;
-                                const d = Math.sqrt(d2) || 1;
-                                p.vx += (dx / d) * f; p.vy += (dy / d) * f;
-                            }
-                            p.vx *= 0.82; p.vy *= 0.82;
-                            p.x += p.vx; p.y += p.vy;
+                            const nx = p.nx + Math.sin(t) * 0.05, ny = p.ny + Math.cos(t * 1.3) * 0.05, nz = p.nz;
+                            const gx = lerp(nx, p.tx, fit), gy = lerp(ny, p.ty, fit), gz = lerp(nz, p.tz, fit);
+                            p.vx += (gx - p.x) * 0.05; p.vy += (gy - p.y) * 0.05; p.vz += (gz - p.z) * 0.05;
+                            p.vx *= 0.8; p.vy *= 0.8; p.vz *= 0.8;
+                            p.x += p.vx; p.y += p.vy; p.z += p.vz;
                         }
-                        ctx.fillStyle = colors[k] + p.a + ')';
-                        ctx.fillRect(p.x - p.s / 2, p.y - p.s / 2, p.s, p.s);
+                        const q = project(p.x, p.y, p.z);
+                        const depth = clamp(1.15 - q.z * 0.9, 0.25, 1.3);
+                        const sz = p.s * q.f;
+                        ctx.fillStyle = colors[k2] + (p.a * depth).toFixed(3) + ')';
+                        ctx.fillRect(q.X - sz / 2, q.Y - sz / 2, sz, sz);
                     }
                 }
-                drawOverlay(clamp((el - settleAt + 300) / 700) * (1 - scrollMix * 2));
+
+                const wa = clamp((el - FIT_DELAY - SWEEP) / FIT_DUR) * (1 - scrollMix) * 0.22;
+                if (wa > 0.01) {
+                    ctx.strokeStyle = `rgba(${ink},${wa.toFixed(3)})`;
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    for (let j = 0; j < nw; j++) {
+                        for (let i = 0; i < nu; i++) {
+                            const p = parts[j * nu + i], q = project(p.x, p.y, p.z);
+                            i ? ctx.lineTo(q.X, q.Y) : ctx.moveTo(q.X, q.Y);
+                        }
+                    }
+                    for (let i = 0; i < nu; i += 3) {
+                        for (let j = 0; j < nw; j++) {
+                            const p = parts[j * nu + i], q = project(p.x, p.y, p.z);
+                            j ? ctx.lineTo(q.X, q.Y) : ctx.moveTo(q.X, q.Y);
+                        }
+                    }
+                    ctx.stroke();
+                    ctx.strokeStyle = `rgba(${accent},${(wa * 3.5).toFixed(3)})`;
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    let first = true;
+                    for (const p of parts) {
+                        if (p.kind !== 3) continue;
+                        const q = project(p.x, p.y, p.z);
+                        first ? ctx.moveTo(q.X, q.Y) : ctx.lineTo(q.X, q.Y);
+                        first = false;
+                    }
+                    ctx.stroke();
+                }
+
+                const oa = clamp((el - settleAt + 300) / 700) * (1 - scrollMix * 2);
+                if (oa > 0) {
+                    ctx.save();
+                    ctx.globalAlpha = oa;
+                    ctx.font = '500 11px "JetBrains Mono", monospace';
+                    const L = (txt, u, v, w, dx, dy) => { const t = to3(u, v, w); label(txt, t.x, t.y, t.z, `rgba(${ink},0.5)`, dx, dy); };
+                    L('PRICE →', 1, 0, 0, -30, 18);
+                    L('DEMAND ↑', 0, 1, 0, -30, -10);
+                    L('MARKET →', 0, 0, 1, -30, 18);
+                    const w0 = 0.5, a = to3(pStar(w0), demand(pStar(w0), w0), w0);
+                    const q = project(a.x, a.y, a.z);
+                    const pulse = 1 + Math.sin(now / 500) * 0.15;
+                    ctx.strokeStyle = `rgba(${accent},0.9)`;
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath(); ctx.arc(q.X, q.Y, 9 * pulse, 0, Math.PI * 2); ctx.stroke();
+                    ctx.strokeStyle = `rgba(${accent},0.6)`;
+                    ctx.lineWidth = 1;
+                    ctx.beginPath(); ctx.moveTo(q.X + 10, q.Y - 10); ctx.lineTo(q.X + 34, q.Y - 34); ctx.stroke();
+                    ctx.fillStyle = `rgba(${ink},0.92)`;
+                    ctx.fillText('p* OPTIMAL PRICE RIDGE', q.X + 38, q.Y - 36);
+                    ctx.restore();
+                }
             };
 
             const loop = (now) => {
@@ -1933,7 +2183,7 @@
             const play = () => { if (!raf && !reduce) raf = requestAnimationFrame(loop); };
 
             const drawStatic = () => {
-                parts.forEach(p => { p.x = p.tx; p.y = p.ty; });
+                parts.forEach(p => { p.x = p.tx; p.y = p.ty; p.z = p.tz; });
                 start = performance.now() - settleAt - 1000;
                 render(performance.now(), false);
             };
@@ -1954,11 +2204,38 @@
             window.addEventListener('themechange', () => { readColors(); if (reduce) drawStatic(); });
             reduceMQ.addEventListener('change', e => { reduce = e.matches; if (reduce) { cancelAnimationFrame(raf); raf = 0; drawStatic(); } else play(); });
 
+            // interaction: hover tilts, drag rotates (ignores drags that start on links/buttons/text)
+            const interactive = el => el.closest('a, button, .hero-copy, .ticker, .fit-label');
             hero.addEventListener('pointermove', e => {
-                const r = canvas.getBoundingClientRect();
-                mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+                const r = hero.getBoundingClientRect();
+                if (dragging) {
+                    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+                    yaw += dx * 0.008;
+                    pitch = clamp(pitch + dy * 0.004, 0.15, 0.95);
+                    yawV = dx * 0.0015;
+                    lastX = e.clientX; lastY = e.clientY;
+                    if (reduce) render(performance.now(), false);
+                } else if (e.pointerType === 'mouse') {
+                    hoverX = ((e.clientX - r.left) / r.width - 0.5) * 2;
+                    hoverY = ((e.clientY - r.top) / r.height - 0.5) * 2;
+                }
             });
-            hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
+            hero.addEventListener('pointerdown', e => {
+                if (interactive(e.target)) return;
+                dragging = true; autoSpin = 0; lastMove = performance.now();
+                lastX = e.clientX; lastY = e.clientY;
+                hero.classList.add('grabbing');
+                try { hero.setPointerCapture(e.pointerId); } catch (err) {}
+            });
+            const endDrag = (e) => {
+                if (!dragging) return;
+                dragging = false; lastMove = performance.now();
+                hero.classList.remove('grabbing');
+                try { hero.releasePointerCapture(e.pointerId); } catch (err) {}
+            };
+            hero.addEventListener('pointerup', endDrag);
+            hero.addEventListener('pointercancel', endDrag);
+            hero.addEventListener('pointerleave', () => { hoverX = hoverY = 0; });
             document.getElementById('refit').addEventListener('click', scatterAgain);
             if (document.fonts) document.fonts.ready.then(() => { if (reduce) drawStatic(); });
         })();
