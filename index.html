@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pranesh Senthilkumar | Data Scientist & GenAI Engineer</title>
     <meta name="description" content="Pranesh Senthilkumar - Data Scientist at Shell who builds complete, cloud-native systems: pricing analytics, generative AI, MLOps and EPAT-certified algorithmic trading. Delivered $25M in business value.">
-    <meta name="theme-color" content="#09090b">
+    <meta name="theme-color" content="#0b0506">
     <script>
         (function () {
             try {
@@ -17,7 +17,7 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;500;600;700&display=swap" rel="stylesheet">
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <script type="importmap">
     { "imports": {
@@ -28,23 +28,34 @@
     <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin>
     <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/EffectComposer.js" crossorigin>
     <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/UnrealBloomPass.js" crossorigin>
-    <link rel="preload" as="image" href="pranesh.webp" type="image/webp">
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/RenderPass.js" crossorigin>
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/OutputPass.js" crossorigin>
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/ShaderPass.js" crossorigin>
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/MaskPass.js" crossorigin>
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/Pass.js" crossorigin>
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/CopyShader.js" crossorigin>
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/LuminosityHighPassShader.js" crossorigin>
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/OutputShader.js" crossorigin>
+    <link rel="preload" as="image" type="image/webp" href="art/cloud-tower-1000.webp" imagesrcset="art/cloud-tower-560.webp 560w, art/cloud-tower-1000.webp 1000w" imagesizes="(max-width: 820px) 32vw, 24vw">
     <style>
         /* ============ Tokens ============ */
         :root {
-            --bg: #09090b;
-            --bg-2: #0f0f12;
-            --card: rgba(255, 255, 255, 0.028);
-            --card-hover: rgba(255, 255, 255, 0.045);
-            --line: rgba(255, 255, 255, 0.08);
-            --line-strong: rgba(255, 255, 255, 0.16);
-            --text: #f2f2f3;
-            --text-rgb: 242, 242, 243;
-            --muted: #a1a1aa;
-            --dim: #63636c;
+            --bg: #0b0506;
+            --bg-2: #1a0a0b;
+            --card: rgba(14, 5, 6, 0.5);
+            --card-hover: rgba(255, 226, 206, 0.09);
+            --line: rgba(255, 220, 196, 0.13);
+            --line-strong: rgba(255, 220, 196, 0.27);
+            --text: #fff1e4;
+            --text-rgb: 255, 241, 228;
+            --muted: rgba(255, 233, 217, 0.78);
+            --dim: rgba(255, 224, 203, 0.62);
             --accent: #ff4242;
             --accent-rgb: 255, 66, 66;
-            --nav-bg: rgba(16, 16, 19, 0.62);
+            --hi: #ffb27a;
+            --journey: linear-gradient(180deg, #0b0506 0, #0b0506 9%, #16070a 15%, #26090c 27%, #430c10 46%, #6a0f12 64%, #8f1213 80%, #b41511 100%);
+            --foot: linear-gradient(180deg, transparent 0, #c41a12 34%, #5a0b0d 74%, #210608 100%);
+            --nav-bg: rgba(28, 8, 9, 0.6);
             --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
             --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
             --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -56,18 +67,21 @@
         }
 
         [data-theme="light"] {
-            --bg: #f5f4f0;
-            --bg-2: #ecebe6;
-            --card: rgba(255, 255, 255, 0.6);
-            --card-hover: rgba(255, 255, 255, 0.85);
+            --bg: #fbf3e8;
+            --bg-2: #fdf6ec;
+            --card: rgba(255, 252, 247, 0.74);
+            --card-hover: rgba(255, 255, 255, 0.92);
             --line: rgba(0, 0, 0, 0.08);
             --line-strong: rgba(0, 0, 0, 0.16);
             --text: #111113;
             --text-rgb: 17, 17, 19;
-            --muted: #52525b;
-            --dim: #8e8e96;
+            --muted: #54403a;
+            --dim: #735a50;
             --accent: #d71f26;
             --accent-rgb: 215, 31, 38;
+            --hi: #a51a14;
+            --journey: linear-gradient(180deg, #fbf3e8 0, #fbf3e8 9%, #fbeddd 22%, #fae0c8 48%, #f8cfae 72%, #f4b58e 100%);
+            --foot: linear-gradient(180deg, transparent 0, #f0a07a 45%, #f3b795 100%);
             --nav-bg: rgba(250, 249, 246, 0.72);
             color-scheme: light;
         }
@@ -269,7 +283,7 @@
             opacity: 0;
             transition: transform 0.6s var(--ease-out), opacity 0.6s ease;
         }
-        .mobile-menu a span { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); margin-right: 0.8rem; vertical-align: middle; }
+        .mobile-menu a span { font-family: var(--font-mono); font-size: 0.8rem; color: var(--hi); margin-right: 0.8rem; vertical-align: middle; }
         .mobile-menu.open a { transform: none; opacity: 1; }
         .mobile-menu.open a:nth-child(2) { transition-delay: 0.05s; }
         .mobile-menu.open a:nth-child(3) { transition-delay: 0.1s; }
@@ -349,7 +363,7 @@
         }
         .cl.c-revenue { color: #ff9a3d; }
         [data-theme="light"] .cl.c-revenue { color: #c2410c; }
-        .cl.c-margin, .cl.c-pstar { color: var(--accent); }
+        .cl.c-margin, .cl.c-pstar { color: var(--hi); }
         .cl.c-pstar {
             color: var(--text);
             padding: 0.3rem 0.6rem;
@@ -358,9 +372,9 @@
             background: color-mix(in srgb, var(--bg) 70%, transparent);
             backdrop-filter: blur(4px);
         }
-        .cl.c-pstar b { color: var(--accent); font-weight: 600; }
+        .cl.c-pstar b { color: var(--hi); font-weight: 600; }
         .cl.c-rev-max { color: var(--muted); }
-        .cl.c-mar-max { color: var(--accent); }
+        .cl.c-mar-max { color: var(--hi); }
         .cl { text-shadow: 0 0 3px var(--bg), 0 0 8px var(--bg), 0 0 14px var(--bg); }
         @media (max-width: 640px) {
             .cl { font-size: 0.6rem; }
@@ -472,7 +486,7 @@
             cursor: pointer;
             transition: color 0.2s ease, border-color 0.2s ease;
         }
-        .fit-label button:hover { color: var(--accent); border-color: rgba(var(--accent-rgb), 0.5); }
+        .fit-label button:hover { color: var(--hi); border-color: rgba(var(--accent-rgb), 0.5); }
 
         .scroll-cue {
             position: absolute;
@@ -540,7 +554,7 @@
             margin-bottom: 3.5rem;
             max-width: 900px;
         }
-        .section-index { color: var(--accent); display: flex; align-items: center; gap: 0.8rem; }
+        .section-index { color: var(--hi); display: flex; align-items: center; gap: 0.8rem; }
         .section-index::after { content: ''; height: 1px; width: 48px; background: rgba(var(--accent-rgb), 0.5); }
         .section-title {
             font-family: var(--font-display);
@@ -549,7 +563,7 @@
             letter-spacing: -0.035em;
             line-height: 1.02;
         }
-        .section-title em { font-style: normal; color: var(--dim); }
+        .section-title em { font-style: normal; font-weight: 300; color: var(--hi); }
         .section-sub { color: var(--muted); font-size: 1.1rem; max-width: 560px; }
 
         /* reveal system */
@@ -665,7 +679,7 @@
             letter-spacing: -0.05em;
             font-variant-numeric: tabular-nums;
         }
-        .metric .unit { color: var(--accent); }
+        .metric .unit { color: var(--hi); }
         .tile-big { position: relative; }
         .tile-big .metric-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
         .spark {
@@ -693,7 +707,7 @@
             display: grid;
             place-items: center;
             background: rgba(var(--accent-rgb), 0.12);
-            color: var(--accent);
+            color: var(--hi);
             font-size: 1.2rem;
             margin-bottom: 0.6rem;
         }
@@ -767,7 +781,7 @@
             gap: 0.35rem;
         }
         .pipeline li + li { border-left: 1px solid var(--line); }
-        .pipeline li .mono { color: var(--accent); }
+        .pipeline li .mono { color: var(--hi); }
         .pipeline li + li::before {
             content: '';
             position: absolute;
@@ -825,14 +839,14 @@
         .gg li::before { content: '—'; color: var(--dim); }
         .gg.good .mono { color: var(--dim); }
         .gg.great { border-color: rgba(var(--accent-rgb), 0.35); background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.08), var(--card) 55%); }
-        .gg.great .mono { color: var(--accent); }
+        .gg.great .mono { color: var(--hi); }
         .gg.great li { color: var(--text); }
-        .gg.great li::before { content: '✦'; color: var(--accent); }
+        .gg.great li::before { content: '✦'; color: var(--hi); }
 
         .storyboard { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; position: relative; counter-reset: sc; }
         .frame { padding: 1.2rem 1.2rem 1.4rem; display: flex; flex-direction: column; gap: 0.55rem; }
         .frame .sc { display: flex; justify-content: space-between; color: var(--dim); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; }
-        .frame .sc b { color: var(--accent); font-weight: 500; }
+        .frame .sc b { color: var(--hi); font-weight: 500; }
         .frame .sketch { aspect-ratio: 16 / 10; border: 1px dashed var(--line-strong, var(--line)); border-radius: 10px; display: grid; place-items: center; background: rgba(var(--text-rgb), 0.02); margin-bottom: 0.3rem; }
         .frame .sketch svg { width: 78%; height: 78%; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
         .frame .sketch .hot { stroke: var(--accent); }
@@ -846,7 +860,7 @@
         .story-foot { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 0.9rem; color: var(--dim); font-size: 0.72rem; }
         .consult { margin-top: 1rem; padding: 1.8rem; display: grid; grid-template-columns: 0.9fr 1.6fr; gap: 1.5rem; align-items: start; }
         .consult h3 { font-family: var(--font-display); font-size: clamp(1.3rem, 1.9vw, 1.6rem); font-weight: 600; letter-spacing: -0.03em; margin-top: 0.5rem; }
-        .consult .mono { color: var(--accent); }
+        .consult .mono { color: var(--hi); }
         .consult p { color: var(--muted); }
         .consult p + p { margin-top: 0.7rem; }
         @media (max-width: 1100px) { .storyboard { grid-template-columns: repeat(3, 1fr); } }
@@ -862,9 +876,9 @@
         }
         .t-awards { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
         .t-awards li { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.4rem 0.75rem; border: 1px solid rgba(var(--accent-rgb), 0.35); border-radius: 999px; background: rgba(var(--accent-rgb), 0.07); font-size: 0.86rem; color: var(--text); }
-        .t-awards .mono { color: var(--accent); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; }
+        .t-awards .mono { color: var(--hi); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; }
         .principle { padding: 1.8rem; display: flex; flex-direction: column; gap: 0.7rem; }
-        .principle .mono { color: var(--accent); }
+        .principle .mono { color: var(--hi); }
         .principle h3 { font-family: var(--font-display); font-size: clamp(1.35rem, 1.9vw, 1.6rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.12; }
         .principle p { color: var(--muted); font-size: 0.97rem; }
 
@@ -878,7 +892,7 @@
             border-radius: 999px;
             border: 1px solid rgba(var(--accent-rgb), 0.45);
             background: rgba(var(--accent-rgb), 0.08);
-            color: var(--accent);
+            color: var(--hi);
         }
         .stages { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; color: var(--dim); }
         .stages span { padding: 0.25rem 0.55rem; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); }
@@ -953,7 +967,7 @@
         .t-card { padding: 1.8rem 2rem; transition: background 0.3s ease, border-color 0.3s ease; }
         .t-item.active .t-card { border-color: var(--line-strong); }
         .t-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; align-items: center; margin-bottom: 0.6rem; color: var(--dim); }
-        .t-meta .now { color: var(--accent); display: inline-flex; align-items: center; gap: 0.4rem; }
+        .t-meta .now { color: var(--hi); display: inline-flex; align-items: center; gap: 0.4rem; }
         .t-card h3 { font-family: var(--font-display); font-size: 1.45rem; font-weight: 600; letter-spacing: -0.02em; }
         .t-org { color: var(--text); opacity: 0.85; font-weight: 500; margin-bottom: 0.8rem; }
         .t-card p { color: var(--muted); }
@@ -1025,7 +1039,7 @@
             align-self: flex-start;
         }
         .project-cta::after { content: ''; position: absolute; inset: 0; z-index: 4; }
-        .project:hover .project-cta { color: var(--accent); }
+        .project:hover .project-cta { color: var(--hi); }
         .project:hover .project-cta .icon { transform: translate(2px, -2px); }
         .project-cta .icon { transition: transform 0.3s var(--ease-out); }
 
@@ -1061,7 +1075,7 @@
         }
         dialog.case[open] { animation: dialogIn 0.5s var(--ease-out); }
         .case-head { padding: 2.2rem 2.4rem 1.4rem; border-bottom: 1px solid var(--line); position: relative; }
-        .case-head .mono { color: var(--accent); }
+        .case-head .mono { color: var(--hi); }
         .case-head h2 { font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.03em; line-height: 1.05; margin-top: 0.5rem; }
         .case-close { position: absolute; top: 1.4rem; right: 1.4rem; }
         .case-body { padding: 1.8rem 2.4rem 2.4rem; display: grid; gap: 1.6rem; }
@@ -1085,7 +1099,7 @@
         .hobby-copy p { color: var(--muted); }
         .rules { list-style: none; display: grid; gap: 0.5rem; margin-top: 0.4rem; }
         .rules li { display: flex; gap: 0.7rem; align-items: baseline; color: var(--muted); font-size: 0.95rem; }
-        .rules li .mono { color: var(--accent); }
+        .rules li .mono { color: var(--hi); }
         .chart-card { padding: 1.4rem 1.4rem 1rem; display: flex; flex-direction: column; gap: 0.6rem; }
         .chart-head { display: flex; justify-content: space-between; align-items: center; color: var(--dim); }
         .chart-head .sym { color: var(--text); }
@@ -1122,7 +1136,7 @@
             pointer-events: none;
             z-index: -1;
         }
-        .cta-kicker { color: var(--accent); margin-bottom: 1.4rem; display: block; }
+        .cta-kicker { color: var(--hi); margin-bottom: 1.4rem; display: block; }
         .big-cta {
             display: inline-block;
             font-family: var(--font-display);
@@ -1141,7 +1155,7 @@
             transition: background-position 0.9s var(--ease-out);
         }
         .big-cta:hover, .big-cta:focus-visible { background-position: 0 0; }
-        .big-cta .dot { -webkit-text-stroke: 0; color: var(--accent); }
+        .big-cta .dot { color: var(--accent); }
         .contact-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.6rem; align-items: center; }
         .foot-bottom {
             display: flex;
@@ -1254,6 +1268,167 @@
             .tile-portrait .scan { display: none; }
             .pipeline::before { animation: none; }
         }
+
+        /* ============ Cinematic layer: scenery, colour journey, depth ============ */
+        html { background: var(--bg); overflow-x: clip; }
+        body { background: var(--journey); overflow-x: clip; }
+        .container { position: relative; z-index: 1; }
+        .hero {
+            min-height: max(100svh, 680px);
+            align-items: flex-end;
+            /* only seen if WebGL is unavailable */
+            background: radial-gradient(60% 60% at 50% 34%, color-mix(in srgb, var(--accent) 55%, var(--bg)), var(--bg));
+        }
+        .hero::before { display: none; }
+        #signal { z-index: 0; }
+        .hero-name {
+            position: absolute;
+            inset: clamp(4.6rem, 10.5svh, 7rem) 0 auto;
+            text-align: center;
+            z-index: 0;
+        }
+        .hero h1 {
+            font-size: min(8.6vw, 19svh);
+            line-height: 1;
+            letter-spacing: -0.05em;
+            margin: 0;
+        }
+        .hero h1 .line { display: inline-block; overflow: visible; padding: 0; }
+        .js .split .char { transform: none; animation: none; }
+        .gl-name .hero h1, .gl-name .hero h1 .accent-word { color: transparent; }
+        .nav.scrolled { width: min(calc(100% - 2rem), 980px); }
+        .chart-labels { z-index: 2; }
+        .hero-clouds { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+        .hc { position: absolute; height: auto; max-width: none; will-change: transform; }
+        .hc-l { width: max(30vw, 300px); left: -3vw; bottom: -13vw; }
+        .hc-r { width: max(27vw, 260px); right: -4vw; bottom: -16vw; scale: -1 1; }
+        .hc-c { width: 74vw; left: 13vw; bottom: -20vw; } .hc-c > img { filter: brightness(0.5) saturate(1.1); }
+        .hero-shade {
+            position: absolute;
+            inset: 38% 0 0;
+            background:
+                linear-gradient(180deg, transparent 78%, var(--bg) 99%),
+                radial-gradient(58% 62% at 50% 88%, color-mix(in srgb, var(--bg) 88%, transparent) 30%, transparent),
+                linear-gradient(180deg, transparent 30%, color-mix(in srgb, var(--bg) 30%, transparent) 100%);
+        }
+        .hero-inner { padding-top: 0; padding-bottom: clamp(1.8rem, 5svh, 3.4rem); z-index: 3; }
+        .hero-copy { max-width: 1080px; margin: 0 auto; text-align: center; }
+        .hero-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-bottom: 0.9rem; }
+        .eyebrow, .fit-label { margin: 0; background: color-mix(in srgb, var(--bg) 66%, transparent); backdrop-filter: none; }
+        .cl { padding: 0.12rem 0.42rem; border-radius: 5px; background: color-mix(in srgb, var(--bg) 58%, transparent); color: var(--text); backdrop-filter: none; }
+        .cl.c-axis { background: none; }
+        .hero-punch { margin: 0 0 0.6rem; font-size: clamp(1.5rem, 2.7vw, 2.4rem); }
+        .hero-punch span { background: linear-gradient(90deg, #ff6a4d, #ffb27a); -webkit-background-clip: text; background-clip: text; }
+        [data-theme="light"] .hero-punch span { background: linear-gradient(90deg, #d71f26, #b4420c); -webkit-background-clip: text; background-clip: text; }
+        .hero-pitch { margin: 0 auto 1.3rem; max-width: 730px; text-wrap: balance; font-size: clamp(0.95rem, 1.2vw, 1.05rem); }
+        .hero-ctas { justify-content: center; }
+        .fit-label { position: static; padding: 0.25rem 0.3rem 0.25rem 0.8rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); gap: 0.7rem; }
+
+        .seam { position: relative; height: 0; z-index: 2; pointer-events: none; }
+        .seam .cloud { position: absolute; left: -7vw; top: -17.5vw; width: 114vw; max-width: none; height: auto; }
+        #about { padding-top: calc(18vw + 2rem); }
+        #about .container { z-index: 3; }
+        .ticker { position: relative; z-index: 0; backdrop-filter: none; background: color-mix(in srgb, var(--bg) 45%, transparent); border-bottom: 1px solid var(--line); }
+
+        .section { padding: 9rem 0; }
+        .section-head { max-width: 1020px; margin: 0 auto 4rem; text-align: center; justify-items: center; }
+        .section-index::before { content: ''; height: 1px; width: 48px; background: rgba(var(--accent-rgb), 0.5); }
+        .section-title { font-size: clamp(2.4rem, 5.6vw, 4.7rem); text-wrap: balance; }
+        .section-sub { text-wrap: balance; }
+        /* cards that scenery passes behind: the usual tint over the chapter's own colour, so they are opaque without a live blur, the costliest thing on scroll */
+        #story { --under: #24090c; } #approach { --under: #340a0e; } #skills { --under: #430c10; } #experience { --under: #5a0e11; }
+        [data-theme="light"] #story { --under: #fbead8; } [data-theme="light"] #approach { --under: #fae5d0; }
+        [data-theme="light"] #skills { --under: #fae0c9; } [data-theme="light"] #experience { --under: #f9d8bb; }
+        :where(#story, #approach, #skills, #experience) .spot { background: linear-gradient(var(--card), var(--card)), var(--under); }
+        .gg.great { background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.08), var(--card) 55%), var(--under); }
+        .spot { box-shadow: 0 30px 60px -34px rgba(30, 4, 4, 0.7); }
+        #projects, #hobby { padding-top: 3rem; }
+        .chart-card { justify-content: center; }
+        .timeline { margin: 0 auto; }
+        .t-node { background: var(--bg-2); }
+
+        .scenery { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: visible; }
+        .art { position: absolute; height: auto; max-width: none; }
+        /* a cloud's wrapper moves and the picture inside is coloured, so the browser colours it once instead of on every scroll frame */
+        .cloud > img { display: block; width: 100%; height: auto; max-width: none; }
+        .on-stage { will-change: transform; }
+        /* chapters out of view hold their looping animations */
+        [data-away] *, [data-away] *::before, [data-away] *::after { animation-play-state: paused !important; }
+        .plane img { width: 100%; height: auto; animation: hoverPlane 6s ease-in-out infinite alternate; }
+        @keyframes hoverPlane { from { transform: translateY(-7px) rotate(-1.6deg); } to { transform: translateY(9px) rotate(1.8deg); } }
+        .s-puff-l { width: 46vw; left: -24vw; top: 26%; }
+        .s-puff-r { width: 34vw; right: -20vw; top: -6%; }
+        .s-plane-a { width: clamp(170px, 19vw, 320px); right: 1vw; top: 3rem; z-index: 2; }
+        .s-plane-b { width: clamp(145px, 16vw, 254px); left: 3vw; top: 19%; z-index: 2; }
+        .s-plane-c { width: clamp(145px, 18vw, 290px); right: 5vw; top: 5rem; z-index: 2; }
+        .s-tower-l { width: 30vw; left: -4vw; top: 4%; }
+        .s-tower-r { width: 32vw; right: -5vw; top: 28%; scale: -1 1; }
+
+        [data-theme="light"] .cloud > img { filter: contrast(0.66) brightness(1.2) saturate(0.95); }
+
+        .setpiece { position: relative; z-index: 0; width: min(1080px, 94vw, 104svh); aspect-ratio: 1700 / 897; margin: 0 auto; pointer-events: none; }
+        .setpiece > * { position: absolute; height: auto; max-width: none; }
+        .sp-main { width: 100%; left: 0; top: 0; }
+        .sp-back { width: 76%; left: -30%; top: 6%; opacity: 0.9; }
+        .sp-front.l { width: 52%; left: -32%; bottom: -1%; }
+        .sp-front.r { width: 58%; right: -37%; bottom: 0; scale: -1 1; }
+        .over-art { margin-top: clamp(-3.4rem, -3.4vw, -1rem); z-index: 2; }
+        .over-art .section-index { padding: 0.35rem 0.9rem; border-radius: 999px; background: color-mix(in srgb, var(--bg) 60%, transparent); }
+        .over-art .section-index::before, .over-art .section-index::after { width: 22px; }
+        .over-art .section-title { text-shadow: 0 6px 40px color-mix(in srgb, var(--bg) 70%, transparent); }
+        .setpiece.candles { width: min(620px, 78vw, 54svh); aspect-ratio: 1000 / 863; }
+        .candles .sp-back { width: 120%; left: 28%; top: 30%; }
+        .candles .sp-front.l { width: 96%; left: -40%; bottom: -10%; }
+        .setpiece.candles + .over-art { margin-top: 1.5rem; }
+
+        footer { border-top: 0; background: var(--foot); padding-top: 11rem; text-align: center; }
+        footer::before { display: none; }
+        .f-l { width: 36vw; left: -5vw; bottom: -4vw; }
+        .f-r { width: 34vw; right: -6vw; bottom: -9vw; scale: -1 1; }
+        .f-plane { width: clamp(158px, 21vw, 316px); right: 13vw; top: 4rem; }
+        footer .scenery::after { content: ''; position: absolute; inset: 45% 0 0; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--bg) 82%, transparent)); }
+        .hello { display: grid; justify-items: center; gap: 0.3rem; font-family: var(--font-display); font-weight: 300; font-size: clamp(2.2rem, 6vw, 5rem); line-height: 1.15; letter-spacing: -0.03em; min-height: 1.75em; }
+        .hello-w { display: block; }
+        .hello-c { color: var(--muted); letter-spacing: 0.08em; }
+        .hello.swap > * { animation: helloIn 0.7s var(--ease-out); }
+        @keyframes helloIn { from { opacity: 0; transform: translateY(0.45em) rotateX(-50deg); filter: blur(6px); } }
+        .big-cta { color: var(--text); -webkit-text-stroke: 0; background: none; font-size: clamp(3.6rem, 12vw, 10rem); transition: letter-spacing 0.7s var(--ease-out); }
+        .big-cta:hover, .big-cta:focus-visible { letter-spacing: -0.045em; }
+        [data-theme="dark"] .big-cta .dot { color: #ffb27a; }
+        footer .section-sub { margin-left: auto; margin-right: auto; }
+        .contact-row { justify-content: center; }
+        footer .btn-primary { background: var(--text); color: var(--bg); box-shadow: 0 18px 40px -14px rgba(20, 0, 0, 0.6); }
+
+        @media (max-width: 820px) {
+            .hero { --stage: min(25rem, 50svh); min-height: 0; }
+            .hero-name { top: 4.8rem; }
+            .hero h1 { font-size: 14vw; line-height: 0.92; }
+            .hero h1 .line { display: block; padding: 0; }
+            .hero-inner { padding-top: calc(5.5rem + 13vw + var(--stage)); padding-bottom: 20vw; }
+            .hero-shade { inset: 30% 0 0; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--bg) 96%, transparent) 40%); }
+            .hc-l { width: 58vw; left: -22vw; bottom: 34%; }
+            .hc-r { width: 54vw; right: -22vw; bottom: 30%; }
+            .hc-c { display: none; }
+            .hero-chips { gap: 0.35rem; }
+            .hero-chips .mono { font-size: 0.6rem; letter-spacing: 0; }
+            .hero-chips .wide { display: none; }
+            .eyebrow { padding: 0.4rem 0.7rem 0.4rem 0.6rem; gap: 0.4rem; }
+            .fit-label { gap: 0.45rem; padding: 0.2rem 0.25rem 0.2rem 0.65rem; }
+            .fit-label button { padding: 0.3rem 0.6rem; }
+            .seam .cloud { width: 190vw; left: -60vw; top: -26vw; }
+            #about { padding-top: 46vw; }
+            .section { padding: 6rem 0; }
+            .section-head { margin-bottom: 2.6rem; }
+            .s-puff-l, .s-puff-r { width: 90vw; }
+            .s-puff-l { left: -50vw; } .s-puff-r { right: -52vw; top: calc(-6% - 4.6rem); }
+            .s-tower-l, .s-tower-r { width: 62vw; } .s-tower-l { left: -42vw; top: -6rem; } .s-tower-r { right: -28vw; }
+            .s-plane-a { top: -3.5rem; } .f-plane { top: 1.2rem; right: 7vw; } .s-plane-b { display: none; }
+            .f-l { width: 72vw; left: -24vw; } .f-r { width: 66vw; right: -26vw; }
+            :root { --card: rgba(20, 6, 7, 0.84); }
+            [data-theme="light"] { --card: rgba(255, 252, 247, 0.92); }
+        }
+        @media (min-width: 600px) and (max-width: 820px) { .hero { --stage: min(37rem, 54svh); } }
+        @media (prefers-reduced-motion: reduce) { .plane img, .hello.swap > * { animation: none !important; } }
     </style>
 </head>
 <body>
@@ -1355,19 +1530,32 @@
     <main id="main">
         <!-- ============ Hero ============ -->
         <header class="hero" id="top">
-            <canvas id="signal" aria-hidden="true"></canvas>
-            <div class="chart-labels" aria-hidden="true"></div>
+            <canvas id="signal" aria-hidden="true" data-rise="0.15"></canvas>
+            <div class="chart-labels" aria-hidden="true" data-rise="0.15"></div>
+
+            <div class="hero-clouds" aria-hidden="true">
+                <span class="cloud hc hc-l" data-rise="-0.22"><img decoding="async" src="art/cloud-tower-1000.webp" srcset="art/cloud-tower-560.webp 560w, art/cloud-tower-1000.webp 1000w" sizes="(max-width: 820px) 32vw, 24vw" alt="" width="1000" height="1162"></span>
+                <span class="cloud hc hc-r" data-rise="-0.3"><img decoding="async" src="art/cloud-tower-1000.webp" srcset="art/cloud-tower-560.webp 560w, art/cloud-tower-1000.webp 1000w" sizes="(max-width: 820px) 32vw, 24vw" alt="" width="1000" height="1162"></span>
+                <span class="cloud hc hc-c" data-rise="-0.12"><img decoding="async" loading="lazy" src="art/cloud-puff-1000.webp" srcset="art/cloud-puff-560.webp 560w, art/cloud-puff-1000.webp 1000w" sizes="(max-width: 820px) 42vw, 34vw" alt="" width="1000" height="514"></span>
+                <span class="hero-shade"></span>
+            </div>
+
+            <div class="hero-name">
+                <h1 aria-label="Pranesh Senthilkumar">
+                    <span class="line split" aria-hidden="true">Pranesh</span>
+                    <span class="line split" aria-hidden="true">Senthilkumar<span class="accent-word">.</span></span>
+                </h1>
+            </div>
 
             <div class="container hero-inner">
                 <div class="hero-copy">
-                    <div class="eyebrow mono hero-fade" style="--d:0">
-                        <span class="logo-dot" aria-hidden="true"></span>
-                        Data Scientist · Shell
+                    <div class="hero-chips hero-fade" style="--d:0">
+                        <div class="eyebrow mono"><span class="logo-dot" aria-hidden="true"></span>Data Scientist · Shell</div>
+                        <div class="fit-label mono">
+                            <span>Illustrative<span class="wide"> model</span></span>
+                            <button type="button" id="refit" aria-label="Redraw the pricing curves">↻ Redraw</button>
+                        </div>
                     </div>
-                    <h1 aria-label="Pranesh Senthilkumar">
-                        <span class="line split" aria-hidden="true">Pranesh</span>
-                        <span class="line split" aria-hidden="true">Senthilkumar<span class="accent-word">.</span></span>
-                    </h1>
                     <p class="hero-punch hero-fade" style="--d:1">I do the math, ship the system, <span>and own the number.</span></p>
                     <p class="hero-pitch hero-fade" style="--d:2">
                         <strong>$25M+ in margin across 8 markets</strong>, from non-linear elasticity models to cloud systems that run themselves. Pricing engines, ML platforms, GenAI and, after hours, algo trading.
@@ -1385,43 +1573,8 @@
                 </div>
             </div>
 
-            <div class="fit-label mono hero-fade" style="--d:4">
-                <span aria-hidden="true">Illustrative pricing model</span>
-                <button type="button" id="refit" aria-label="Redraw the pricing curves">↻ Redraw</button>
-            </div>
-            <span class="scroll-cue hero-fade" style="--d:5" aria-hidden="true"></span>
-
-            <div class="ticker" aria-label="Highlights">
-                <div class="ticker-track">
-                    <div class="ticker-group">
-                        <span class="tick mono"><b>MARGIN</b> $25M+ <span class="up">▲</span></span>
-                        <span class="tick mono"><b>DEPLOY SPEED</b> 12x <span class="up">▲</span></span>
-                        <span class="tick mono"><b>LAUNCH TIME</b> 4 MO → 2 WK</span>
-                        <span class="tick mono"><b>MARKETS</b> US · UK · PH · CZ · AT · CH · PL · NL</span>
-                        <span class="tick mono"><b>STACK</b> AZURE · DATABRICKS · MLFLOW</span>
-                        <span class="tick mono"><b>MODELS</b> GAM · NON-LINEAR ELASTICITY · PRICE SURFACES</span>
-                        <span class="tick mono"><b>GENAI</b> RAG · TEXT-TO-SQL · SENTIMENT</span>
-                        <span class="tick mono"><b>BUILD</b> END-TO-END · CLOUD-NATIVE · SECURE</span>
-                        <span class="tick mono"><b>APEX</b> AWARD · QUALITY OF DELIVERABLES</span>
-                        <span class="tick mono"><b>EPAT</b> ALGO TRADING CERTIFIED</span>
-                        <span class="tick mono"><b>CRAFT</b> STORYBOARD · CONSULT · SHIP</span>
-                    </div>
-                    <div class="ticker-group" aria-hidden="true">
-                        <span class="tick mono"><b>MARGIN</b> $25M+ <span class="up">▲</span></span>
-                        <span class="tick mono"><b>DEPLOY SPEED</b> 12x <span class="up">▲</span></span>
-                        <span class="tick mono"><b>LAUNCH TIME</b> 4 MO → 2 WK</span>
-                        <span class="tick mono"><b>MARKETS</b> US · UK · PH · CZ · AT · CH · PL · NL</span>
-                        <span class="tick mono"><b>STACK</b> AZURE · DATABRICKS · MLFLOW</span>
-                        <span class="tick mono"><b>MODELS</b> GAM · NON-LINEAR ELASTICITY · PRICE SURFACES</span>
-                        <span class="tick mono"><b>GENAI</b> RAG · TEXT-TO-SQL · SENTIMENT</span>
-                        <span class="tick mono"><b>BUILD</b> END-TO-END · CLOUD-NATIVE · SECURE</span>
-                        <span class="tick mono"><b>APEX</b> AWARD · QUALITY OF DELIVERABLES</span>
-                        <span class="tick mono"><b>EPAT</b> ALGO TRADING CERTIFIED</span>
-                        <span class="tick mono"><b>CRAFT</b> STORYBOARD · CONSULT · SHIP</span>
-                    </div>
-                </div>
-            </div>
         </header>
+        <div class="seam" aria-hidden="true"><span class="cloud" data-par="0.1"><img loading="lazy" fetchpriority="low" decoding="async" src="art/cloud-bank-2000.webp" srcset="art/cloud-bank-1100.webp 1100w, art/cloud-bank-2000.webp 2000w" sizes="(max-width: 820px) 90vw, 80vw" alt="" width="2000" height="695"></span></div>
 
         <!-- ============ About / Bento ============ -->
         <section class="section" id="about">
@@ -1502,10 +1655,44 @@
             </div>
         </section>
 
-        <!-- ============ Principles ============ -->
+        <div class="ticker" id="highlights" aria-label="Highlights">
+                <div class="ticker-track">
+                    <div class="ticker-group">
+                        <span class="tick mono"><b>MARGIN</b> $25M+ <span class="up">▲</span></span>
+                        <span class="tick mono"><b>DEPLOY SPEED</b> 12x <span class="up">▲</span></span>
+                        <span class="tick mono"><b>LAUNCH TIME</b> 4 MO → 2 WK</span>
+                        <span class="tick mono"><b>MARKETS</b> US · UK · PH · CZ · AT · CH · PL · NL</span>
+                        <span class="tick mono"><b>STACK</b> AZURE · DATABRICKS · MLFLOW</span>
+                        <span class="tick mono"><b>MODELS</b> GAM · NON-LINEAR ELASTICITY · PRICE SURFACES</span>
+                        <span class="tick mono"><b>GENAI</b> RAG · TEXT-TO-SQL · SENTIMENT</span>
+                        <span class="tick mono"><b>BUILD</b> END-TO-END · CLOUD-NATIVE · SECURE</span>
+                        <span class="tick mono"><b>APEX</b> AWARD · QUALITY OF DELIVERABLES</span>
+                        <span class="tick mono"><b>EPAT</b> ALGO TRADING CERTIFIED</span>
+                        <span class="tick mono"><b>CRAFT</b> STORYBOARD · CONSULT · SHIP</span>
+                    </div>
+                    <div class="ticker-group" aria-hidden="true">
+                        <span class="tick mono"><b>MARGIN</b> $25M+ <span class="up">▲</span></span>
+                        <span class="tick mono"><b>DEPLOY SPEED</b> 12x <span class="up">▲</span></span>
+                        <span class="tick mono"><b>LAUNCH TIME</b> 4 MO → 2 WK</span>
+                        <span class="tick mono"><b>MARKETS</b> US · UK · PH · CZ · AT · CH · PL · NL</span>
+                        <span class="tick mono"><b>STACK</b> AZURE · DATABRICKS · MLFLOW</span>
+                        <span class="tick mono"><b>MODELS</b> GAM · NON-LINEAR ELASTICITY · PRICE SURFACES</span>
+                        <span class="tick mono"><b>GENAI</b> RAG · TEXT-TO-SQL · SENTIMENT</span>
+                        <span class="tick mono"><b>BUILD</b> END-TO-END · CLOUD-NATIVE · SECURE</span>
+                        <span class="tick mono"><b>APEX</b> AWARD · QUALITY OF DELIVERABLES</span>
+                        <span class="tick mono"><b>EPAT</b> ALGO TRADING CERTIFIED</span>
+                        <span class="tick mono"><b>CRAFT</b> STORYBOARD · CONSULT · SHIP</span>
+                    </div>
+                </div>
+            </div>
 
         <!-- ============ Story ============ -->
         <section class="section" id="story">
+            <div class="scenery" aria-hidden="true">
+                <span class="cloud art s-puff-l" data-par="-0.16"><img decoding="async" src="art/cloud-puff-1000.webp" srcset="art/cloud-puff-560.webp 560w, art/cloud-puff-1000.webp 1000w" sizes="(max-width: 820px) 42vw, 34vw" alt="" width="1000" height="514" loading="lazy"></span>
+                <span class="art plane s-plane-a" data-par="0.3" data-fly="-0.2" data-rot="0.02"><img decoding="async" src="art/plane-2-600.webp" srcset="art/plane-2-320.webp 320w, art/plane-2-600.webp 600w" sizes="(max-width: 820px) 170px, 300px" alt="" width="600" height="420" loading="lazy"></span>
+                <span class="art plane s-plane-b" data-par="0.18" data-fly="0.18" data-rot="-0.015"><img decoding="async" src="art/plane-1-600.webp" srcset="art/plane-1-320.webp 320w, art/plane-1-600.webp 600w" sizes="(max-width: 820px) 140px, 240px" alt="" width="600" height="281" loading="lazy"></span>
+            </div>
             <div class="container">
                 <div class="section-head" data-reveal>
                     <span class="section-index mono">02 — The craft</span>
@@ -1587,6 +1774,9 @@
         </section>
 
         <section class="section" id="approach">
+            <div class="scenery" aria-hidden="true">
+                <span class="cloud art s-puff-r" data-par="-0.14"><img decoding="async" src="art/cloud-puff-1000.webp" srcset="art/cloud-puff-560.webp 560w, art/cloud-puff-1000.webp 1000w" sizes="(max-width: 820px) 42vw, 34vw" alt="" width="1000" height="514" loading="lazy"></span>
+            </div>
             <div class="container">
                 <div class="section-head" data-reveal>
                     <span class="section-index mono">03 — The rules of the craft</span>
@@ -1604,6 +1794,9 @@
 
         <!-- ============ Skills ============ -->
         <section class="section" id="skills">
+            <div class="scenery" aria-hidden="true">
+                <span class="cloud art s-tower-l" data-par="-0.12"><img decoding="async" src="art/cloud-tower-1000.webp" srcset="art/cloud-tower-560.webp 560w, art/cloud-tower-1000.webp 1000w" sizes="(max-width: 820px) 32vw, 24vw" alt="" width="1000" height="1162" loading="lazy"></span>
+            </div>
             <div class="container">
                 <div class="section-head" data-reveal>
                     <span class="section-index mono">04 — The toolkit</span>
@@ -1646,6 +1839,10 @@
 
         <!-- ============ Experience ============ -->
         <section class="section" id="experience">
+            <div class="scenery" aria-hidden="true">
+                <span class="cloud art s-tower-r" data-par="-0.12"><img decoding="async" src="art/cloud-tower-1000.webp" srcset="art/cloud-tower-560.webp 560w, art/cloud-tower-1000.webp 1000w" sizes="(max-width: 820px) 32vw, 24vw" alt="" width="1000" height="1162" loading="lazy"></span>
+                <span class="art plane s-plane-c" data-par="0.24" data-fly="0.25" data-rot="0.015"><img decoding="async" src="art/plane-3-600.webp" srcset="art/plane-3-320.webp 320w, art/plane-3-600.webp 600w" sizes="(max-width: 820px) 150px, 260px" alt="" width="600" height="303" loading="lazy"></span>
+            </div>
             <div class="container">
                 <div class="section-head" data-reveal>
                     <span class="section-index mono">05 — The journey</span>
@@ -1708,7 +1905,13 @@
 
         <!-- ============ Projects ============ -->
         <section class="section" id="projects">
-            <div class="container">
+            <div class="setpiece" aria-hidden="true">
+                <span class="cloud sp-back" data-par="-0.14"><img decoding="async" src="art/cloud-puff-1000.webp" srcset="art/cloud-puff-560.webp 560w, art/cloud-puff-1000.webp 1000w" sizes="(max-width: 820px) 42vw, 34vw" alt="" width="1000" height="514" loading="lazy"></span>
+                <img decoding="async" class="sp-main" src="art/pricing-surface-1700.webp" srcset="art/pricing-surface-900.webp 900w, art/pricing-surface-1700.webp 1700w" sizes="(max-width: 820px) 70vw, min(1080px, 94vw)" alt="" width="1700" height="897" loading="lazy" data-par="-0.05">
+                <span class="cloud sp-front l" data-par="0.12"><img decoding="async" src="art/cloud-puff-1000.webp" srcset="art/cloud-puff-560.webp 560w, art/cloud-puff-1000.webp 1000w" sizes="(max-width: 820px) 42vw, 34vw" alt="" width="1000" height="514" loading="lazy"></span>
+                <span class="cloud sp-front r" data-par="0.18"><img decoding="async" src="art/cloud-puff-1000.webp" srcset="art/cloud-puff-560.webp 560w, art/cloud-puff-1000.webp 1000w" sizes="(max-width: 820px) 42vw, 34vw" alt="" width="1000" height="514" loading="lazy"></span>
+            </div>
+            <div class="container over-art">
                 <div class="section-head" data-reveal>
                     <span class="section-index mono">06 — The proof</span>
                     <h2 class="section-title">Three stories, <em>told in shipped systems.</em></h2>
@@ -1796,7 +1999,12 @@
 
         <!-- ============ Hobby ============ -->
         <section class="section" id="hobby">
-            <div class="container">
+            <div class="setpiece candles" aria-hidden="true">
+                <span class="cloud sp-back" data-par="-0.14"><img decoding="async" src="art/cloud-puff-1000.webp" srcset="art/cloud-puff-560.webp 560w, art/cloud-puff-1000.webp 1000w" sizes="(max-width: 820px) 42vw, 34vw" alt="" width="1000" height="514" loading="lazy"></span>
+                <img decoding="async" class="sp-main" src="art/candles-1000.webp" srcset="art/candles-560.webp 560w, art/candles-1000.webp 1000w" sizes="(max-width: 820px) 60vw, min(620px, 54svh)" alt="" width="1000" height="863" loading="lazy" data-par="-0.05">
+                <span class="cloud sp-front l" data-par="0.12"><img decoding="async" src="art/cloud-puff-1000.webp" srcset="art/cloud-puff-560.webp 560w, art/cloud-puff-1000.webp 1000w" sizes="(max-width: 820px) 42vw, 34vw" alt="" width="1000" height="514" loading="lazy"></span>
+            </div>
+            <div class="container over-art">
                 <div class="section-head" data-reveal>
                     <span class="section-index mono">07 — The side quest</span>
                     <h2 class="section-title">Algorithmic trading, <em>engineered like production.</em></h2>
@@ -1836,8 +2044,14 @@
 
     <!-- ============ Footer ============ -->
     <footer id="contact">
+        <div class="scenery" aria-hidden="true">
+            <span class="cloud art f-l" data-par="0.1"><img decoding="async" src="art/cloud-tower-1000.webp" srcset="art/cloud-tower-560.webp 560w, art/cloud-tower-1000.webp 1000w" sizes="(max-width: 820px) 32vw, 24vw" alt="" width="1000" height="1162" loading="lazy"></span>
+            <span class="cloud art f-r" data-par="0.16"><img decoding="async" src="art/cloud-tower-1000.webp" srcset="art/cloud-tower-560.webp 560w, art/cloud-tower-1000.webp 1000w" sizes="(max-width: 820px) 32vw, 24vw" alt="" width="1000" height="1162" loading="lazy"></span>
+            <span class="art plane f-plane" data-par="0.25" data-fly="-0.3" data-rot="0.02"><img decoding="async" src="art/plane-2-600.webp" srcset="art/plane-2-320.webp 320w, art/plane-2-600.webp 600w" sizes="(max-width: 820px) 170px, 300px" alt="" width="600" height="420" loading="lazy"></span>
+        </div>
         <div class="container">
             <span class="cta-kicker mono">08 — The next chapter</span>
+            <div class="hello" aria-hidden="true"><span class="hello-w">Hello</span><span class="hello-c mono">US · UK</span></div>
             <a class="big-cta" href="mailto:pranesh1213@gmail.com">Let's talk<span class="dot">.</span></a>
             <p class="section-sub" style="margin-top:1.6rem">Have a question the data hasn't answered yet? Pricing, GenAI, ML platforms or quant systems: let's storyboard it together.</p>
             <div class="contact-row">
@@ -1992,7 +2206,7 @@
         const metaTheme = document.querySelector('meta[name="theme-color"]');
         const applyTheme = (t) => {
             root.setAttribute('data-theme', t);
-            metaTheme.setAttribute('content', t === 'light' ? '#f5f4f0' : '#09090b');
+            metaTheme.setAttribute('content', t === 'light' ? '#fbf3e8' : '#0b0506');
             try { localStorage.setItem('theme', t); } catch (e) {}
             window.dispatchEvent(new Event('themechange'));
         };
@@ -2119,15 +2333,19 @@
         /* ---------- Timeline progress ---------- */
         const timeline = document.querySelector('.timeline');
         const tItems = [...timeline.querySelectorAll('.t-item')];
-        const updateTimeline = () => {
+        const tl = { top: 0, h: 1, nodes: [], p: -1 };
+        const measureTimeline = () => {
             const r = timeline.getBoundingClientRect();
-            const mark = innerHeight * 0.6;
-            const p = clamp((mark - r.top) / r.height);
+            tl.top = r.top + scrollY; tl.h = r.height; tl.p = -1;
+            tl.nodes = tItems.map(it => it.querySelector('.t-node').getBoundingClientRect().top + scrollY + 8);
+        };
+        const updateTimeline = () => {              // no layout reads here: this runs on every scroll frame
+            const mark = scrollY + innerHeight * 0.6;
+            const p = clamp((mark - tl.top) / tl.h);
+            if (p === tl.p) return;
+            tl.p = p;
             timeline.style.setProperty('--progress', p.toFixed(4));
-            tItems.forEach(it => {
-                const node = it.querySelector('.t-node').getBoundingClientRect();
-                it.classList.toggle('active', node.top + 8 < mark);
-            });
+            tItems.forEach((it, k) => it.classList.toggle('active', tl.nodes[k] < mark));
         };
 
         let ticking = false;
@@ -2137,10 +2355,60 @@
             requestAnimationFrame(() => {
                 onScrollNav();
                 updateTimeline();
+                moveLayers();
                 ticking = false;
             });
         }, { passive: true });
-        updateTimeline();
+        measureTimeline(); updateTimeline();
+
+        /* ---------- Depth: scenery moves at its own speed ---------- */
+        const layers = [...document.querySelectorAll('[data-par], [data-rise]')].map(el => ({
+            el, par: +el.dataset.par || 0, rise: +el.dataset.rise || 0, fly: +el.dataset.fly || 0, rot: +el.dataset.rot || 0,
+            flip: getComputedStyle(el).scale.startsWith('-1'), mid: 0
+        }));
+        const measureLayers = () => {
+            layers.forEach(l => { l.el.style.transform = ''; });
+            layers.forEach(l => { const r = l.el.getBoundingClientRect(); l.mid = r.top + scrollY + r.height / 2; });
+        };
+        const moveLayers = () => {
+            if (reduce) return;
+            const vh = innerHeight, mid = scrollY + vh / 2;
+            layers.forEach(l => {
+                if (l.rise) {
+                    if (scrollY < vh * 1.4) l.el.style.transform = `translate3d(0, ${(scrollY * l.rise).toFixed(1)}px, 0)`;
+                    return;
+                }
+                const d = l.mid - mid;
+                if (Math.abs(d) > vh * 2.2) return;
+                const x = (l.flip ? -1 : 1) * d * l.fly;
+                l.el.style.transform = `translate3d(${x.toFixed(1)}px, ${(d * l.par).toFixed(1)}px, 0) rotate(${(d * l.rot).toFixed(2)}deg)`;
+            });
+        };
+        measureLayers(); moveLayers();
+        const stageObs = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on-stage', e.isIntersecting)), { rootMargin: '40% 0px' });
+        layers.forEach(l => { if (!l.rise) stageObs.observe(l.el); });
+        const awayObs = new IntersectionObserver(es => es.forEach(e => e.target.toggleAttribute('data-away', !e.isIntersecting)), { rootMargin: '15% 0px' });
+        document.querySelectorAll('#top, main > section, main > .ticker, footer').forEach(el => awayObs.observe(el));
+        // lazy images and fonts change the page height, so re-measure whenever it does
+        let layoutTimer;
+        new ResizeObserver(() => { clearTimeout(layoutTimer); layoutTimer = setTimeout(() => { measureLayers(); moveLayers(); measureTimeline(); updateTimeline(); }, 120); }).observe(document.body);
+        reduceMQ.addEventListener('change', e => { reduce = e.matches; if (reduce) layers.forEach(l => { l.el.style.transform = ''; }); else moveLayers(); });
+
+        /* ---------- Greeting in the languages of the markets ---------- */
+        (function greetings() {
+            const box = document.querySelector('.hello'), w = box.children[0], c = box.children[1];
+            const words = [['Hello', 'US · UK'], ['Kumusta', 'PH'], ['Ahoj', 'CZ'], ['Servus', 'AT'], ['Grüezi', 'CH'], ['Cześć', 'PL'], ['Hallo', 'NL'], ['வணக்கம்', 'Chennai, home']];
+            let i = 0, timer = 0;
+            const next = () => {
+                i = (i + 1) % words.length;
+                w.textContent = words[i][0]; c.textContent = words[i][1];
+                box.classList.remove('swap'); void box.offsetWidth; box.classList.add('swap');
+            };
+            new IntersectionObserver(([e]) => {
+                clearInterval(timer);
+                if (e.isIntersecting && !reduce) timer = setInterval(next, 1900);
+            }).observe(box);
+        })();
 
         /* ---------- Candlestick chart ---------- */
         (function buildCandles() {
@@ -2246,6 +2514,82 @@
         const rimR = new THREE.DirectionalLight(0xff8a3d, 1.6); rimR.position.set(2.4, 0.6, -1.4);
         const fill = new THREE.DirectionalLight(0xffffff, 0.25); fill.position.set(-1.5, -0.5, 2);
         scene.add(hemi, key, rimL, rimR, fill);
+
+        /* ----- set: glowing sky, the name, and a pricing surface as the landscape ----- */
+        const clip = 'varying vec2 vUv; uniform vec4 uRect; void main(){ vUv = uv; gl_Position = vec4(mix(uRect.xy, uRect.zw, uv), 1.0, 1.0); }';
+        const flat = (order, mat) => {
+            const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
+            // drawn in the opaque pass so the figure can stand in front of it
+            Object.assign(mat, { depthTest: false, depthWrite: false, blending: THREE.CustomBlending });
+            m.renderOrder = order; m.frustumCulled = false; scene.add(m); return m;
+        };
+        const sky = flat(-10, new THREE.ShaderMaterial({
+            uniforms: { uRect: { value: new THREE.Vector4(-1, -1, 1, 1) }, uC: { value: new THREE.Vector2(0.5, 0.6) }, uAsp: { value: 1 }, uZoom: { value: 1 }, uT: { value: 0 },
+                uBase: { value: new THREE.Color() }, uMid: { value: new THREE.Color() }, uHot: { value: new THREE.Color() } },
+            vertexShader: clip,
+            fragmentShader: `varying vec2 vUv; uniform vec2 uC; uniform float uAsp, uZoom, uT; uniform vec3 uBase, uMid, uHot;
+                float n1(float x){ float i = floor(x), f = fract(x); f = f*f*(3.0-2.0*f); return mix(fract(sin(i*91.7)*4375.5), fract(sin((i+1.0)*91.7)*4375.5), f); }
+                void main(){ vec2 p = (vUv - uC) * vec2(uAsp, 1.0) * uZoom; float r = length(p), a = atan(p.x, p.y);
+                float rays = n1(a * 9.0 + uT * 0.06 + 40.0) * 0.6 + n1(a * 23.0 - uT * 0.09 + 90.0) * 0.4;
+                float g = exp(-r * r * 5.2), h = exp(-r * r * 26.0);
+                float shaft = pow(rays, 2.2) * exp(-r * 2.1) * smoothstep(0.05, 0.3, r);
+                vec3 c = mix(uBase, uMid, clamp(g * 0.85 + shaft * 1.1, 0.0, 1.0)); c = mix(c, uHot, clamp(h * 0.62 + shaft * 0.28, 0.0, 1.0));
+                c = mix(uBase, c, smoothstep(uC.y - 0.62, uC.y - 0.2, vUv.y));
+                gl_FragColor = vec4(c, 1.0); }`,
+        }));
+        // the sky is soft and barely moves, so it is painted small every few frames and stretched over the stage
+        const skyScene = new THREE.Scene(); skyScene.add(sky);
+        const skyRT = new THREE.WebGLRenderTarget(16, 16, { type: THREE.HalfFloatType, depthBuffer: false });
+        const skyView = flat(-10, new THREE.ShaderMaterial({
+            uniforms: { uRect: { value: new THREE.Vector4(-1, -1, 1, 1) }, uMap: { value: skyRT.texture } },
+            vertexShader: clip, fragmentShader: 'varying vec2 vUv; uniform sampler2D uMap; void main(){ gl_FragColor = vec4(texture2D(uMap, vUv).rgb, 1.0); }',
+        }));
+        let skyTick = 0;
+        const paintSky = () => { renderer.setRenderTarget(skyRT); renderer.render(skyScene, camera); renderer.setRenderTarget(null); };
+        const nameCv = document.createElement('canvas');
+        const nameTex = new THREE.CanvasTexture(nameCv);
+        nameTex.generateMipmaps = false; nameTex.minFilter = THREE.LinearFilter;
+        const nameMesh = flat(-8, new THREE.ShaderMaterial({
+            uniforms: { uRect: { value: new THREE.Vector4() }, uMap: { value: nameTex }, uA: { value: 0 }, uInk: { value: new THREE.Color() }, uRed: { value: new THREE.Color() } },
+            vertexShader: clip,
+            fragmentShader: `varying vec2 vUv; uniform sampler2D uMap; uniform float uA; uniform vec3 uInk, uRed;
+                void main(){ vec4 t = texture2D(uMap, vUv); float m = t.a;
+                float wipe = smoothstep(0.0, 0.35, uA * 1.35 - abs(vUv.x - 0.5) * 2.0 * 0.99);
+                gl_FragColor = vec4(mix(uInk, uRed, step(t.g, t.r * 0.5)), m * wipe); }`,
+        }));
+        const nameSpot = new THREE.Vector4();
+        function drawName() {
+            const h1 = hero.querySelector('h1'), r = h1.getBoundingClientRect(), hr = hero.getBoundingClientRect();
+            const k = renderer.getPixelRatio(), pad = 12;
+            nameCv.width = Math.ceil((r.width + pad * 2) * k); nameCv.height = Math.ceil((r.height + pad * 2) * k);
+            const g = nameCv.getContext('2d'), cs = getComputedStyle(h1);
+            g.scale(k, k); g.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; g.textBaseline = 'middle';
+            h1.querySelectorAll('.char').forEach(ch => {
+                const b = ch.getBoundingClientRect();
+                g.fillStyle = ch.classList.contains('accent-word') ? '#f00' : '#0f0';   // channel picks the colour in the shader
+                g.fillText(ch.textContent, b.left - r.left + pad, b.top - r.top + b.height * 0.54 + pad);
+            });
+            nameTex.dispose(); nameTex.needsUpdate = true;
+            const top = r.top - hr.top;
+            nameSpot.set((r.left - pad) / hr.width * 2 - 1, 1 - (top + r.height + pad) / hr.height * 2, (r.right + pad) / hr.width * 2 - 1, 1 - (top - pad) / hr.height * 2);
+            root.classList.add('gl-name');
+        }
+        const terrain = new THREE.Mesh(new THREE.PlaneGeometry(7, 3.4, 150, 80).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({
+            side: THREE.DoubleSide, extensions: { derivatives: true },
+            uniforms: { uT: { value: 0 }, uLow: { value: new THREE.Color() }, uHigh: { value: new THREE.Color() }, uLine: { value: new THREE.Color() }, uFog: { value: new THREE.Color() }, uBase: sky.material.uniforms.uBase },
+            vertexShader: `uniform float uT; varying float vH, vD; varying vec2 vG;
+                float bump(vec2 p, vec2 c, float s){ vec2 d = p - c; return exp(-dot(d, d) / s); }
+                void main(){ vec3 p = position; vec2 q = p.xz;
+                float h = 0.92 * bump(q, vec2(-1.25, -0.2), 0.42) + 0.78 * bump(q, vec2(1.32, -0.35), 0.36) + 0.4 * bump(q, vec2(-2.5, 0.2), 0.4) + 0.5 * bump(q, vec2(2.6, 0.1), 0.5) + 0.16 * bump(q, vec2(0.1, -1.0), 0.8);
+                h += 0.035 * sin(q.x * 3.0 + uT * 0.5) + 0.03 * cos(q.y * 4.0 - uT * 0.4 + q.x); p.y = h; vH = h; vG = position.xz;
+                vec4 mv = modelViewMatrix * vec4(p, 1.0); vD = -mv.z; gl_Position = projectionMatrix * mv; }`,
+            fragmentShader: `uniform vec3 uLow, uHigh, uLine, uFog; uniform vec3 uBase; varying float vH, vD; varying vec2 vG;
+                void main(){ vec2 g = vG * 8.5; vec2 f = abs(fract(g - 0.5) - 0.5) / fwidth(g); float l = 1.0 - min(min(f.x, f.y) / 1.2, 1.0);
+                float k = clamp(vH / 0.95, 0.0, 1.0); vec3 c = mix(uLow, uHigh, k * k); c = mix(c, uLine, l * (0.28 + 0.6 * k));
+                c = mix(c, uFog, clamp((vD - 2.8) / 3.6, 0.0, 0.8)); c = mix(uBase, c, smoothstep(1.7, 0.7, vG.y)); gl_FragColor = vec4(c, 1.0); }`,
+        }));
+        terrain.position.set(0, -0.12, -1.7);
+        scene.add(terrain);
 
         /* ----- figure ----- */
         const fig = new THREE.Group();
@@ -2450,7 +2794,7 @@
         let seed = 5;
         const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
-        const small = innerWidth < 820;
+        const small = innerWidth <= 820;
         const PER = small ? 200 : 360;
         const OC = P(0.5, 0.48);
         // the whole chart lives in a group centred between the palms so it can grow out of the hands
@@ -2507,16 +2851,18 @@
         const labelLayer = document.querySelector('.chart-labels');
         const mk = (cls, html) => { const d = document.createElement('div'); d.className = 'cl mono ' + cls; d.innerHTML = html; labelLayer.appendChild(d); return d; };
         const labels = [
-            { el: mk('c-demand', 'Demand'), at: () => P(0.02, q(0.02)), dx: 10, dy: -6, show: t => clamp((t - T0 - 0.7) / 0.4) },
-            { el: mk('c-revenue', 'Revenue'), at: () => P(0.86, rev(0.86) * scaleR), dx: -20, dy: -24, show: t => clamp((t - T0 - 1.2) / 0.4) },
+            { el: mk('c-demand', 'Demand'), at: () => P(0.02, q(0.02)), dx: -10, dy: -30, show: t => clamp((t - T0 - 0.7) / 0.4) },
+            { el: mk('c-revenue', 'Revenue'), at: () => P(0.86, rev(0.86) * scaleR), dx: -14, dy: -28, show: t => clamp((t - T0 - 1.2) / 0.4) },
             { el: mk('c-margin', 'Margin'), at: () => P(0.88, mar(0.88) * scaleR), dx: -20, dy: 8, show: t => clamp((t - T0 - 1.7) / 0.4) },
             { el: mk('c-rev-max', 'Max revenue'), at: () => P(uRev, rev(uRev) * scaleR), dx: -46, dy: -30, show: t => clamp((t - T0 - 2.1) / 0.4) },
-            { el: mk('c-mar-max', 'Max margin'), at: () => P(uMar, mar(uMar) * scaleR), dx: 8, dy: -26, show: t => clamp((t - T0 - 2.25) / 0.4) },
+            { el: mk('c-mar-max', 'Max margin'), at: () => P(uMar, mar(uMar) * scaleR), dx: -38, dy: -30, show: t => clamp((t - T0 - 2.25) / 0.4) },
             { el: mk('c-axis', 'Price →'), at: () => P(1.04, 0), dx: -58, dy: 8, show: t => clamp((t - T0 + 0.4) / 0.4) },
         ];
 
         /* ----- post ----- */
         const composer = new EffectComposer(renderer);
+        // smooth edges on 1x screens; high-density screens do not need it
+        if (devicePixelRatio < 1.5) composer.renderTarget1.samples = composer.renderTarget2.samples = 4;
         composer.addPass(new RenderPass(scene, camera));
         const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.6, 0.5, 0.78);
         composer.addPass(bloom);
@@ -2529,6 +2875,12 @@
             theme.ink = new THREE.Color(`rgb(${css('--text-rgb') || '242,242,243'})`);
             theme.ember = new THREE.Color(theme.light ? '#e2561a' : '#ff8a3d');
             scene.background = theme.bg;
+            const col = (u, d, l) => u.value.set(theme.light ? l : d);
+            col(sky.material.uniforms.uBase, '#0d0406', '#ffe2c4'); col(sky.material.uniforms.uMid, '#a3240c', '#ff8b4d'); col(sky.material.uniforms.uHot, '#ffb65c', '#ffe7b8');
+            col(nameMesh.material.uniforms.uInk, '#ecdccb', '#2a0a08'); col(nameMesh.material.uniforms.uRed, '#ff3b33', '#d71f26');
+            const tu = terrain.material.uniforms;
+            col(tu.uLow, '#160507', '#f3a878'); col(tu.uHigh, '#c4371a', '#e8552c'); col(tu.uLine, '#ffb066', '#fff2dc'); col(tu.uFog, '#3a0c08', '#ffc592');
+            renderer.toneMappingExposure = theme.light ? 1.12 : 1.05;
             skin.color.set(theme.light ? '#e9e5dd' : '#17171b');
             skin.roughness = theme.light ? 0.5 : 0.36;
             hemi.intensity = theme.light ? 1.1 : 0.35;
@@ -2553,11 +2905,11 @@
         }
 
         /* ----- layout ----- */
-        let W = 1, H = 1, view = { cx: 0.7, cy: 0.5, dist: 1.5 };
+        let quality = 1, W = 1, H = 1, view = { cx: 0.7, cy: 0.5, dist: 1.5 };
         function layout() {
             const r = hero.getBoundingClientRect();
             W = r.width; H = r.height;
-            const dpr = Math.min(devicePixelRatio || 1, W < 820 ? 1.5 : 2);
+            const dpr = Math.min(devicePixelRatio || 1, W <= 820 ? 1.5 : 2, Math.max(1, Math.sqrt(3.8e6 / (W * H)))) * quality;   // never more than about 3.8 million pixels
             renderer.setPixelRatio(dpr);
             renderer.setSize(W, H, false);
             composer.setPixelRatio(dpr);
@@ -2565,18 +2917,24 @@
             bloom.resolution.set(W / 2, H / 2);
             camera.aspect = W / H;
             const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-            if (W < 820) {
+            if (W <= 820) {
                 // phones: the stage sits above the copy, between the nav and the badge
                 const ct = document.querySelector('.hero-copy').getBoundingClientRect().top - r.top;
-                const top = 76, room = Math.max(260, ct - top - 8);
+                const top = 70 + W * 0.2, room = Math.max(260, ct - top - 8);
                 const span = 0.84 * H / room;
                 view = { cx: 0.5, cy: (top + room / 2) / H, dist: span / (2 * tan) };
             } else {
                 const span = 1.2;
-                view = { cx: W < 1100 ? 0.76 : 0.73, cy: 0.5, dist: span / (2 * tan) };
+                view = { cx: 0.5, cy: 0.5, dist: (span + 0.05) / (2 * tan) };
             }
             camera.setViewOffset(W, H, -(view.cx - 0.5) * W, -(view.cy - 0.5) * H, W, H);
             camera.updateProjectionMatrix();
+            sky.material.uniforms.uC.value.set(view.cx, 1 - view.cy + 0.16 * (W <= 820 ? 0.6 : 1));
+            sky.material.uniforms.uAsp.value = W / H;
+            skyRT.setSize(Math.ceil(W / 2), Math.ceil(H / 2)); skyTick = 0;
+            sky.material.uniforms.uZoom.value = W <= 820 ? 1.8 : 1;
+            terrain.scale.x = clamp(W / H * 0.8, 0.42, 1);
+            drawName();
             const px = renderer.getPixelRatio() * H / (2 * tan);
             [strokePts, dustPts, sparkPts].forEach(p => p.material.uniforms.uScale.value = px * 0.0011);
         }
@@ -2591,6 +2949,10 @@
             const mix = clamp((scrollY - Math.max(0, stageBottom() - innerHeight)) / (innerHeight * 0.85));
 
             fig.rotation.y = Math.sin(tt * 0.31) * 0.05;
+            sky.material.uniforms.uT.value = tt; terrain.material.uniforms.uT.value = tt;
+            nameMesh.material.uniforms.uA.value = live ? ease(clamp((t - 0.1) / 1.5)) : 1;
+            const sink = live ? scrollY * 0.6 / H : 0;                  // the name slips down behind the figure on scroll
+            nameMesh.material.uniforms.uRect.value.set(nameSpot.x, nameSpot.y - sink, nameSpot.z, nameSpot.w - sink);
             camera.position.set(Math.sin(tt * 0.17) * 0.03, 0.43, view.dist);
             camera.lookAt(0, 0.43, 0);
 
@@ -2708,14 +3070,29 @@
                 l.el.style.opacity = (live ? l.show(t) : 1) * (1 - mix * 2);
             });
 
+            if (!live || skyTick++ % 4 === 0) paintSky();
             composer.render();
         }
 
-        const stageBottom = () => Math.min(H, W < 820 ? view.cy * H * 2 : view.cy * H + H * 0.32);
+        const stageBottom = () => Math.min(H, W <= 820 ? view.cy * H * 2 : view.cy * H + H * 0.32);
         // on phones the stage starts below the fold: hold the intro until the chart scrolls into view
         let armed = false;
         const stageInView = () => scrollY + innerHeight > view.cy * H + 40;
+        // slow machines: drop edge smoothing first, then resolution, until the motion is fluid again
+        let lastFrame = 0, step = composer.renderTarget1.samples ? 0 : 1;
+        const times = [];
+        function keepFluid(now) {
+            const dt = now - lastFrame; lastFrame = now;
+            if (step === 3 || dt > 400) return;                    // done, or just back from a pause
+            if (times.push(dt) < 45) return;
+            const typical = times.sort((a, b) => a - b)[22];
+            times.length = 0;
+            if (typical < 23) return;
+            if (step++ === 0) [composer.renderTarget1, composer.renderTarget2].forEach(r => { r.samples = 0; r.dispose(); });
+            else { quality = step === 2 ? 0.75 : 0.6; layout(); }
+        }
         function loop(now) {
+            keepFluid(now);
             if (!armed) { if (stageInView()) armed = true; else t0 = now; }
             frame(now, true); raf = visible && !document.hidden && !reduce ? requestAnimationFrame(loop) : 0; }
         let started = false;
@@ -2737,9 +3114,9 @@
         document.addEventListener('visibilitychange', () => { if (!document.hidden) play(); });
         let rt;
         addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { layout(); if (reduce) still(); }, 120); });
-        addEventListener('themechange', () => { applyTheme(); if (reduce) still(); });
+        addEventListener('themechange', () => { applyTheme(); skyTick = 0; if (reduce) still(); });
         reduceMQ.addEventListener('change', e => { reduce = e.matches; if (reduce) { cancelAnimationFrame(raf); raf = 0; still(); } else play(); });
-        if (document.fonts) document.fonts.ready.then(() => { if (reduce) still(); });
+        if (document.fonts) document.fonts.ready.then(() => { drawName(); if (reduce) still(); });
         document.getElementById('refit').addEventListener('click', () => {
             t0 = performance.now() - 300; armed = true;   // replay from the hands rising
             if (reduce) still(); else play();
