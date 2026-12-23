@@ -54,7 +54,7 @@
             --accent-rgb: 255, 66, 66;
             --hi: #ffb27a;
             --journey: linear-gradient(180deg, #0b0506 0, #0b0506 9%, #16070a 15%, #26090c 27%, #430c10 46%, #6a0f12 64%, #8f1213 80%, #b41511 100%);
-            --foot: linear-gradient(180deg, #b41511 0, #c41a12 34%, #5a0b0d 74%, #210608 100%);
+            --foot: linear-gradient(180deg, transparent 0, #c41a12 34%, #5a0b0d 74%, #210608 100%);
             --nav-bg: rgba(28, 8, 9, 0.6);
             --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
             --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -81,7 +81,7 @@
             --accent-rgb: 215, 31, 38;
             --hi: #a51a14;
             --journey: linear-gradient(180deg, #fbf3e8 0, #fbf3e8 9%, #fbeddd 22%, #fae0c8 48%, #f8cfae 72%, #f4b58e 100%);
-            --foot: linear-gradient(180deg, #f4b58e 0, #f0a07a 45%, #f3b795 100%);
+            --foot: linear-gradient(180deg, transparent 0, #f0a07a 45%, #f3b795 100%);
             --nav-bg: rgba(250, 249, 246, 0.72);
             color-scheme: light;
         }
@@ -1302,7 +1302,7 @@
         .hc { position: absolute; height: auto; max-width: none; will-change: transform; }
         .hc-l { width: max(30vw, 300px); left: -3vw; bottom: -13vw; }
         .hc-r { width: max(27vw, 260px); right: -4vw; bottom: -16vw; scale: -1 1; }
-        .hc-c { width: 74vw; left: 13vw; bottom: -20vw; filter: brightness(0.5) saturate(1.1); }
+        .hc-c { width: 74vw; left: 13vw; bottom: -20vw; } .hc-c > img { filter: brightness(0.5) saturate(1.1); }
         .hero-shade {
             position: absolute;
             inset: 38% 0 0;
@@ -1325,18 +1325,22 @@
         .fit-label { position: static; padding: 0.25rem 0.3rem 0.25rem 0.8rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); gap: 0.7rem; }
 
         .seam { position: relative; height: 0; z-index: 2; pointer-events: none; }
-        .seam img { position: absolute; left: -7vw; top: -17.5vw; width: 114vw; max-width: none; height: auto; }
+        .seam .cloud { position: absolute; left: -7vw; top: -17.5vw; width: 114vw; max-width: none; height: auto; }
         #about { padding-top: calc(18vw + 2rem); }
         #about .container { z-index: 3; }
-        .ticker { position: relative; backdrop-filter: none; background: color-mix(in srgb, var(--bg) 45%, transparent); border-bottom: 1px solid var(--line); }
+        .ticker { position: relative; z-index: 0; backdrop-filter: none; background: color-mix(in srgb, var(--bg) 45%, transparent); border-bottom: 1px solid var(--line); }
 
         .section { padding: 9rem 0; }
         .section-head { max-width: 1020px; margin: 0 auto 4rem; text-align: center; justify-items: center; }
         .section-index::before { content: ''; height: 1px; width: 48px; background: rgba(var(--accent-rgb), 0.5); }
         .section-title { font-size: clamp(2.4rem, 5.6vw, 4.7rem); text-wrap: balance; }
         .section-sub { text-wrap: balance; }
-        /* cards that clouds pass behind: denser instead of blurred, a live blur is the costliest thing on scroll */
-        .gg.good, .skill-col:first-child, .t-card { background: color-mix(in srgb, var(--bg-2) 86%, transparent); }
+        /* cards that scenery passes behind: the usual tint over the chapter's own colour, so they are opaque without a live blur, the costliest thing on scroll */
+        #story { --under: #24090c; } #approach { --under: #340a0e; } #skills { --under: #430c10; } #experience { --under: #5a0e11; }
+        [data-theme="light"] #story { --under: #fbead8; } [data-theme="light"] #approach { --under: #fae5d0; }
+        [data-theme="light"] #skills { --under: #fae0c9; } [data-theme="light"] #experience { --under: #f9d8bb; }
+        :where(#story, #approach, #skills, #experience) .spot { background: linear-gradient(var(--card), var(--card)), var(--under); }
+        .gg.great { background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.08), var(--card) 55%), var(--under); }
         .spot { box-shadow: 0 30px 60px -34px rgba(30, 4, 4, 0.7); }
         #projects, #hobby { padding-top: 3rem; }
         .chart-card { justify-content: center; }
@@ -1345,6 +1349,8 @@
 
         .scenery { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: visible; }
         .art { position: absolute; height: auto; max-width: none; }
+        /* a cloud's wrapper moves and the picture inside is coloured, so the browser colours it once instead of on every scroll frame */
+        .cloud > img { display: block; width: 100%; height: auto; max-width: none; }
         .on-stage { will-change: transform; }
         /* chapters out of view hold their looping animations */
         [data-away] *, [data-away] *::before, [data-away] *::after { animation-play-state: paused !important; }
@@ -1353,19 +1359,19 @@
         .s-puff-l { width: 46vw; left: -24vw; top: 26%; }
         .s-puff-r { width: 34vw; right: -20vw; top: -6%; }
         .s-plane-a { width: clamp(170px, 19vw, 320px); right: 1vw; top: 3rem; z-index: 2; }
-        .s-plane-b { width: clamp(145px, 16vw, 254px); left: 5vw; top: 19%; z-index: 2; }
+        .s-plane-b { width: clamp(145px, 16vw, 254px); left: 3vw; top: 19%; z-index: 2; }
         .s-plane-c { width: clamp(145px, 18vw, 290px); right: 5vw; top: 5rem; z-index: 2; }
         .s-tower-l { width: 30vw; left: -4vw; top: 4%; }
         .s-tower-r { width: 32vw; right: -5vw; top: 28%; scale: -1 1; }
 
-        [data-theme="light"] img[src*="cloud-"] { filter: contrast(0.66) brightness(1.2) saturate(0.95); }
+        [data-theme="light"] .cloud > img { filter: contrast(0.66) brightness(1.2) saturate(0.95); }
 
         .setpiece { position: relative; z-index: 0; width: min(1080px, 94vw, 104svh); aspect-ratio: 1700 / 897; margin: 0 auto; pointer-events: none; }
-        .setpiece img { position: absolute; height: auto; max-width: none; }
+        .setpiece > * { position: absolute; height: auto; max-width: none; }
         .sp-main { width: 100%; left: 0; top: 0; }
         .sp-back { width: 76%; left: -30%; top: 6%; opacity: 0.9; }
-        .sp-front.l { width: 52%; left: -26%; bottom: -14%; }
-        .sp-front.r { width: 58%; right: -32%; bottom: -8%; scale: -1 1; }
+        .sp-front.l { width: 52%; left: -32%; bottom: -1%; }
+        .sp-front.r { width: 58%; right: -37%; bottom: 0; scale: -1 1; }
         .over-art { margin-top: clamp(-3.4rem, -3.4vw, -1rem); z-index: 2; }
         .over-art .section-index { padding: 0.35rem 0.9rem; border-radius: 999px; background: color-mix(in srgb, var(--bg) 60%, transparent); }
         .over-art .section-index::before, .over-art .section-index::after { width: 22px; }
@@ -1409,13 +1415,13 @@
             .eyebrow { padding: 0.4rem 0.7rem 0.4rem 0.6rem; gap: 0.4rem; }
             .fit-label { gap: 0.45rem; padding: 0.2rem 0.25rem 0.2rem 0.65rem; }
             .fit-label button { padding: 0.3rem 0.6rem; }
-            .seam img { width: 190vw; left: -60vw; top: -26vw; }
+            .seam .cloud { width: 190vw; left: -60vw; top: -26vw; }
             #about { padding-top: 46vw; }
             .section { padding: 6rem 0; }
             .section-head { margin-bottom: 2.6rem; }
             .s-puff-l, .s-puff-r { width: 90vw; }
-            .s-puff-l { left: -50vw; } .s-puff-r { right: -46vw; }
-            .s-tower-l, .s-tower-r { width: 62vw; } .s-tower-l { left: -26vw; } .s-tower-r { right: -28vw; }
+            .s-puff-l { left: -50vw; } .s-puff-r { right: -52vw; top: calc(-6% - 4.6rem); }
+            .s-tower-l, .s-tower-r { width: 62vw; } .s-tower-l { left: -42vw; top: -6rem; } .s-tower-r { right: -28vw; }
             .s-plane-a { top: -3.5rem; } .f-plane { top: 1.2rem; right: 7vw; } .s-plane-b { display: none; }
             .f-l { width: 72vw; left: -24vw; } .f-r { width: 66vw; right: -26vw; }
             :root { --card: rgba(20, 6, 7, 0.84); }
@@ -1528,9 +1534,9 @@
             <div class="chart-labels" aria-hidden="true" data-rise="0.15"></div>
 
             <div class="hero-clouds" aria-hidden="true">
-                <img decoding="async" class="hc hc-l" src="art/cloud-tower-1000.webp" srcset="art/cloud-tower-560.webp 560w, art/cloud-tower-1000.webp 1000w" sizes="(max-width: 820px) 32vw, 24vw" alt="" width="1000" height="1162" data-rise="-0.22">
-                <img decoding="async" class="hc hc-r" src="art/cloud-tower-1000.webp" srcset="art/cloud-tower-560.webp 560w, art/cloud-tower-1000.webp 1000w" sizes="(max-width: 820px) 32vw, 24vw" alt="" width="1000" height="1162" data-rise="-0.3">
-                <img decoding="async" class="hc hc-c" loading="lazy" src="art/cloud-puff-1000.webp" srcset="art/cloud-puff-560.webp 560w, art/cloud-puff-1000.webp 1000w" sizes="(max-width: 820px) 42vw, 34vw" alt="" width="1000" height="514" data-rise="-0.12">
+                <span class="cloud hc hc-l" data-rise="-0.22"><img decoding="async" src="art/cloud-tower-1000.webp" srcset="art/cloud-tower-560.webp 560w, art/cloud-tower-1000.webp 1000w" sizes="(max-width: 820px) 32vw, 24vw" alt="" width="1000" height="1162"></span>
+                <span class="cloud hc hc-r" data-rise="-0.3"><img decoding="async" src="art/cloud-tower-1000.webp" srcset="art/cloud-tower-560.webp 560w, art/cloud-tower-1000.webp 1000w" sizes="(max-width: 820px) 32vw, 24vw" alt="" width="1000" height="1162"></span>
+                <span class="cloud hc hc-c" data-rise="-0.12"><img decoding="async" loading="lazy" src="art/cloud-puff-1000.webp" srcset="art/cloud-puff-560.webp 560w, art/cloud-puff-1000.webp 1000w" sizes="(max-width: 820px) 42vw, 34vw" alt="" width="1000" height="514"></span>
                 <span class="hero-shade"></span>
             </div>
 
@@ -1568,7 +1574,7 @@
             </div>
 
         </header>
-        <div class="seam" aria-hidden="true"><img loading="lazy" fetchpriority="low" decoding="async" src="art/cloud-bank-2000.webp" srcset="art/cloud-bank-1100.webp 1100w, art/cloud-bank-2000.webp 2000w" sizes="(max-width: 820px) 90vw, 80vw" alt="" width="2000" height="695" data-par="0.1"></div>
+        <div class="seam" aria-hidden="true"><span class="cloud" data-par="0.1"><img loading="lazy" fetchpriority="low" decoding="async" src="art/cloud-bank-2000.webp" srcset="art/cloud-bank-1100.webp 1100w, art/cloud-bank-2000.webp 2000w" sizes="(max-width: 820px) 90vw, 80vw" alt="" width="2000" height="695"></span></div>
 
         <!-- ============ About / Bento ============ -->
         <section class="section" id="about">
@@ -1683,9 +1689,9 @@
         <!-- ============ Story ============ -->
         <section class="section" id="story">
             <div class="scenery" aria-hidden="true">
-                <img decoding="async" class="art s-puff-l" src="art/cloud-puff-1000.webp" srcset="art/cloud-puff-560.webp 560w, art/cloud-puff-1000.webp 1000w" sizes="(max-width: 820px) 42vw, 34vw" alt="" width="1000" height="514" loading="lazy" data-par="-0.16">
+                <span class="cloud art s-puff-l" data-par="-0.16"><img decoding="async" src="art/cloud-puff-1000.webp" srcset="art/cloud-puff-560.webp 560w, art/cloud-puff-1000.webp 1000w" sizes="(max-width: 820px) 42vw, 34vw" alt="" width="1000" height="514" loading="lazy"></span>
                 <span class="art plane s-plane-a" data-par="0.3" data-fly="-0.2" data-rot="0.02"><img decoding="async" src="art/plane-2-600.webp" srcset="art/plane-2-320.webp 320w, art/plane-2-600.webp 600w" sizes="(max-width: 820px) 170px, 300px" alt="" width="600" height="420" loading="lazy"></span>
-                <span class="art plane s-plane-b" data-par="0.18" data-fly="0.3" data-rot="-0.015"><img decoding="async" src="art/plane-1-600.webp" srcset="art/plane-1-320.webp 320w, art/plane-1-600.webp 600w" sizes="(max-width: 820px) 140px, 240px" alt="" width="600" height="281" loading="lazy"></span>
+                <span class="art plane s-plane-b" data-par="0.18" data-fly="0.18" data-rot="-0.015"><img decoding="async" src="art/plane-1-600.webp" srcset="art/plane-1-320.webp 320w, art/plane-1-600.webp 600w" sizes="(max-width: 820px) 140px, 240px" alt="" width="600" height="281" loading="lazy"></span>
             </div>
             <div class="container">
                 <div class="section-head" data-reveal>
@@ -1769,7 +1775,7 @@
 
         <section class="section" id="approach">
             <div class="scenery" aria-hidden="true">
-                <img decoding="async" class="art s-puff-r" src="art/cloud-puff-1000.webp" srcset="art/cloud-puff-560.webp 560w, art/cloud-puff-1000.webp 1000w" sizes="(max-width: 820px) 42vw, 34vw" alt="" width="1000" height="514" loading="lazy" data-par="-0.14">
+                <span class="cloud art s-puff-r" data-par="-0.14"><img decoding="async" src="art/cloud-puff-1000.webp" srcset="art/cloud-puff-560.webp 560w, art/cloud-puff-1000.webp 1000w" sizes="(max-width: 820px) 42vw, 34vw" alt="" width="1000" height="514" loading="lazy"></span>
             </div>
             <div class="container">
                 <div class="section-head" data-reveal>
@@ -1789,7 +1795,7 @@
         <!-- ============ Skills ============ -->
         <section class="section" id="skills">
             <div class="scenery" aria-hidden="true">
-                <img decoding="async" class="art s-tower-l" src="art/cloud-tower-1000.webp" srcset="art/cloud-tower-560.webp 560w, art/cloud-tower-1000.webp 1000w" sizes="(max-width: 820px) 32vw, 24vw" alt="" width="1000" height="1162" loading="lazy" data-par="-0.12">
+                <span class="cloud art s-tower-l" data-par="-0.12"><img decoding="async" src="art/cloud-tower-1000.webp" srcset="art/cloud-tower-560.webp 560w, art/cloud-tower-1000.webp 1000w" sizes="(max-width: 820px) 32vw, 24vw" alt="" width="1000" height="1162" loading="lazy"></span>
             </div>
             <div class="container">
                 <div class="section-head" data-reveal>
@@ -1834,7 +1840,7 @@
         <!-- ============ Experience ============ -->
         <section class="section" id="experience">
             <div class="scenery" aria-hidden="true">
-                <img decoding="async" class="art s-tower-r" src="art/cloud-tower-1000.webp" srcset="art/cloud-tower-560.webp 560w, art/cloud-tower-1000.webp 1000w" sizes="(max-width: 820px) 32vw, 24vw" alt="" width="1000" height="1162" loading="lazy" data-par="-0.12">
+                <span class="cloud art s-tower-r" data-par="-0.12"><img decoding="async" src="art/cloud-tower-1000.webp" srcset="art/cloud-tower-560.webp 560w, art/cloud-tower-1000.webp 1000w" sizes="(max-width: 820px) 32vw, 24vw" alt="" width="1000" height="1162" loading="lazy"></span>
                 <span class="art plane s-plane-c" data-par="0.24" data-fly="0.25" data-rot="0.015"><img decoding="async" src="art/plane-3-600.webp" srcset="art/plane-3-320.webp 320w, art/plane-3-600.webp 600w" sizes="(max-width: 820px) 150px, 260px" alt="" width="600" height="303" loading="lazy"></span>
             </div>
             <div class="container">
@@ -1900,10 +1906,10 @@
         <!-- ============ Projects ============ -->
         <section class="section" id="projects">
             <div class="setpiece" aria-hidden="true">
-                <img decoding="async" class="sp-back" src="art/cloud-puff-1000.webp" srcset="art/cloud-puff-560.webp 560w, art/cloud-puff-1000.webp 1000w" sizes="(max-width: 820px) 42vw, 34vw" alt="" width="1000" height="514" loading="lazy" data-par="-0.14">
+                <span class="cloud sp-back" data-par="-0.14"><img decoding="async" src="art/cloud-puff-1000.webp" srcset="art/cloud-puff-560.webp 560w, art/cloud-puff-1000.webp 1000w" sizes="(max-width: 820px) 42vw, 34vw" alt="" width="1000" height="514" loading="lazy"></span>
                 <img decoding="async" class="sp-main" src="art/pricing-surface-1700.webp" srcset="art/pricing-surface-900.webp 900w, art/pricing-surface-1700.webp 1700w" sizes="(max-width: 820px) 70vw, min(1080px, 94vw)" alt="" width="1700" height="897" loading="lazy" data-par="-0.05">
-                <img decoding="async" class="sp-front l" src="art/cloud-puff-1000.webp" srcset="art/cloud-puff-560.webp 560w, art/cloud-puff-1000.webp 1000w" sizes="(max-width: 820px) 42vw, 34vw" alt="" width="1000" height="514" loading="lazy" data-par="0.12">
-                <img decoding="async" class="sp-front r" src="art/cloud-puff-1000.webp" srcset="art/cloud-puff-560.webp 560w, art/cloud-puff-1000.webp 1000w" sizes="(max-width: 820px) 42vw, 34vw" alt="" width="1000" height="514" loading="lazy" data-par="0.18">
+                <span class="cloud sp-front l" data-par="0.12"><img decoding="async" src="art/cloud-puff-1000.webp" srcset="art/cloud-puff-560.webp 560w, art/cloud-puff-1000.webp 1000w" sizes="(max-width: 820px) 42vw, 34vw" alt="" width="1000" height="514" loading="lazy"></span>
+                <span class="cloud sp-front r" data-par="0.18"><img decoding="async" src="art/cloud-puff-1000.webp" srcset="art/cloud-puff-560.webp 560w, art/cloud-puff-1000.webp 1000w" sizes="(max-width: 820px) 42vw, 34vw" alt="" width="1000" height="514" loading="lazy"></span>
             </div>
             <div class="container over-art">
                 <div class="section-head" data-reveal>
@@ -1994,9 +2000,9 @@
         <!-- ============ Hobby ============ -->
         <section class="section" id="hobby">
             <div class="setpiece candles" aria-hidden="true">
-                <img decoding="async" class="sp-back" src="art/cloud-puff-1000.webp" srcset="art/cloud-puff-560.webp 560w, art/cloud-puff-1000.webp 1000w" sizes="(max-width: 820px) 42vw, 34vw" alt="" width="1000" height="514" loading="lazy" data-par="-0.14">
+                <span class="cloud sp-back" data-par="-0.14"><img decoding="async" src="art/cloud-puff-1000.webp" srcset="art/cloud-puff-560.webp 560w, art/cloud-puff-1000.webp 1000w" sizes="(max-width: 820px) 42vw, 34vw" alt="" width="1000" height="514" loading="lazy"></span>
                 <img decoding="async" class="sp-main" src="art/candles-1000.webp" srcset="art/candles-560.webp 560w, art/candles-1000.webp 1000w" sizes="(max-width: 820px) 60vw, min(620px, 54svh)" alt="" width="1000" height="863" loading="lazy" data-par="-0.05">
-                <img decoding="async" class="sp-front l" src="art/cloud-puff-1000.webp" srcset="art/cloud-puff-560.webp 560w, art/cloud-puff-1000.webp 1000w" sizes="(max-width: 820px) 42vw, 34vw" alt="" width="1000" height="514" loading="lazy" data-par="0.12">
+                <span class="cloud sp-front l" data-par="0.12"><img decoding="async" src="art/cloud-puff-1000.webp" srcset="art/cloud-puff-560.webp 560w, art/cloud-puff-1000.webp 1000w" sizes="(max-width: 820px) 42vw, 34vw" alt="" width="1000" height="514" loading="lazy"></span>
             </div>
             <div class="container over-art">
                 <div class="section-head" data-reveal>
@@ -2039,8 +2045,8 @@
     <!-- ============ Footer ============ -->
     <footer id="contact">
         <div class="scenery" aria-hidden="true">
-            <img decoding="async" class="art f-l" src="art/cloud-tower-1000.webp" srcset="art/cloud-tower-560.webp 560w, art/cloud-tower-1000.webp 1000w" sizes="(max-width: 820px) 32vw, 24vw" alt="" width="1000" height="1162" loading="lazy" data-par="0.1">
-            <img decoding="async" class="art f-r" src="art/cloud-tower-1000.webp" srcset="art/cloud-tower-560.webp 560w, art/cloud-tower-1000.webp 1000w" sizes="(max-width: 820px) 32vw, 24vw" alt="" width="1000" height="1162" loading="lazy" data-par="0.16">
+            <span class="cloud art f-l" data-par="0.1"><img decoding="async" src="art/cloud-tower-1000.webp" srcset="art/cloud-tower-560.webp 560w, art/cloud-tower-1000.webp 1000w" sizes="(max-width: 820px) 32vw, 24vw" alt="" width="1000" height="1162" loading="lazy"></span>
+            <span class="cloud art f-r" data-par="0.16"><img decoding="async" src="art/cloud-tower-1000.webp" srcset="art/cloud-tower-560.webp 560w, art/cloud-tower-1000.webp 1000w" sizes="(max-width: 820px) 32vw, 24vw" alt="" width="1000" height="1162" loading="lazy"></span>
             <span class="art plane f-plane" data-par="0.25" data-fly="-0.3" data-rot="0.02"><img decoding="async" src="art/plane-2-600.webp" srcset="art/plane-2-320.webp 320w, art/plane-2-600.webp 600w" sizes="(max-width: 820px) 170px, 300px" alt="" width="600" height="420" loading="lazy"></span>
         </div>
         <div class="container">
