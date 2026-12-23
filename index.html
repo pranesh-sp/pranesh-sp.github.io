@@ -28,8 +28,15 @@
     <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin>
     <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/EffectComposer.js" crossorigin>
     <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/UnrealBloomPass.js" crossorigin>
-    <link rel="preload" as="image" href="art/cloud-tower.webp" type="image/webp">
-    <link rel="preload" as="image" href="art/cloud-puff.webp" type="image/webp">
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/RenderPass.js" crossorigin>
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/OutputPass.js" crossorigin>
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/ShaderPass.js" crossorigin>
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/MaskPass.js" crossorigin>
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/Pass.js" crossorigin>
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/CopyShader.js" crossorigin>
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/LuminosityHighPassShader.js" crossorigin>
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/OutputShader.js" crossorigin>
+    <link rel="preload" as="image" type="image/webp" href="art/cloud-tower-1000.webp" imagesrcset="art/cloud-tower-560.webp 560w, art/cloud-tower-1000.webp 1000w" imagesizes="(max-width: 820px) 32vw, 24vw">
     <style>
         /* ============ Tokens ============ */
         :root {
@@ -1307,8 +1314,8 @@
         .hero-inner { padding-top: 0; padding-bottom: clamp(1.8rem, 5svh, 3.4rem); z-index: 3; }
         .hero-copy { max-width: 1080px; margin: 0 auto; text-align: center; }
         .hero-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-bottom: 0.9rem; }
-        .eyebrow, .fit-label { margin: 0; background: color-mix(in srgb, var(--bg) 62%, transparent); }
-        .cl { padding: 0.12rem 0.42rem; border-radius: 5px; background: color-mix(in srgb, var(--bg) 58%, transparent); color: var(--text); }
+        .eyebrow, .fit-label { margin: 0; background: color-mix(in srgb, var(--bg) 66%, transparent); backdrop-filter: none; }
+        .cl { padding: 0.12rem 0.42rem; border-radius: 5px; background: color-mix(in srgb, var(--bg) 58%, transparent); color: var(--text); backdrop-filter: none; }
         .cl.c-axis { background: none; }
         .hero-punch { margin: 0 0 0.6rem; font-size: clamp(1.5rem, 2.7vw, 2.4rem); }
         .hero-punch span { background: linear-gradient(90deg, #ff6a4d, #ffb27a); -webkit-background-clip: text; background-clip: text; }
@@ -1318,18 +1325,18 @@
         .fit-label { position: static; padding: 0.25rem 0.3rem 0.25rem 0.8rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); gap: 0.7rem; }
 
         .seam { position: relative; height: 0; z-index: 2; pointer-events: none; }
-        .seam img { position: absolute; left: -7vw; top: -17.5vw; width: 114vw; max-width: none; height: auto;
-            -webkit-mask-image: linear-gradient(#000 45%, transparent 96%); mask-image: linear-gradient(#000 45%, transparent 96%); }
+        .seam img { position: absolute; left: -7vw; top: -17.5vw; width: 114vw; max-width: none; height: auto; }
         #about { padding-top: calc(18vw + 2rem); }
         #about .container { z-index: 3; }
-        .ticker { position: relative; background: color-mix(in srgb, var(--bg) 45%, transparent); border-bottom: 1px solid var(--line); }
+        .ticker { position: relative; backdrop-filter: none; background: color-mix(in srgb, var(--bg) 45%, transparent); border-bottom: 1px solid var(--line); }
 
         .section { padding: 9rem 0; }
         .section-head { max-width: 1020px; margin: 0 auto 4rem; text-align: center; justify-items: center; }
         .section-index::before { content: ''; height: 1px; width: 48px; background: rgba(var(--accent-rgb), 0.5); }
         .section-title { font-size: clamp(2.4rem, 5.6vw, 4.7rem); text-wrap: balance; }
         .section-sub { text-wrap: balance; }
-        .gg, .frame, .skill-col, .t-card { backdrop-filter: blur(14px) saturate(130%); -webkit-backdrop-filter: blur(14px) saturate(130%); }
+        /* cards that clouds pass behind: denser instead of blurred, a live blur is the costliest thing on scroll */
+        .gg.good, .skill-col:first-child, .t-card { background: color-mix(in srgb, var(--bg-2) 86%, transparent); }
         .spot { box-shadow: 0 30px 60px -34px rgba(30, 4, 4, 0.7); }
         #projects, #hobby { padding-top: 3rem; }
         .chart-card { justify-content: center; }
@@ -1337,24 +1344,25 @@
         .t-node { background: var(--bg-2); }
 
         .scenery { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: visible; }
-        .art { position: absolute; height: auto; max-width: none; will-change: transform; }
-        .plane { filter: drop-shadow(0 26px 22px rgba(30, 4, 4, 0.45)); }
+        .art { position: absolute; height: auto; max-width: none; }
+        .on-stage { will-change: transform; }
+        /* chapters out of view hold their looping animations */
+        [data-away] *, [data-away] *::before, [data-away] *::after { animation-play-state: paused !important; }
         .plane img { width: 100%; height: auto; animation: hoverPlane 6s ease-in-out infinite alternate; }
         @keyframes hoverPlane { from { transform: translateY(-7px) rotate(-1.6deg); } to { transform: translateY(9px) rotate(1.8deg); } }
         .s-puff-l { width: 46vw; left: -24vw; top: 26%; }
         .s-puff-r { width: 34vw; right: -20vw; top: -6%; }
-        .s-plane-a { width: clamp(150px, 19vw, 300px); right: 3vw; top: 3rem; z-index: 2; }
-        .s-plane-b { width: clamp(120px, 13vw, 210px); left: 5vw; top: 19%; z-index: 2; }
-        .s-plane-c { width: clamp(120px, 15vw, 240px); right: 5vw; top: 5rem; z-index: 2; }
+        .s-plane-a { width: clamp(170px, 19vw, 320px); right: 1vw; top: 3rem; z-index: 2; }
+        .s-plane-b { width: clamp(145px, 16vw, 254px); left: 5vw; top: 19%; z-index: 2; }
+        .s-plane-c { width: clamp(145px, 18vw, 290px); right: 5vw; top: 5rem; z-index: 2; }
         .s-tower-l { width: 30vw; left: -4vw; top: 4%; }
         .s-tower-r { width: 32vw; right: -5vw; top: 28%; scale: -1 1; }
 
-        .hc-l, .hc-r, .s-tower-l, .s-tower-r, .f-l, .f-r { -webkit-mask-image: linear-gradient(#000 58%, transparent 96%); mask-image: linear-gradient(#000 58%, transparent 96%); }
         [data-theme="light"] img[src*="cloud-"] { filter: contrast(0.66) brightness(1.2) saturate(0.95); }
 
         .setpiece { position: relative; z-index: 0; width: min(1080px, 94vw, 104svh); aspect-ratio: 1700 / 897; margin: 0 auto; pointer-events: none; }
         .setpiece img { position: absolute; height: auto; max-width: none; }
-        .sp-main { width: 100%; left: 0; top: 0; -webkit-mask-image: linear-gradient(#000 74%, transparent 98%); mask-image: linear-gradient(#000 74%, transparent 98%); filter: drop-shadow(0 50px 50px rgba(40, 4, 4, 0.45)); }
+        .sp-main { width: 100%; left: 0; top: 0; }
         .sp-back { width: 76%; left: -30%; top: 6%; opacity: 0.9; }
         .sp-front.l { width: 52%; left: -26%; bottom: -14%; }
         .sp-front.r { width: 58%; right: -32%; bottom: -8%; scale: -1 1; }
@@ -1371,7 +1379,7 @@
         footer::before { display: none; }
         .f-l { width: 36vw; left: -5vw; bottom: -4vw; }
         .f-r { width: 34vw; right: -6vw; bottom: -9vw; scale: -1 1; }
-        .f-plane { width: clamp(130px, 17vw, 260px); right: 13vw; top: 4rem; }
+        .f-plane { width: clamp(158px, 21vw, 316px); right: 13vw; top: 4rem; }
         footer .scenery::after { content: ''; position: absolute; inset: 45% 0 0; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--bg) 82%, transparent)); }
         .hello { display: grid; justify-items: center; gap: 0.3rem; font-family: var(--font-display); font-weight: 300; font-size: clamp(2.2rem, 6vw, 5rem); line-height: 1.15; letter-spacing: -0.03em; min-height: 1.75em; }
         .hello-w { display: block; }
@@ -1410,7 +1418,6 @@
             .s-tower-l, .s-tower-r { width: 62vw; } .s-tower-l { left: -26vw; } .s-tower-r { right: -28vw; }
             .s-plane-a { top: -3.5rem; } .f-plane { top: 1.2rem; right: 7vw; } .s-plane-b { display: none; }
             .f-l { width: 72vw; left: -24vw; } .f-r { width: 66vw; right: -26vw; }
-            .gg, .frame, .skill-col, .t-card { backdrop-filter: none; -webkit-backdrop-filter: none; }
             :root { --card: rgba(20, 6, 7, 0.84); }
             [data-theme="light"] { --card: rgba(255, 252, 247, 0.92); }
         }
@@ -1521,9 +1528,9 @@
             <div class="chart-labels" aria-hidden="true" data-rise="0.15"></div>
 
             <div class="hero-clouds" aria-hidden="true">
-                <img class="hc hc-l" src="art/cloud-tower.webp" alt="" width="1000" height="1175" data-rise="-0.22">
-                <img class="hc hc-r" src="art/cloud-tower.webp" alt="" width="1000" height="1175" data-rise="-0.3">
-                <img class="hc hc-c" src="art/cloud-puff.webp" alt="" width="1000" height="514" data-rise="-0.12">
+                <img decoding="async" class="hc hc-l" src="art/cloud-tower-1000.webp" srcset="art/cloud-tower-560.webp 560w, art/cloud-tower-1000.webp 1000w" sizes="(max-width: 820px) 32vw, 24vw" alt="" width="1000" height="1162" data-rise="-0.22">
+                <img decoding="async" class="hc hc-r" src="art/cloud-tower-1000.webp" srcset="art/cloud-tower-560.webp 560w, art/cloud-tower-1000.webp 1000w" sizes="(max-width: 820px) 32vw, 24vw" alt="" width="1000" height="1162" data-rise="-0.3">
+                <img decoding="async" class="hc hc-c" loading="lazy" src="art/cloud-puff-1000.webp" srcset="art/cloud-puff-560.webp 560w, art/cloud-puff-1000.webp 1000w" sizes="(max-width: 820px) 42vw, 34vw" alt="" width="1000" height="514" data-rise="-0.12">
                 <span class="hero-shade"></span>
             </div>
 
@@ -1561,7 +1568,7 @@
             </div>
 
         </header>
-        <div class="seam" aria-hidden="true"><img src="art/cloud-bank.webp" alt="" width="2000" height="695" data-par="0.1"></div>
+        <div class="seam" aria-hidden="true"><img loading="lazy" fetchpriority="low" decoding="async" src="art/cloud-bank-2000.webp" srcset="art/cloud-bank-1100.webp 1100w, art/cloud-bank-2000.webp 2000w" sizes="(max-width: 820px) 90vw, 80vw" alt="" width="2000" height="695" data-par="0.1"></div>
 
         <!-- ============ About / Bento ============ -->
         <section class="section" id="about">
@@ -1676,9 +1683,9 @@
         <!-- ============ Story ============ -->
         <section class="section" id="story">
             <div class="scenery" aria-hidden="true">
-                <img class="art s-puff-l" src="art/cloud-puff.webp" alt="" width="1000" height="514" loading="lazy" data-par="-0.16">
-                <span class="art plane s-plane-a" data-par="0.3" data-fly="-0.35" data-rot="0.02"><img src="art/plane-2.webp" alt="" width="560" height="317" loading="lazy"></span>
-                <span class="art plane s-plane-b" data-par="0.18" data-fly="0.3" data-rot="-0.015"><img src="art/plane-1.webp" alt="" width="560" height="170" loading="lazy"></span>
+                <img decoding="async" class="art s-puff-l" src="art/cloud-puff-1000.webp" srcset="art/cloud-puff-560.webp 560w, art/cloud-puff-1000.webp 1000w" sizes="(max-width: 820px) 42vw, 34vw" alt="" width="1000" height="514" loading="lazy" data-par="-0.16">
+                <span class="art plane s-plane-a" data-par="0.3" data-fly="-0.2" data-rot="0.02"><img decoding="async" src="art/plane-2-600.webp" srcset="art/plane-2-320.webp 320w, art/plane-2-600.webp 600w" sizes="(max-width: 820px) 170px, 300px" alt="" width="600" height="420" loading="lazy"></span>
+                <span class="art plane s-plane-b" data-par="0.18" data-fly="0.3" data-rot="-0.015"><img decoding="async" src="art/plane-1-600.webp" srcset="art/plane-1-320.webp 320w, art/plane-1-600.webp 600w" sizes="(max-width: 820px) 140px, 240px" alt="" width="600" height="281" loading="lazy"></span>
             </div>
             <div class="container">
                 <div class="section-head" data-reveal>
@@ -1762,7 +1769,7 @@
 
         <section class="section" id="approach">
             <div class="scenery" aria-hidden="true">
-                <img class="art s-puff-r" src="art/cloud-puff.webp" alt="" width="1000" height="514" loading="lazy" data-par="-0.14">
+                <img decoding="async" class="art s-puff-r" src="art/cloud-puff-1000.webp" srcset="art/cloud-puff-560.webp 560w, art/cloud-puff-1000.webp 1000w" sizes="(max-width: 820px) 42vw, 34vw" alt="" width="1000" height="514" loading="lazy" data-par="-0.14">
             </div>
             <div class="container">
                 <div class="section-head" data-reveal>
@@ -1782,7 +1789,7 @@
         <!-- ============ Skills ============ -->
         <section class="section" id="skills">
             <div class="scenery" aria-hidden="true">
-                <img class="art s-tower-l" src="art/cloud-tower.webp" alt="" width="1000" height="1175" loading="lazy" data-par="-0.12">
+                <img decoding="async" class="art s-tower-l" src="art/cloud-tower-1000.webp" srcset="art/cloud-tower-560.webp 560w, art/cloud-tower-1000.webp 1000w" sizes="(max-width: 820px) 32vw, 24vw" alt="" width="1000" height="1162" loading="lazy" data-par="-0.12">
             </div>
             <div class="container">
                 <div class="section-head" data-reveal>
@@ -1827,8 +1834,8 @@
         <!-- ============ Experience ============ -->
         <section class="section" id="experience">
             <div class="scenery" aria-hidden="true">
-                <img class="art s-tower-r" src="art/cloud-tower.webp" alt="" width="1000" height="1175" loading="lazy" data-par="-0.12">
-                <span class="art plane s-plane-c" data-par="0.24" data-fly="0.25" data-rot="0.015"><img src="art/plane-3.webp" alt="" width="560" height="184" loading="lazy"></span>
+                <img decoding="async" class="art s-tower-r" src="art/cloud-tower-1000.webp" srcset="art/cloud-tower-560.webp 560w, art/cloud-tower-1000.webp 1000w" sizes="(max-width: 820px) 32vw, 24vw" alt="" width="1000" height="1162" loading="lazy" data-par="-0.12">
+                <span class="art plane s-plane-c" data-par="0.24" data-fly="0.25" data-rot="0.015"><img decoding="async" src="art/plane-3-600.webp" srcset="art/plane-3-320.webp 320w, art/plane-3-600.webp 600w" sizes="(max-width: 820px) 150px, 260px" alt="" width="600" height="303" loading="lazy"></span>
             </div>
             <div class="container">
                 <div class="section-head" data-reveal>
@@ -1893,10 +1900,10 @@
         <!-- ============ Projects ============ -->
         <section class="section" id="projects">
             <div class="setpiece" aria-hidden="true">
-                <img class="sp-back" src="art/cloud-puff.webp" alt="" width="1000" height="514" loading="lazy" data-par="-0.14">
-                <img class="sp-main" src="art/pricing-surface.webp" alt="" width="1700" height="897" loading="lazy" data-par="-0.05">
-                <img class="sp-front l" src="art/cloud-puff.webp" alt="" width="1000" height="514" loading="lazy" data-par="0.12">
-                <img class="sp-front r" src="art/cloud-puff.webp" alt="" width="1000" height="514" loading="lazy" data-par="0.18">
+                <img decoding="async" class="sp-back" src="art/cloud-puff-1000.webp" srcset="art/cloud-puff-560.webp 560w, art/cloud-puff-1000.webp 1000w" sizes="(max-width: 820px) 42vw, 34vw" alt="" width="1000" height="514" loading="lazy" data-par="-0.14">
+                <img decoding="async" class="sp-main" src="art/pricing-surface-1700.webp" srcset="art/pricing-surface-900.webp 900w, art/pricing-surface-1700.webp 1700w" sizes="(max-width: 820px) 70vw, min(1080px, 94vw)" alt="" width="1700" height="897" loading="lazy" data-par="-0.05">
+                <img decoding="async" class="sp-front l" src="art/cloud-puff-1000.webp" srcset="art/cloud-puff-560.webp 560w, art/cloud-puff-1000.webp 1000w" sizes="(max-width: 820px) 42vw, 34vw" alt="" width="1000" height="514" loading="lazy" data-par="0.12">
+                <img decoding="async" class="sp-front r" src="art/cloud-puff-1000.webp" srcset="art/cloud-puff-560.webp 560w, art/cloud-puff-1000.webp 1000w" sizes="(max-width: 820px) 42vw, 34vw" alt="" width="1000" height="514" loading="lazy" data-par="0.18">
             </div>
             <div class="container over-art">
                 <div class="section-head" data-reveal>
@@ -1987,9 +1994,9 @@
         <!-- ============ Hobby ============ -->
         <section class="section" id="hobby">
             <div class="setpiece candles" aria-hidden="true">
-                <img class="sp-back" src="art/cloud-puff.webp" alt="" width="1000" height="514" loading="lazy" data-par="-0.14">
-                <img class="sp-main" src="art/candles.webp" alt="" width="1000" height="863" loading="lazy" data-par="-0.05">
-                <img class="sp-front l" src="art/cloud-puff.webp" alt="" width="1000" height="514" loading="lazy" data-par="0.12">
+                <img decoding="async" class="sp-back" src="art/cloud-puff-1000.webp" srcset="art/cloud-puff-560.webp 560w, art/cloud-puff-1000.webp 1000w" sizes="(max-width: 820px) 42vw, 34vw" alt="" width="1000" height="514" loading="lazy" data-par="-0.14">
+                <img decoding="async" class="sp-main" src="art/candles-1000.webp" srcset="art/candles-560.webp 560w, art/candles-1000.webp 1000w" sizes="(max-width: 820px) 60vw, min(620px, 54svh)" alt="" width="1000" height="863" loading="lazy" data-par="-0.05">
+                <img decoding="async" class="sp-front l" src="art/cloud-puff-1000.webp" srcset="art/cloud-puff-560.webp 560w, art/cloud-puff-1000.webp 1000w" sizes="(max-width: 820px) 42vw, 34vw" alt="" width="1000" height="514" loading="lazy" data-par="0.12">
             </div>
             <div class="container over-art">
                 <div class="section-head" data-reveal>
@@ -2032,9 +2039,9 @@
     <!-- ============ Footer ============ -->
     <footer id="contact">
         <div class="scenery" aria-hidden="true">
-            <img class="art f-l" src="art/cloud-tower.webp" alt="" width="1000" height="1175" loading="lazy" data-par="0.1">
-            <img class="art f-r" src="art/cloud-tower.webp" alt="" width="1000" height="1175" loading="lazy" data-par="0.16">
-            <span class="art plane f-plane" data-par="0.25" data-fly="-0.3" data-rot="0.02"><img src="art/plane-2.webp" alt="" width="560" height="317" loading="lazy"></span>
+            <img decoding="async" class="art f-l" src="art/cloud-tower-1000.webp" srcset="art/cloud-tower-560.webp 560w, art/cloud-tower-1000.webp 1000w" sizes="(max-width: 820px) 32vw, 24vw" alt="" width="1000" height="1162" loading="lazy" data-par="0.1">
+            <img decoding="async" class="art f-r" src="art/cloud-tower-1000.webp" srcset="art/cloud-tower-560.webp 560w, art/cloud-tower-1000.webp 1000w" sizes="(max-width: 820px) 32vw, 24vw" alt="" width="1000" height="1162" loading="lazy" data-par="0.16">
+            <span class="art plane f-plane" data-par="0.25" data-fly="-0.3" data-rot="0.02"><img decoding="async" src="art/plane-2-600.webp" srcset="art/plane-2-320.webp 320w, art/plane-2-600.webp 600w" sizes="(max-width: 820px) 170px, 300px" alt="" width="600" height="420" loading="lazy"></span>
         </div>
         <div class="container">
             <span class="cta-kicker mono">08 — The next chapter</span>
@@ -2320,15 +2327,19 @@
         /* ---------- Timeline progress ---------- */
         const timeline = document.querySelector('.timeline');
         const tItems = [...timeline.querySelectorAll('.t-item')];
-        const updateTimeline = () => {
+        const tl = { top: 0, h: 1, nodes: [], p: -1 };
+        const measureTimeline = () => {
             const r = timeline.getBoundingClientRect();
-            const mark = innerHeight * 0.6;
-            const p = clamp((mark - r.top) / r.height);
+            tl.top = r.top + scrollY; tl.h = r.height; tl.p = -1;
+            tl.nodes = tItems.map(it => it.querySelector('.t-node').getBoundingClientRect().top + scrollY + 8);
+        };
+        const updateTimeline = () => {              // no layout reads here: this runs on every scroll frame
+            const mark = scrollY + innerHeight * 0.6;
+            const p = clamp((mark - tl.top) / tl.h);
+            if (p === tl.p) return;
+            tl.p = p;
             timeline.style.setProperty('--progress', p.toFixed(4));
-            tItems.forEach(it => {
-                const node = it.querySelector('.t-node').getBoundingClientRect();
-                it.classList.toggle('active', node.top + 8 < mark);
-            });
+            tItems.forEach((it, k) => it.classList.toggle('active', tl.nodes[k] < mark));
         };
 
         let ticking = false;
@@ -2342,7 +2353,7 @@
                 ticking = false;
             });
         }, { passive: true });
-        updateTimeline();
+        measureTimeline(); updateTimeline();
 
         /* ---------- Depth: scenery moves at its own speed ---------- */
         const layers = [...document.querySelectorAll('[data-par], [data-rise]')].map(el => ({
@@ -2368,9 +2379,13 @@
             });
         };
         measureLayers(); moveLayers();
+        const stageObs = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on-stage', e.isIntersecting)), { rootMargin: '40% 0px' });
+        layers.forEach(l => { if (!l.rise) stageObs.observe(l.el); });
+        const awayObs = new IntersectionObserver(es => es.forEach(e => e.target.toggleAttribute('data-away', !e.isIntersecting)), { rootMargin: '15% 0px' });
+        document.querySelectorAll('#top, main > section, main > .ticker, footer').forEach(el => awayObs.observe(el));
         // lazy images and fonts change the page height, so re-measure whenever it does
         let layoutTimer;
-        new ResizeObserver(() => { clearTimeout(layoutTimer); layoutTimer = setTimeout(() => { measureLayers(); moveLayers(); }, 120); }).observe(document.body);
+        new ResizeObserver(() => { clearTimeout(layoutTimer); layoutTimer = setTimeout(() => { measureLayers(); moveLayers(); measureTimeline(); updateTimeline(); }, 120); }).observe(document.body);
         reduceMQ.addEventListener('change', e => { reduce = e.matches; if (reduce) layers.forEach(l => { l.el.style.transform = ''; }); else moveLayers(); });
 
         /* ---------- Greeting in the languages of the markets ---------- */
@@ -2516,6 +2531,15 @@
                 c = mix(uBase, c, smoothstep(uC.y - 0.62, uC.y - 0.2, vUv.y));
                 gl_FragColor = vec4(c, 1.0); }`,
         }));
+        // the sky is soft and barely moves, so it is painted small every few frames and stretched over the stage
+        const skyScene = new THREE.Scene(); skyScene.add(sky);
+        const skyRT = new THREE.WebGLRenderTarget(16, 16, { type: THREE.HalfFloatType, depthBuffer: false });
+        const skyView = flat(-10, new THREE.ShaderMaterial({
+            uniforms: { uRect: { value: new THREE.Vector4(-1, -1, 1, 1) }, uMap: { value: skyRT.texture } },
+            vertexShader: clip, fragmentShader: 'varying vec2 vUv; uniform sampler2D uMap; void main(){ gl_FragColor = vec4(texture2D(uMap, vUv).rgb, 1.0); }',
+        }));
+        let skyTick = 0;
+        const paintSky = () => { renderer.setRenderTarget(skyRT); renderer.render(skyScene, camera); renderer.setRenderTarget(null); };
         const nameCv = document.createElement('canvas');
         const nameTex = new THREE.CanvasTexture(nameCv);
         nameTex.generateMipmaps = false; nameTex.minFilter = THREE.LinearFilter;
@@ -2879,7 +2903,7 @@
         function layout() {
             const r = hero.getBoundingClientRect();
             W = r.width; H = r.height;
-            const dpr = Math.min(devicePixelRatio || 1, W <= 820 ? 1.5 : 2) * quality;
+            const dpr = Math.min(devicePixelRatio || 1, W <= 820 ? 1.5 : 2, Math.max(1, Math.sqrt(3.8e6 / (W * H)))) * quality;   // never more than about 3.8 million pixels
             renderer.setPixelRatio(dpr);
             renderer.setSize(W, H, false);
             composer.setPixelRatio(dpr);
@@ -2901,6 +2925,7 @@
             camera.updateProjectionMatrix();
             sky.material.uniforms.uC.value.set(view.cx, 1 - view.cy + 0.16 * (W <= 820 ? 0.6 : 1));
             sky.material.uniforms.uAsp.value = W / H;
+            skyRT.setSize(Math.ceil(W / 2), Math.ceil(H / 2)); skyTick = 0;
             sky.material.uniforms.uZoom.value = W <= 820 ? 1.8 : 1;
             terrain.scale.x = clamp(W / H * 0.8, 0.42, 1);
             drawName();
@@ -3039,6 +3064,7 @@
                 l.el.style.opacity = (live ? l.show(t) : 1) * (1 - mix * 2);
             });
 
+            if (!live || skyTick++ % 4 === 0) paintSky();
             composer.render();
         }
 
@@ -3047,17 +3073,17 @@
         let armed = false;
         const stageInView = () => scrollY + innerHeight > view.cy * H + 40;
         // slow machines: drop edge smoothing first, then resolution, until the motion is fluid again
-        let lastFrame = 0, frames = 0, spent = 0, step = 0;
+        let lastFrame = 0, step = composer.renderTarget1.samples ? 0 : 1;
+        const times = [];
         function keepFluid(now) {
             const dt = now - lastFrame; lastFrame = now;
             if (step === 3 || dt > 400) return;                    // done, or just back from a pause
-            frames++; spent += dt;
-            if (frames < 40) return;
-            if (spent / frames > 36) {
-                if (step++ === 0) [composer.renderTarget1, composer.renderTarget2].forEach(r => { r.samples = 0; r.dispose(); });
-                else { quality = step === 2 ? 0.75 : 0.6; layout(); }
-            }
-            frames = spent = 0;
+            if (times.push(dt) < 45) return;
+            const typical = times.sort((a, b) => a - b)[22];
+            times.length = 0;
+            if (typical < 23) return;
+            if (step++ === 0) [composer.renderTarget1, composer.renderTarget2].forEach(r => { r.samples = 0; r.dispose(); });
+            else { quality = step === 2 ? 0.75 : 0.6; layout(); }
         }
         function loop(now) {
             keepFluid(now);
@@ -3082,7 +3108,7 @@
         document.addEventListener('visibilitychange', () => { if (!document.hidden) play(); });
         let rt;
         addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { layout(); if (reduce) still(); }, 120); });
-        addEventListener('themechange', () => { applyTheme(); if (reduce) still(); });
+        addEventListener('themechange', () => { applyTheme(); skyTick = 0; if (reduce) still(); });
         reduceMQ.addEventListener('change', e => { reduce = e.matches; if (reduce) { cancelAnimationFrame(raf); raf = 0; still(); } else play(); });
         if (document.fonts) document.fonts.ready.then(() => { drawName(); if (reduce) still(); });
         document.getElementById('refit').addEventListener('click', () => {
