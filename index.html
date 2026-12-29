@@ -670,6 +670,12 @@
         .tile-big { grid-column: span 4; }
         .tile-half { grid-column: span 2; }
         .tile-third { grid-column: span 2; }
+        .tile-half.tile-wide { grid-column: span 3; }
+        .tile-mission { grid-column: 1 / -1; min-height: 0; padding: clamp(1.8rem, 4vw, 3rem); display: grid; grid-template-columns: 1.35fr 1fr; gap: 1rem clamp(1.5rem, 4vw, 3.5rem); align-items: end; }
+        .tile-mission .mono { grid-column: 1 / -1; }
+        .tile-mission h3 { font-size: clamp(1.7rem, 3.6vw, 2.9rem); line-height: 1.12; letter-spacing: -0.03em; max-width: 24ch; }
+        .tile-mission h3 em { font-style: normal; color: var(--hi); }
+        .tile-mission p { font-size: clamp(1.02rem, 1.4vw, 1.2rem); line-height: 1.6; max-width: 58ch; }
 
         .metric {
             font-family: var(--font-display);
@@ -1082,6 +1088,10 @@
         .case-body h4 { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); font-weight: 500; margin-bottom: 0.4rem; }
         .case-body p, .case-body li { color: var(--muted); }
         .case-body ul { padding-left: 1.1rem; display: grid; gap: 0.3rem; }
+        .case-steps { list-style: none; counter-reset: step; display: grid; gap: 0.9rem; margin-top: 0.3rem; }
+        .case-steps li { counter-increment: step; position: relative; padding-left: 2.6rem; }
+        .case-steps li::before { content: "0" counter(step); position: absolute; left: 0; top: 0.15em; font-family: var(--font-mono); font-size: 0.8rem; color: var(--hi); }
+        .case-steps b { color: var(--text); font-weight: 600; }
         .case-impact { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; }
         .case-impact div { padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
         .case-impact b { display: block; font-family: var(--font-display); font-size: 1.6rem; letter-spacing: -0.03em; color: var(--text); }
@@ -1206,11 +1216,12 @@
             .bento { grid-template-columns: repeat(2, 1fr); }
             .tile-portrait { grid-column: span 1; grid-row: span 2; min-height: 420px; }
             .tile-big { grid-column: span 1; }
-            .tile-half, .tile-third { grid-column: span 1; }
+            .tile-half, .tile-half.tile-wide, .tile-third { grid-column: span 1; }
+            .tile-half.tile-reach { grid-column: 1 / -1; min-height: 0; }
+            .tile-mission { grid-template-columns: 1fr; }
             .tile-third:last-child { grid-column: span 2; }
             .skills-grid, .projects { grid-template-columns: 1fr 1fr; }
             .skill-col, .skill-col.wide { grid-column: span 1; }
-            .skill-col.wide:last-child { grid-column: span 2; }
             .pipeline { grid-template-columns: repeat(3, 1fr); }
             .pipeline li:nth-child(4) { border-left: 0; }
             .pipeline li:nth-child(n+4) { border-top: 1px solid var(--line); }
@@ -1237,7 +1248,6 @@
 
         @media (max-width: 640px) {
             .bento, .skills-grid, .projects, .principles { grid-template-columns: 1fr; }
-            .skill-col.wide:last-child { grid-column: span 1; }
             .pipeline { grid-template-columns: 1fr 1fr; }
             .pipeline li { padding: 1rem; }
             .pipeline li:nth-child(4) { border-left: 1px solid var(--line); }
@@ -1558,7 +1568,7 @@
                     </div>
                     <p class="hero-punch hero-fade" style="--d:1">I do the math, ship the system, <span>and own the number.</span></p>
                     <p class="hero-pitch hero-fade" style="--d:2">
-                        <strong>$25M+ in margin across 8 markets</strong>, from non-linear elasticity models to cloud systems that run themselves. Pricing engines, ML platforms, GenAI and, after hours, algo trading.
+                        <strong>$25M+ in margin across 8 markets</strong>, by helping fuel businesses price for the goal that matters. I also build machine learning platforms, GenAI tools and, after hours, trading systems.
                     </p>
                     <div class="hero-ctas hero-fade" style="--d:3">
                         <a href="#contact" class="btn btn-primary" data-magnetic>
@@ -1605,7 +1615,7 @@
                         <span class="mono">Pricing impact</span>
                         <div class="metric-row">
                             <div class="metric"><span class="unit">$</span><span data-count="25">25</span><span class="unit">M+</span></div>
-                            <p style="max-width: 280px;">Margin unlocked with elasticity-led pricing across fuel markets.</p>
+                            <p style="max-width: 280px;">Extra margin from better pricing decisions across fuel markets.</p>
                         </div>
                         <svg class="spark" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true">
                             <defs>
@@ -1623,33 +1633,33 @@
                     <article class="spot tile tile-half" data-reveal style="--d:2">
                         <span class="mono">Delivery</span>
                         <div class="metric"><span data-count="12">12</span><span class="unit">x</span></div>
-                        <p>Faster deployments through reusable accelerators and CI/CD.</p>
+                        <p>Faster launches. A new market goes live in 2 weeks instead of 4 months.</p>
                         <div class="bars" aria-hidden="true">
                             <span style="--h:18%;--i:0"></span><span style="--h:24%;--i:1"></span><span style="--h:30%;--i:2"></span><span style="--h:42%;--i:3"></span><span style="--h:58%;--i:4"></span><span style="--h:100%;--i:5"></span>
                         </div>
                     </article>
 
-                    <article class="spot tile tile-half" data-reveal style="--d:3">
+                    <article class="spot tile tile-half tile-reach" data-reveal style="--d:3">
                         <span class="mono">Reach</span>
                         <div class="metric"><span data-count="8">8</span><span class="unit"> mkts</span></div>
-                        <p>B2C fuel pricing with product-level elasticities, plus US wholesale rack pricing.</p>
+                        <p>Retail fuel pricing in eight countries, plus wholesale pricing in the US.</p>
                         <div class="markets"><span class="market">US</span><span class="market">UK</span><span class="market">PH</span><span class="market">CZ</span><span class="market">AT</span><span class="market">CH</span><span class="market">PL</span><span class="market">NL</span></div>
                     </article>
 
-                    <article class="spot tile tile-third" data-reveal style="--d:1">
-                        <div class="tile-icon"><svg class="icon"><use href="#i-chart"/></svg></div>
-                        <h3>Pricing Analytics</h3>
-                        <p>Elasticity-driven pricing for fuel markets. GAMs capture non-linear price response and simulate pricing surfaces and optimal-price scenarios. Accelerators shrink launches from months to weeks.</p>
+                    <article class="spot tile tile-mission" data-reveal>
+                        <span class="mono">What I solve</span>
+                        <h3>Some quarters call for margin. Others call for volume. <em>I find the moves that get you there.</em></h3>
+                        <p>Every price in a fuel network pulls on both. I work out which ones to move, across the whole network, to reach the goal the business has set, and I show what it costs on the other side before anyone commits.</p>
                     </article>
-                    <article class="spot tile tile-third" data-reveal style="--d:2">
+                    <article class="spot tile tile-half tile-wide" data-reveal style="--d:1">
                         <div class="tile-icon"><svg class="icon"><use href="#i-spark"/></svg></div>
-                        <h3>Generative AI & MLOps</h3>
-                        <p>Enterprise-grade GenAI: RAG, text-to-SQL, sentiment at scale, deployed with governance on Azure and Databricks.</p>
+                        <h3>Answers in plain English</h3>
+                        <p>GenAI tools that let teams ask questions of their own documents and data, without loosening security.</p>
                     </article>
-                    <article class="spot tile tile-third" data-reveal style="--d:3">
+                    <article class="spot tile tile-half tile-wide" data-reveal style="--d:2">
                         <div class="tile-icon"><svg class="icon"><use href="#i-layers"/></svg></div>
-                        <h3>Solution Architecture</h3>
-                        <p>End-to-end architecture with clean interfaces, guardrails and delivery discipline for Fortune 500 stakeholders.</p>
+                        <h3>Systems that last</h3>
+                        <p>I design the whole thing, not just the model, so it runs every day, stays secure and is easy for the next person to change.</p>
                     </article>
                 </div>
             </div>
@@ -1662,9 +1672,9 @@
                         <span class="tick mono"><b>DEPLOY SPEED</b> 12x <span class="up">▲</span></span>
                         <span class="tick mono"><b>LAUNCH TIME</b> 4 MO → 2 WK</span>
                         <span class="tick mono"><b>MARKETS</b> US · UK · PH · CZ · AT · CH · PL · NL</span>
-                        <span class="tick mono"><b>STACK</b> AZURE · DATABRICKS · MLFLOW</span>
-                        <span class="tick mono"><b>MODELS</b> GAM · NON-LINEAR ELASTICITY · PRICE SURFACES</span>
-                        <span class="tick mono"><b>GENAI</b> RAG · TEXT-TO-SQL · SENTIMENT</span>
+                        <span class="tick mono"><b>GOAL</b> MARGIN OR VOLUME</span>
+                        <span class="tick mono"><b>PRICING</b> WHOLE NETWORK, NOT ONE PRICE AT A TIME</span>
+                        <span class="tick mono"><b>GENAI</b> ASK YOUR DATA IN PLAIN ENGLISH</span>
                         <span class="tick mono"><b>BUILD</b> END-TO-END · CLOUD-NATIVE · SECURE</span>
                         <span class="tick mono"><b>APEX</b> AWARD · QUALITY OF DELIVERABLES</span>
                         <span class="tick mono"><b>EPAT</b> ALGO TRADING CERTIFIED</span>
@@ -1675,9 +1685,9 @@
                         <span class="tick mono"><b>DEPLOY SPEED</b> 12x <span class="up">▲</span></span>
                         <span class="tick mono"><b>LAUNCH TIME</b> 4 MO → 2 WK</span>
                         <span class="tick mono"><b>MARKETS</b> US · UK · PH · CZ · AT · CH · PL · NL</span>
-                        <span class="tick mono"><b>STACK</b> AZURE · DATABRICKS · MLFLOW</span>
-                        <span class="tick mono"><b>MODELS</b> GAM · NON-LINEAR ELASTICITY · PRICE SURFACES</span>
-                        <span class="tick mono"><b>GENAI</b> RAG · TEXT-TO-SQL · SENTIMENT</span>
+                        <span class="tick mono"><b>GOAL</b> MARGIN OR VOLUME</span>
+                        <span class="tick mono"><b>PRICING</b> WHOLE NETWORK, NOT ONE PRICE AT A TIME</span>
+                        <span class="tick mono"><b>GENAI</b> ASK YOUR DATA IN PLAIN ENGLISH</span>
                         <span class="tick mono"><b>BUILD</b> END-TO-END · CLOUD-NATIVE · SECURE</span>
                         <span class="tick mono"><b>APEX</b> AWARD · QUALITY OF DELIVERABLES</span>
                         <span class="tick mono"><b>EPAT</b> ALGO TRADING CERTIFIED</span>
@@ -1740,8 +1750,8 @@
                         <div class="sc mono"><span><b>SC 03</b></span><span>The insight</span></div>
                         <div class="sketch" aria-hidden="true"><svg viewBox="0 0 160 100"><path pathLength="1" d="M16 12 v74 h132"/><path class="draw hot" pathLength="1" d="M18 20 C50 24 70 30 86 40 C96 48 100 70 146 80"/><circle class="hotf" cx="86" cy="40" r="5"/></svg></div>
                         <h3>One chart, one sentence</h3>
-                        <p>GAMs show where demand really breaks, so the insight fits on a single slide.</p>
-                        <p class="eg">Customers barely react until a price gap, then fall off a cliff.</p>
+                        <p>Show the point where customers really start to leave, so the insight fits on a single slide.</p>
+                        <p class="eg">A small price gap and a big one don't act alike. Past a point, demand falls off a cliff.</p>
                     </li>
                     <li class="spot frame" data-reveal style="--d:3">
                         <div class="sc mono"><span><b>SC 04</b></span><span>The decision</span></div>
@@ -1754,7 +1764,7 @@
                         <div class="sc mono"><span><b>SC 05</b></span><span>The proof</span></div>
                         <div class="sketch" aria-hidden="true"><svg viewBox="0 0 160 100"><path pathLength="1" d="M16 86 h132"/><path class="draw" pathLength="1" d="M34 86 v-20 M62 86 v-28 M90 86 v-36"/><path class="draw hot" pathLength="1" d="M118 86 v-66"/><path class="draw hot" pathLength="1" d="M110 28 l8 -8 8 8"/></svg></div>
                         <h3>Close the loop</h3>
-                        <p>Test against a control, roll out, then report the number that moved, not the R².</p>
+                        <p>Test against a control, roll out, then report the number that moved, not the model's score.</p>
                         <p class="eg">Pilot, rollout, then $25M+ in margin across 8 markets.</p>
                     </li>
                 </ol>
@@ -1767,7 +1777,7 @@
                     </div>
                     <div>
                         <p>At The Math Company I worked with Fortune 500 clients, where every engagement started with framing an ambiguous business question and ended with a leadership readout. I learned to storyboard before I modeled, to cut a deck to the three slides that matter, and to leave every meeting with a decision.</p>
-                        <p>At Shell, that habit is why pricing recommendations land with market teams in 8 countries: the GAM does the math, and the story gets it adopted.</p>
+                        <p>At Shell, that habit is why pricing recommendations land with market teams in 8 countries: the model does the math, and the story gets it adopted.</p>
                     </div>
                 </div>
             </div>
@@ -1803,34 +1813,28 @@
                     <h2 class="section-title">Every story needs props. <em>These are mine.</em></h2>
                 </div>
                 <div class="skills-grid">
-                    <div class="spot skill-col" data-reveal>
-                        <header><h3>Data Science & ML</h3><span class="mono">A</span></header>
-                        <ul class="chips">
-                            <li>Python</li><li>OOP & Design Patterns</li><li>Linear Regression</li><li>Random Forest</li><li>XGBoost</li><li>Time Series Forecasting</li><li>Elasticity Modeling</li><li>GAMs (Generalized Additive Models)</li><li>Pricing Surface Simulation</li><li>Generative AI</li><li>RAG Systems</li><li>Azure ML</li><li>MLflow</li><li>Databricks</li>
-                        </ul>
-                    </div>
-                    <div class="spot skill-col" data-reveal style="--d:1">
-                        <header><h3>Engineering & DevOps</h3><span class="mono">B</span></header>
-                        <ul class="chips">
-                            <li>PySpark</li><li>Azure Pipelines</li><li>Git</li><li>CI/CD</li><li>Unit Testing</li><li>API Development</li><li>Azure DevOps</li><li>Azure App Service</li><li>Tailscale & Zero-trust Networking</li><li>Secrets Management</li><li>Streamlit</li><li>Co.dx</li><li>Tableau</li><li>Azure Data Engineering</li>
-                        </ul>
-                    </div>
-                    <div class="spot skill-col" data-reveal style="--d:2">
-                        <header><h3>Story & Strategy</h3><span class="mono">C</span></header>
-                        <ul class="chips">
-                            <li>Data Storytelling</li><li>Storyboarding</li><li>Executive Readouts</li><li>Client Consulting</li><li>Pricing Strategy</li><li>Solution Architecture</li><li>Technical Auditing</li><li>Governance</li><li>Stakeholder Management</li><li>Agile & Scrum</li><li>Azure</li><li>GCP</li>
-                        </ul>
-                    </div>
                     <div class="spot skill-col wide" data-reveal>
-                        <header><h3>Quant & Algo Trading</h3><span class="mono">D</span></header>
+                        <header><h3>Pricing & Modeling</h3><span class="mono">A</span></header>
                         <ul class="chips">
-                            <li>EPAT (QuantInsti)</li><li>Strategy Backtesting</li><li>Walk-forward Validation</li><li>Quant Research in Python</li><li>Time-series & Statistical Modeling</li><li>Risk & Position Sizing</li><li>Broker APIs & Execution</li><li>Forward Testing</li><li>Market Data Pipelines</li>
+                            <li>Price elasticity</li><li>Pricing surfaces</li><li>Optimization</li><li>Forecasting</li><li>XGBoost</li>
                         </ul>
                     </div>
                     <div class="spot skill-col wide" data-reveal style="--d:1">
-                        <header><h3>AI-augmented Engineering</h3><span class="mono">E</span></header>
+                        <header><h3>Data & Production</h3><span class="mono">B</span></header>
                         <ul class="chips">
-                            <li>AI Coding Assistants</li><li>LLM Agents</li><li>Prompt Engineering</li><li>AI-assisted Testing & Review</li><li>OpenAI API</li><li>LangChain</li><li>Hugging Face</li><li>RAG</li>
+                            <li>Python</li><li>SQL</li><li>PySpark</li><li>Databricks</li><li>Azure ML</li><li>MLflow</li><li>CI/CD</li>
+                        </ul>
+                    </div>
+                    <div class="spot skill-col wide" data-reveal>
+                        <header><h3>Generative AI</h3><span class="mono">C</span></header>
+                        <ul class="chips">
+                            <li>RAG</li><li>Text-to-SQL</li><li>LLM agents</li><li>LangChain</li>
+                        </ul>
+                    </div>
+                    <div class="spot skill-col wide" data-reveal style="--d:1">
+                        <header><h3>Business & Storytelling</h3><span class="mono">D</span></header>
+                        <ul class="chips">
+                            <li>Pricing strategy</li><li>Storyboarding</li><li>Executive readouts</li><li>Client consulting</li>
                         </ul>
                     </div>
                 </div>
@@ -1860,7 +1864,7 @@
                             <div class="t-meta mono"><span class="now"><span class="logo-dot" aria-hidden="true"></span>Now</span><span>Nov 2025 — Present</span><span>Chennai, IN</span></div>
                             <h3>Data Scientist</h3>
                             <p class="t-org">Shell</p>
-                            <p><strong>Global B2C & B2B pricing strategy.</strong> Leading data-driven fuel pricing across the US, UK, Philippines, Czech Republic, Austria, Switzerland, Poland and the Netherlands using product-level price elasticities. I use GAMs to model non-linear elasticity effects and simulate pricing surfaces and optimal-price scenarios, and optimize B2B wholesale rack pricing for the US market.</p>
+                            <p><strong>Pricing across the network.</strong> I lead data-driven fuel pricing in the US, UK, Philippines, Czech Republic, Austria, Switzerland, Poland and the Netherlands. The business sets the goal, margin or volume, and I work out which prices to move to reach it. I also optimize wholesale pricing in the US.</p>
                             <p style="margin-top:0.6rem"><strong>AI & Code Quality Assurance auditor.</strong> I review peer teams' projects for code quality, reproducibility and responsible AI practice.</p>
                             <ul class="t-awards">
                                 <li><span class="mono">Award</span>APEX Award for quality of deliverables</li>
@@ -1875,7 +1879,7 @@
                             <div class="t-meta mono"><span>Nov 2023 — Nov 2025</span><span>Chennai, IN</span></div>
                             <h3>Associate Data Scientist</h3>
                             <p class="t-org">Shell</p>
-                            <p><strong>Retail fuels optimization.</strong> Delivered end-to-end OptiML solutions with $25M in margin improvements across multiple markets. Built an accelerator that cut deployment from 4 months to 2 weeks, with reproducibility and full technical audit compliance.</p>
+                            <p><strong>Better prices, faster launches.</strong> Delivered the OptiML pricing engine end to end, with $25M in margin improvements across multiple markets. Built a reusable launch kit that took new markets from 4 months to 2 weeks and passed full technical audit.</p>
                         </div>
                     </div>
 
@@ -1885,7 +1889,7 @@
                             <div class="t-meta mono"><span>Jan 2021 — Oct 2023</span><span>Bangalore, IN</span></div>
                             <h3>Associate, Data Science & Engineering</h3>
                             <p class="t-org">The Math Company</p>
-                            <p><strong>Consulting for Fortune 500 clients.</strong> Framed ambiguous business questions with client teams and storyboarded findings into leadership readouts. Built enterprise GenAI tools with OpenAI, Hugging Face and LangChain for sentiment analysis, text-to-SQL and document querying. Developed real-time alert classification and multi-SKU forecasting on Azure ML and Databricks, secure CI/CD for Streamlit apps, and assortment and brand platforms for CPG clients.</p>
+                            <p><strong>Consulting for Fortune 500 clients.</strong> Framed ambiguous business questions with client teams and storyboarded findings into leadership readouts. Built GenAI tools that let teams query documents and databases in plain language, live systems that sort alerts as they arrive, and product-level demand forecasts for consumer goods brands.</p>
                         </div>
                     </div>
 
@@ -1938,8 +1942,8 @@
                         <div class="project-body">
                             <span class="mono" style="color:var(--dim)">Pricing · Shell</span>
                             <h3>OptiML Pricing Engine</h3>
-                            <p>Elasticity-led pricing engine across 8 markets: GAMs model non-linear price response and simulate optimal pricing. $25M margin impact, and an accelerator that cut deployment from months to weeks.</p>
-                            <div class="tags"><span class="tag">Python</span><span class="tag">GAM</span><span class="tag">XGBoost</span><span class="tag">Price Analytics</span><span class="tag">Azure</span></div>
+                            <p>The business picks the goal: margin or volume. The engine works out which prices to move across the network to reach it, and what the trade-off looks like. $25M+ in margin across 8 markets.</p>
+                            <div class="tags"><span class="tag">Network pricing</span><span class="tag">Scenario planning</span><span class="tag">Retail & wholesale</span></div>
                             <button class="project-cta" type="button">Read case study <svg class="icon"><use href="#i-arrow"/></svg></button>
                         </div>
                     </article>
@@ -1963,8 +1967,8 @@
                         <div class="project-body">
                             <span class="mono" style="color:var(--dim)">GenAI · Enterprise</span>
                             <h3>Enterprise GenAI Suite</h3>
-                            <p>RAG, text-to-SQL and sentiment on OpenAI and LangChain, hardened with VNet isolation and audit trails.</p>
-                            <div class="tags"><span class="tag">OpenAI</span><span class="tag">LangChain</span><span class="tag">RAG</span><span class="tag">Streamlit</span></div>
+                            <p>Lets teams ask questions of company documents and databases in plain language, and reads sentiment at scale. Secured and auditable throughout.</p>
+                            <div class="tags"><span class="tag">Document search</span><span class="tag">Data Q&A</span><span class="tag">Sentiment</span></div>
                             <button class="project-cta" type="button">Read case study <svg class="icon"><use href="#i-arrow"/></svg></button>
                         </div>
                     </article>
@@ -1988,8 +1992,8 @@
                         <div class="project-body">
                             <span class="mono" style="color:var(--dim)">MLOps · Platform</span>
                             <h3>Production MLOps Platform</h3>
-                            <p>Databricks and Azure ML: real-time alerting, multi-SKU forecasting, CI/CD and end-to-end observability.</p>
-                            <div class="tags"><span class="tag">Databricks</span><span class="tag">Azure ML</span><span class="tag">MLflow</span><span class="tag">PySpark</span></div>
+                            <p>Takes models out of notebooks and into daily use: alerts sorted as they happen and demand forecast product by product, all monitored and easy to retrain.</p>
+                            <div class="tags"><span class="tag">Live alerts</span><span class="tag">Demand forecasts</span><span class="tag">Monitoring</span></div>
                             <button class="project-cta" type="button">Read case study <svg class="icon"><use href="#i-arrow"/></svg></button>
                         </div>
                     </article>
@@ -2034,7 +2038,7 @@
                         <div class="bridge-rows">
                             <div><span class="from mono">Backtesting rigor →</span><span class="to">Model validation</span><p>Walk-forward tests and leakage checks carry straight into how I validate elasticity and forecasting models.</p></div>
                             <div><span class="from mono">Risk limits →</span><span class="to">Production guardrails</span><p>Thinking in drawdowns and position limits, and keeping the desk on a private network, shapes the bounds, fallbacks and access controls I put around production systems.</p></div>
-                            <div><span class="from mono">Reading price action →</span><span class="to">Pricing intuition</span><p>Watching how markets react to price builds instinct for elasticity and competitive response in fuel pricing.</p></div>
+                            <div><span class="from mono">Reading price action →</span><span class="to">Pricing intuition</span><p>Watching how markets react to price builds instinct for how customers and competitors respond in fuel pricing.</p></div>
                         </div>
                     </div>
                 </div>
@@ -2084,9 +2088,15 @@
                 <div><b>4 mo → 2 wk</b><span>deployment time per launch</span></div>
                 <div><b>8 markets</b><span>US, UK, PH, CZ, AT, CH, PL, NL</span></div>
             </div>
-            <div><h4>Problem</h4><p>Set retail fuel prices market by market, and wholesale rack prices in the US, in a way that responds to how demand actually moves with price.</p></div>
-            <div><h4>Approach</h4><ul><li>Product-level price elasticity models feeding an optimization layer.</li><li>Generalized Additive Models (GAMs) capture non-linear elasticity effects, then simulate the pricing surface to find optimal-price scenarios.</li><li>B2C pricing for the US, UK, Philippines, Czech Republic, Austria, Switzerland, Poland and the Netherlands; a B2B wholesale rack pricing framework for the US.</li><li>A reusable accelerator so each new market launch is reproducible and passes full technical audit.</li></ul></div>
-            <div><h4>Stack</h4><div class="tags"><span class="tag">Python</span><span class="tag">GAM</span><span class="tag">XGBoost</span><span class="tag">Elasticity modeling</span><span class="tag">Azure</span></div></div>
+            <div><h4>The goal</h4><p>Some quarters the business wants margin, others it wants volume. A fuel network has to deliver that as a whole, so the question is never just "what is the right price here?" It is which prices to move, where and by how much, and what that costs on the other side.</p></div>
+            <div><h4>How the model grew</h4><ol class="case-steps">
+                <li><b>Started with linear models.</b> They gave a clear, explainable first read on how volume moves with price, product by product.</li>
+                <li><b>Hit their limit.</b> A straight line says every price change has the same effect. In reality a small gap to competitors can act very differently from a big one, so the effect isn't consistent.</li>
+                <li><b>Moved to a pricing surface.</b> It models volume against price and price delta (the gap to competitors) together, so their non-linear interaction shows up. Generalized Additive Models (GAMs) are one of the methods behind it.</li>
+            </ol></div>
+            <div><h4>From model to decision</h4><ul><li>Simulate price scenarios on the surface and compare them against the goal.</li><li>Optimize across the network, so the recommendation is a set of moves and not one price at a time.</li><li>Show the margin and volume trade-off before anyone commits.</li></ul></div>
+            <div><h4>Making it repeatable</h4><p>Retail pricing runs in 8 markets, with a separate framework for wholesale rack pricing in the US. A reusable, config-driven accelerator makes each launch reproducible and ready for technical audit.</p></div>
+            <div><h4>Stack</h4><div class="tags"><span class="tag">Python</span><span class="tag">Linear models</span><span class="tag">Pricing surfaces</span><span class="tag">GAMs</span><span class="tag">XGBoost</span><span class="tag">Azure</span></div></div>
         </div>
     </template>
 
