@@ -1454,6 +1454,113 @@
         }
         @media (min-width: 600px) and (max-width: 820px) { .hero { --stage: min(37rem, 54svh); } }
         @media (prefers-reduced-motion: reduce) { .plane img, .hello.swap > * { animation: none !important; } }
+        /* ============ Beat the Robot: the hero as a 30 second pricing game ============ */
+        .dare {
+            position: absolute; left: 0; top: 0; z-index: 4;
+            display: grid; gap: 0.5rem; justify-items: start;
+            max-width: 15.5rem; padding: 0.85rem 1rem 0.9rem;
+            font: 600 1.12rem/1.18 var(--font-display); letter-spacing: -0.02em; text-align: left; text-wrap: balance;
+            color: var(--text); background: color-mix(in srgb, var(--bg) 84%, transparent);
+            border: 1px solid rgba(var(--accent-rgb), 0.55); border-radius: 18px 18px 18px 4px;
+            cursor: pointer; opacity: 0; visibility: hidden; scale: 0.8; transform-origin: 0 100%;
+            transition: opacity 0.35s ease, scale 0.5s var(--ease-spring), visibility 0s 0.35s, border-color 0.2s ease;
+        }
+        .dare.on { opacity: 1; visibility: visible; scale: 1; transition-delay: 0s; }
+        .dare b { white-space: nowrap; font: 500 0.82rem/1 var(--font-body); letter-spacing: 0; color: #fff; background: #cf2222; padding: 0.5rem 0.8rem; border-radius: 999px; transition: background-color 0.2s ease; }
+        .dare:hover { border-color: var(--hi); }
+        .dare:hover b { background: #b51a1a; }
+
+        .hero { overflow: clip; }                          /* never scrolls sideways, even when focus moves inside it */
+        .hero.playing .hero-inner, .hero.playing .chart-labels, .hero.playing .dare { display: none; }
+        .hero.playing .hero-name { visibility: hidden; }
+        .hero.playing .hc { opacity: 0; transition: opacity 0.4s ease; }
+        .hero.playing .hero-shade { inset: 55% 0 0; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--bg) 82%, transparent) 55%, var(--bg)); }
+        .playing ~ .seam { visibility: hidden; }
+
+        .game { position: absolute; inset: 0; z-index: 4; user-select: none; -webkit-user-select: none; }
+        .game[hidden], .game [hidden] { display: none !important; }
+        .g-top { position: absolute; top: 5.6rem; left: 50%; translate: -50% 0; width: min(100% - 2.5rem, 1060px); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; }
+        .g-goal { font-family: var(--font-display); font-weight: 500; font-size: 1.05rem; line-height: 1.2; }
+        .g-time { font: 600 2.9rem/1 var(--font-display); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; min-width: 2.4ch; text-align: center; }
+        .g-time.hot { color: var(--hi); }
+        .g-quit { justify-self: end; }
+        .g-say {
+            position: absolute; left: 0; top: 0; width: max-content; max-width: 17rem; padding: 0.7rem 0.95rem;
+            font: 600 1.08rem/1.22 var(--font-display); letter-spacing: -0.015em; text-wrap: balance;
+            background: color-mix(in srgb, var(--bg) 84%, transparent); border: 1px solid rgba(var(--accent-rgb), 0.5); border-radius: 16px 16px 16px 4px;
+        }
+        .g-say.pop { animation: gPop 0.4s var(--ease-spring); }
+        @keyframes gPop { from { scale: 0.86; opacity: 0.2; } }
+
+        .g-site { position: absolute; left: 0; top: 0; touch-action: none; cursor: ns-resize; border-radius: 14px; outline-offset: -2px; }
+        .g-site[aria-disabled="true"] { cursor: default; }
+        .g-price, .g-rival { position: absolute; left: 50%; top: 0; font: 500 0.82rem/1 var(--font-mono); font-variant-numeric: tabular-nums; padding: 0.3rem 0.42rem; border-radius: 7px; white-space: nowrap; pointer-events: none; }
+        .g-price { background: #ffb27a; color: #1a0705; }
+        .g-rival { color: var(--text); background: color-mix(in srgb, var(--bg) 74%, transparent); }
+        .g-rival.best { background: #cf2222; color: #fff; }
+        .g-foot { position: absolute; left: 50%; top: 100%; translate: -50% 0; text-align: center; font-size: 0.82rem; line-height: 1.3; color: var(--muted); white-space: nowrap; pointer-events: none; }
+        .g-foot b { display: block; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+        .game[data-phase="pick"] .g-foot, .game[data-phase="end"] .g-foot { visibility: hidden; }
+        .g-after .btn { font-family: inherit; }
+        .g-foot em { font-style: normal; }
+        .g-site.lost .g-foot b { color: var(--accent); }
+        .g-pop { position: absolute; left: 50%; top: 0; font: 600 0.86rem/1.1 var(--font-display); color: var(--text); background: #a51a14; color: #fff; padding: 0.35rem 0.55rem; border-radius: 8px; white-space: nowrap; pointer-events: none; opacity: 0; }
+        .g-pop.go { animation: gFloat 1.3s var(--ease-out); }
+        @keyframes gFloat { 0% { opacity: 0; margin-top: 0; } 15% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; margin-top: -2.2rem; } }
+
+        .g-panel { position: absolute; left: 50%; bottom: clamp(1rem, 3svh, 2.2rem); translate: -50% 0; width: min(100% - 2.5rem, 820px); }
+        .g-how { text-align: center; text-wrap: balance; margin: 0 auto 0.9rem; max-width: 44rem; font-size: 1rem; line-height: 1.45; color: var(--text); }
+        .g-picks { display: flex; justify-content: center; gap: 0.7rem; flex-wrap: wrap; }
+        .g-pick { display: grid; gap: 0.12rem; min-width: 15rem; padding: 0.75rem 1.3rem; text-align: center; cursor: pointer; border-radius: 16px; border: 1px solid rgba(var(--accent-rgb), 0.55); color: var(--text); background: color-mix(in srgb, var(--bg) 78%, transparent); font: 600 1.15rem/1.2 var(--font-display); transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
+        .g-pick small { font: 400 0.84rem/1.3 var(--font-body); color: var(--muted); }
+        .g-pick:hover, .g-pick:focus-visible { background: #b51a1a; border-color: #b51a1a; color: #fff; }
+        .g-pick:hover small, .g-pick:focus-visible small { color: #fff; }
+        .g-bar { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr) 6.2rem; align-items: center; gap: 0.8rem; font-size: 0.95rem; }
+        .g-bar + .g-bar { margin-top: 0.45rem; }
+        .g-bar b { text-align: right; font: 600 1.1rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
+        .g-track { position: relative; height: 12px; border-radius: 6px; background: color-mix(in srgb, var(--text) 16%, transparent); overflow: hidden; }
+        .g-track i { position: absolute; inset: 0; border-radius: 6px; transform-origin: 0 50%; transform: scaleX(0); background: #ffb27a; }
+        [data-theme="light"] .g-track i { background: #e2561a; }
+        .g-bar.robot .g-track i { background: var(--accent); }
+        .g-floor { margin-top: 0.6rem; }
+        .g-floor .g-track { overflow: visible; height: 6px; }
+        .g-floor .g-track i { background: var(--text); opacity: 0.75; }
+        .g-floor .g-track::after { content: ''; position: absolute; left: 50%; top: -5px; bottom: -5px; width: 2px; background: var(--hi); }
+        .g-floor b { font-size: 0.85rem; }
+        .g-floor.under b { color: var(--accent); }
+        .g-floor.under .g-track i { background: var(--accent); opacity: 1; }
+        .g-after { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 1rem; }
+        .g-note { margin-top: 0.7rem; text-align: center; font-size: 0.82rem; color: var(--dim); }
+
+        @media (max-width: 820px) {
+            .dare { font-size: 0.88rem; max-width: 8.6rem; padding: 0.55rem 0.65rem 0.6rem; }
+            .dare b { font-size: 0.7rem; padding: 0.45rem 0.55rem; }
+            .hero.playing { height: 100svh; min-height: 600px; }
+            .g-top { top: 5rem; }
+            .g-goal { font-size: 0.92rem; }
+            .g-time { font-size: 2.3rem; }
+            .g-say { font-size: 1rem; max-width: 18.5rem; text-align: center; border-radius: 16px; }
+            .g-how { font-size: 0.9rem; line-height: 1.4; }
+            .g-foot em { display: none; }
+            .g-picks { flex-wrap: nowrap; }
+            .g-pick { min-width: 0; flex: 1; padding: 0.65rem 0.5rem; }
+            .g-pick small { font-size: 0.78rem; }
+            .g-rival:not(.best) { display: none; }
+            .g-price, .g-rival { font-size: 0.72rem; padding: 0.26rem 0.32rem; }
+            .g-foot { font-size: 0.74rem; }
+            .g-bar { grid-template-columns: 3.4rem minmax(0, 1fr) 5rem; gap: 0.6rem; font-size: 0.88rem; }
+            .g-after .btn { padding: 0.65rem 0.95rem; font-size: 0.86rem; }
+        }
+        @media (min-width: 821px) and (max-height: 799px) {
+            .g-top { top: 5.2rem; }
+            .g-time { font-size: 2.1rem; }
+            .g-panel { bottom: 0.8rem; }
+            .g-bar + .g-bar { margin-top: 0.2rem; }
+        }
+        @media (max-width: 820px) and (max-height: 740px) {
+            .g-say { font-size: 0.9rem; padding: 0.4rem 0.8rem; }
+            .g-goal { font-size: 0.84rem; }
+        }
     </style>
 </head>
 <body>
@@ -1594,6 +1701,38 @@
                             <a class="icon-btn" href="https://www.linkedin.com/in/pranesh-senthilkumar-049303150/" target="_blank" rel="noopener" aria-label="LinkedIn" data-magnetic><svg class="icon"><use href="#i-linkedin"/></svg></a>
                             <a class="icon-btn" href="https://github.com/pranesh-sp" target="_blank" rel="noopener" aria-label="GitHub" data-magnetic><svg class="icon"><use href="#i-github"/></svg></a>
                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="dare" id="dare">Think you can out-price me? <b>Play for 30 seconds</b></button>
+
+            <div class="game" id="game" role="region" aria-label="Beat the Robot, a 30 second pricing game" hidden>
+                <div class="g-top">
+                    <div class="g-goal"></div>
+                    <div class="g-time" role="timer" aria-live="off"></div>
+                    <button type="button" class="icon-btn g-quit" aria-label="Leave the game"><svg class="icon"><use href="#i-close"/></svg></button>
+                </div>
+                <div class="g-sites"></div>
+                <p class="g-say" aria-live="polite"></p>
+                <div class="g-panel g-intro">
+                    <p class="g-how">You run five fuel stations. Drag each price up or down. The ringed line is your rival. Price above it and you earn more on every litre, until your customers cross the road. The better a station does, the bigger it glows.</p>
+                    <div class="g-picks">
+                        <button type="button" class="g-pick" data-goal="margin">Margin<small>Make the most money</small></button>
+                        <button type="button" class="g-pick" data-goal="volume">Volume<small>Sell the most, stay profitable</small></button>
+                    </div>
+                </div>
+                <div class="g-panel g-race" hidden>
+                    <div class="g-bar you"><span>You</span><span class="g-track"><i></i></span><b></b></div>
+                    <div class="g-bar robot"><span>Robot</span><span class="g-track"><i></i></span><b></b></div>
+                    <div class="g-bar g-floor"><span>Profit</span><span class="g-track"><i></i></span><b></b></div>
+                    <div class="g-end" hidden>
+                        <div class="g-after">
+                            <button type="button" class="btn btn-primary g-again">Rematch</button>
+                            <button type="button" class="btn btn-ghost g-swap"></button>
+                            <button type="button" class="btn btn-ghost g-real"></button>
+                        </div>
+                        <p class="g-note"></p>
                     </div>
                 </div>
             </div>
@@ -2927,8 +3066,8 @@
             rimL.intensity = theme.light ? 1.6 : 2.6;
             bloom.strength = theme.light ? 0.2 : 0.6;
             const blend = theme.light ? THREE.NormalBlending : THREE.AdditiveBlending;
-            [strokePts, dustPts, sparkPts].forEach(p => { p.material.blending = blend; p.material.uniforms.uHard.value = theme.light ? 1 : 0; p.material.needsUpdate = true; });
-            [orbMar, orbRev, ...pens].forEach(o => { o.material.blending = blend; o.material.needsUpdate = true; });
+            [strokePts, dustPts, sparkPts, game.pts].filter(Boolean).forEach(p => { p.material.blending = blend; p.material.uniforms.uHard.value = theme.light ? 1 : 0; p.material.needsUpdate = true; });
+            [orbMar, orbRev, ...pens, ...(game.sprites || [])].forEach(o => { o.material.blending = blend; o.material.needsUpdate = true; });
             const curveCol = [theme.ink, theme.ember, theme.accent];
             lineMat.color.copy(theme.ink); guideMat.color.copy(theme.accent); guideMat2.color.copy(theme.ember);
             orbMar.material.color.copy(theme.accent); orbRev.material.color.copy(theme.ember);
@@ -2945,6 +3084,7 @@
 
         /* ----- layout ----- */
         let quality = 1, W = 1, H = 1, view = { cx: 0.7, cy: 0.5, dist: 1.5 };
+        const game = { k: 0, phase: 'off' };                       // filled in by the game below
         function layout() {
             const r = hero.getBoundingClientRect();
             W = r.width; H = r.height;
@@ -2956,7 +3096,11 @@
             bloom.resolution.set(W / 2, H / 2);
             camera.aspect = W / H;
             const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-            if (W <= 820) {
+            if (game.phase !== 'off' && W <= 820) {
+                view = { cx: 0.5, cy: H < 740 ? 0.49 : 0.52, dist: H / Math.min(W / 0.84, H / 1.85) / (2 * tan) };
+            } else if (game.phase !== 'off') {
+                view = { cx: 0.5, cy: H < 800 ? 0.49 : 0.5, dist: 1.25 / (2 * tan) };
+            } else if (W <= 820) {
                 // phones: the stage sits above the copy, between the nav and the badge
                 const ct = document.querySelector('.hero-copy').getBoundingClientRect().top - r.top;
                 const top = 70 + W * 0.2, room = Math.max(260, ct - top - 8);
@@ -2975,36 +3119,38 @@
             terrain.scale.x = clamp(W / H * 0.8, 0.42, 1);
             drawName();
             const px = renderer.getPixelRatio() * H / (2 * tan);
-            [strokePts, dustPts, sparkPts].forEach(p => p.material.uniforms.uScale.value = px * 0.0011);
+            [strokePts, dustPts, sparkPts, game.pts].forEach(p => { if (p) p.material.uniforms.uScale.value = px * 0.0011; });
         }
 
 
-        /* ----- animation (not interactive) ----- */
+        /* ----- animation ----- */
         let t0 = performance.now(), raf = 0, visible = true;
         const tmpV = V(0, 0, 0), proj = V(0, 0, 0), emits = [V(), V()];
         function frame(now, live) {
             const t = live ? (now - t0) / 1000 : 30;
             const tt = live ? now / 1000 : 0;
-            const mix = clamp((scrollY - Math.max(0, stageBottom() - innerHeight)) / (innerHeight * 0.85));
+            stepGame(now);
+            const away = clamp((scrollY - Math.max(0, stageBottom() - innerHeight)) / (innerHeight * 0.85));
+            const mix = Math.max(away, game.k);                    // the pricing chart scatters on scroll, and when a game starts
 
             fig.rotation.y = Math.sin(tt * 0.31) * 0.05;
             sky.material.uniforms.uT.value = tt; terrain.material.uniforms.uT.value = tt;
-            nameMesh.material.uniforms.uA.value = live ? ease(clamp((t - 0.1) / 1.5)) : 1;
+            nameMesh.material.uniforms.uA.value = (live ? ease(clamp((t - 0.1) / 1.5)) : 1) * (1 - game.k);
             const sink = live ? scrollY * 0.6 / H : 0;                  // the name slips down behind the figure on scroll
             nameMesh.material.uniforms.uRect.value.set(nameSpot.x, nameSpot.y - sink, nameSpot.z, nameSpot.w - sink);
             camera.position.set(Math.sin(tt * 0.17) * 0.03, 0.43, view.dist);
             camera.lookAt(0, 0.43, 0);
 
             // gesture timeline: hands rise, open, then sweep with the pen
-            const raise = 1 - Math.cos(clamp((t - 0.15) / 0.7) * Math.PI / 2);   // accelerates into the open, no pause
-            const open = ease(clamp((t - 0.85) / 1.0));
+            const raise = game.close > 0 ? 1 : 1 - Math.cos(clamp((t - 0.15) / 0.7) * Math.PI / 2);   // accelerates into the open, no pause
+            const open = ease(clamp((t - 0.85) / 1.0)) * (1 - game.close);
             const draw = c => clamp((t - T0 - curves[c].delay) / 0.9);
             const penU = [0, 1, 2].map(c => curves[c].from + (1 - curves[c].from) * draw(c));
             const active = penU.findIndex((u, c) => draw(c) > 0 && draw(c) < 1);
             const breath = Math.sin(tt * 1.1);
             torso.scale.set(1 + breath * 0.006, 1 + breath * 0.004, 0.62 + breath * 0.004);
             const gazeX = Math.sin(tt * 0.4) * 0.08 + (draw(0) > 0 && draw(2) < 1 ? (Math.min(1, (t - T0) / 2.2) - 0.5) * 0.35 * Math.sin(Math.PI * clamp((t - T0) / 2.2)) : 0);
-            head.rotation.set(0.16 * open + (1 - open) * raise * 0.2, gazeX, -gazeX * 0.08);
+            head.rotation.set(0.16 * open + (1 - open) * raise * 0.2, lerp(gazeX, game.gaze, game.k), lerp(-gazeX * 0.08, game.tilt, game.k));
 
             arms.forEach((a, k) => {
                 const A = pose(a.s, 'rest'), B = pose(a.s, 'closed'), Cp = pose(a.s, 'open');
@@ -3015,7 +3161,7 @@
                 p.T.y += breath * 0.003;
                 solveArm(a, p.T, p.fd, p.pn);
                 setHand(a, p.curl, p.spread, p.th, tt);
-                const rv = clamp((open - 0.15) / 0.6) * (1 - mix);
+                const rv = clamp((open - 0.15) / 0.6) * (1 - away) * (1 + game.flare * 0.45);
                 const pulse = 1 + Math.sin(tt * 3.3 + a.s) * 0.03;
                 a.ringA.scale.setScalar(Math.max(0.001, rv * pulse));
                 a.ringB.scale.setScalar(Math.max(0.001, rv * (0.9 + 0.1 * open)));
@@ -3079,7 +3225,7 @@
 
             // sparks off both palms
             const kp = sparkPts.geometry.attributes.position, ks = sparkPts.geometry.attributes.size, ka = sparkPts.geometry.attributes.alpha;
-            if (live && open > 0.2 && mix < 1) {
+            if (live && open > 0.2 && away < 1) {
                 for (let n = 0; n < 4; n++) {
                     const s = sparks.find(x => x.life <= 0); if (!s) break;
                     s.p.copy(emits[n % 2]).add(tmpV.set((Math.random() - 0.5) * 0.05, (Math.random() - 0.5) * 0.05, 0));
@@ -3090,7 +3236,7 @@
             }
             sparks.forEach((s, i) => {
                 if (live && s.life > 0) { s.p.add(s.v); s.v.multiplyScalar(0.97); s.v.y += 0.00004; s.life -= 0.02; }
-                kp.setXYZ(i, s.p.x, s.p.y, s.p.z); ks.setX(i, 4 * Math.max(0, s.life) + 1); ka.setX(i, Math.max(0, s.life) * (1 - mix));
+                kp.setXYZ(i, s.p.x, s.p.y, s.p.z); ks.setX(i, 4 * Math.max(0, s.life) + 1); ka.setX(i, Math.max(0, s.life) * (1 - away));
             });
             kp.needsUpdate = ks.needsUpdate = ka.needsUpdate = true;
 
@@ -3109,11 +3255,389 @@
                 l.el.style.opacity = (live ? l.show(t) : 1) * (1 - mix * 2);
             });
 
+            drawGame(tt, live);
             if (!live || skyTick++ % 4 === 0) paintSky();
             composer.render();
         }
 
-        const stageBottom = () => Math.min(H, W <= 820 ? view.cy * H * 2 : view.cy * H + H * 0.32);
+        /* ---------- Beat the Robot ---------- */
+        // MARKET-START (plain maths, no page access)
+        // Every station has its own hidden response to the gap with its rival: some bend early, some late, some twice.
+        // Prices are in cents. An illustrative toy, not a real market.
+        const LOW = 160, HIGH = 190, COST = 158, ROUND = 30, HEAD_START = 4, REACT = 1.6;
+        function makeMarket(rnd) {
+            const sig = x => 1 / (1 + Math.exp(-x)), between = (a, b) => a + rnd() * (b - a);
+            const order = [0, 1, 2, 3, 4].map(i => [rnd(), i]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+            const sites = order.map(k => k < 2                       // two stations hold on for longer, three bend sooner, never in the same place
+                ? { size: between(0.8, 1.35), w: between(0.12, 0.3), c1: between(1, 5), s1: between(0.4, 1.5), c2: between(10, 16), s2: between(0.5, 2) }
+                : { size: between(0.7, 1.25), w: between(0.5, 0.85), c1: between(-5, 2.5), s1: between(0.35, 1.4), c2: between(5, 12), s2: between(0.6, 2.6) });
+            const share = (i, p, r) => { const s = sites[i], g = p - r; return 0.06 + 0.88 * (s.w * sig((s.c1 - g) / s.s1) + (1 - s.w) * sig((s.c2 - g) / s.s2)); };
+            const litres = (i, p, r) => 32000 * sites[i].size * Math.exp(-0.012 * (p - 175)) * share(i, p, r);      // per second
+            const profit = (i, p, r) => litres(i, p, r) * (p - COST) / 100;
+            const total = (f, ps, rs) => ps.reduce((a, p, i) => a + f(i, p, rs[i]), 0);
+            const bestBy = (i, f) => { let b = LOW, bv = -1; for (let p = LOW; p <= HIGH; p++) { const v = f(p); if (v > bv) { bv = v; b = p; } } return b; };
+            // the rival's moves are fixed before the round, so player and robot face exactly the same market
+            const rival0 = sites.map(() => Math.round(between(169, 176))), moves = [];
+            let cur = rival0.slice();
+            for (let t = 3.2; t < ROUND - 3; t += between(2.6, 3.6)) {
+                const i = Math.floor(rnd() * 5), up = cur[i] < 168 || (cur[i] < 180 && rnd() < 0.28);
+                const to = Math.min(180, Math.max(166, cur[i] + Math.round(up ? between(3, 6) : -between(3, 7))));
+                moves.push({ t, i, to }); cur = cur.slice(); cur[i] = to;
+            }
+            const states = [rival0]; moves.forEach(m => { const n = states[states.length - 1].slice(); n[m.i] = m.to; states.push(n); });
+            const maxMargin = rs => rs.map((r, i) => bestBy(i, p => profit(i, p, r)));
+            const floor = 0.74 * Math.min(...states.map(rs => total(profit, maxMargin(rs), rs)));
+            function solve(goal, rs) {
+                if (goal === 'margin') return maxMargin(rs);
+                // most litres while the whole network stays above the profit line: one trade-off weight for all five sites
+                let lo = 0, hi = 200, out = maxMargin(rs);
+                for (let n = 0; n < 30; n++) {
+                    const w = (lo + hi) / 2, ps = rs.map((r, i) => bestBy(i, p => litres(i, p, r) + w * profit(i, p, r)));
+                    if (total(profit, ps, rs) >= floor * 1.03) { out = ps; hi = w; } else lo = w;
+                }
+                return out;
+            }
+            const rate = (goal, ps, rs) => goal === 'margin' ? total(profit, ps, rs) : total(profit, ps, rs) >= floor ? total(litres, ps, rs) : 0;
+            return { size: i => sites[i].size, share, litres, profit, total, rival0, moves, floor, solve, rate };
+        }
+        // MARKET-END
+
+        const G = {
+            box: document.getElementById('game'), dare: document.getElementById('dare'),
+            sites: ['Harbour', 'Highway', 'Old Town', 'Airport', 'Riverside'].map(name => ({ name })),
+        };
+        ['goal', 'time', 'quit', 'say', 'intro', 'race', 'end', 'again', 'swap', 'real', 'note', 'floor'].forEach(k => { G[k] = G.box.querySelector('.g-' + k); });
+        G.you = G.box.querySelector('.you'); G.bot = G.box.querySelector('.robot');
+        Object.assign(game, { close: 0, gaze: 0, tilt: 0, flare: 0, t: 0, at: 0, goal: 'margin', plays: 0, last: 0 });
+
+        const gap = () => W <= 820 ? 0.155 : 0.215;
+        const railX = i => (i - 2) * gap();
+        const railY = p => 0.17 + (p - LOW) / (HIGH - LOW) * 0.44;
+        const RZ = 0.34, ROAD = 0.1;
+        const toPx = v => { v.project(camera); return [(v.x * 0.5 + 0.5) * W, (-v.y * 0.5 + 0.5) * H]; };
+        const pxAt = (x, y, z = RZ) => toPx(proj.set(x, y, z));
+
+        // orbs: customers driving in, then three price lines (you, your rival, the best answer)
+        const CARS = small ? 34 : 54, LINE = small ? 100 : 170;
+        const cars = [];
+        for (let i = 0; i < 5; i++) for (let j = 0; j < CARS; j++) cars.push({ i, j, f: Math.random(), v: 0.5 + Math.random() * 0.35, side: 1, to: 1, jx: Math.random() - 0.5, r: Math.random(), x: 0, y: 0 });
+        game.pts = makePoints(cars.length + LINE * 3);
+        game.pts.visible = false; game.pts.renderOrder = 6; game.pts.material.depthTest = false;
+        const rails = new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(30), 3)), new THREE.LineBasicMaterial({ transparent: true, opacity: 0 }));
+        rails.visible = false; rails.frustumCulled = false; scene.add(rails);
+        const knobTex = (() => {
+            const c = document.createElement('canvas'); c.width = c.height = 128;
+            const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+            r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.24, 'rgba(255,255,255,1)'); r.addColorStop(0.28, 'rgba(255,255,255,0.5)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+            g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c);
+        })();
+        const knobs = G.sites.map(() => { const s = sprite(); s.material.map = knobTex; s.visible = false; s.renderOrder = 8; s.material.depthTest = false; return s; });
+        const ringTex = (() => {
+            const c = document.createElement('canvas'); c.width = c.height = 128;
+            const g = c.getContext('2d'); g.strokeStyle = '#fff'; g.lineWidth = 11; g.beginPath(); g.arc(64, 64, 50, 0, 7); g.stroke();
+            return new THREE.CanvasTexture(c);
+        })();
+        const rings = G.sites.map(() => { const s = sprite(); s.material.map = ringTex; s.visible = false; s.renderOrder = 7; s.material.depthTest = false; return s; });
+        game.sprites = [...knobs, ...rings];
+
+        G.sites.forEach((s, i) => {
+            const el = document.createElement('div');
+            el.className = 'g-site'; el.tabIndex = 0;
+            Object.entries({ role: 'slider', 'aria-orientation': 'vertical', 'aria-label': s.name + ' price', 'aria-valuemin': 1.6, 'aria-valuemax': 1.9 }).forEach(([k, v]) => el.setAttribute(k, v));
+            el.innerHTML = `<span class="g-price"></span><span class="g-rival"></span><span class="g-pop"></span><span class="g-foot"><b> <em> yours</em></b>${s.name}</span>`;
+            G.box.querySelector('.g-sites').appendChild(el);
+            Object.assign(s, { el, price: el.children[0], rival: el.children[1], pop: el.children[2], share: el.children[3].firstChild, p: 175, r: 175, y: 175, ry: 175, by: 175, sh: 0.5 });
+            const priceAt = cy => {
+                const top = hero.getBoundingClientRect().top, a = pxAt(railX(i), railY(LOW))[1], b = pxAt(railX(i), railY(HIGH))[1];
+                return LOW + (cy - top - a) / (b - a) * (HIGH - LOW);
+            };
+            let grab = null;
+            el.addEventListener('pointerdown', e => {
+                if (game.phase !== 'play' || e.button) return;
+                e.preventDefault(); el.focus({ preventScroll: true }); el.setPointerCapture(e.pointerId);
+                const p = priceAt(e.clientY);
+                grab = Math.abs(p - s.p) < 3 ? s.p - p : 0;         // near the orb: hold it where it was touched
+                setPrice(i, p + grab);
+            });
+            el.addEventListener('pointermove', e => { if (grab !== null) setPrice(i, priceAt(e.clientY) + grab); });
+            ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => el.addEventListener(n, () => { grab = null; }));
+            el.addEventListener('keydown', e => {
+                const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 5, PageDown: -5 }[e.key];
+                if (!d || game.phase !== 'play') return;
+                e.preventDefault(); setPrice(i, s.p + d);
+            });
+        });
+
+        const fmtPrice = p => (p / 100).toFixed(2);
+        const short = v => v >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : Math.round(v / 1e3) + 'K';
+        const fmtScore = v => game.goal === 'margin' ? '$' + short(v) : short(v) + ' L';
+        const prices = () => G.sites.map(s => s.p), rivals = () => G.sites.map(s => s.r);
+
+        let sayLock = 0;
+        function say(text, hold = 0) {
+            if (G.say.textContent === text || (!hold && game.t < sayLock)) return;
+            sayLock = game.t + (hold || 1.8);
+            G.say.textContent = text;
+            G.say.classList.remove('pop'); void G.say.offsetWidth; G.say.classList.add('pop');
+        }
+        function popAt(s, text) { s.pop.textContent = text; s.pop.style.translate = `-50% ${s.py - 48}px`; s.pop.classList.remove('go'); void s.pop.offsetWidth; s.pop.classList.add('go'); }
+
+        function shareChanged(i) {
+            const s = G.sites[i], was = s.sh;
+            s.sh = game.m.share(i, s.p, s.r);
+            s.share.firstChild.data = Math.round(s.sh * 100) + '%';
+            s.el.classList.toggle('lost', s.sh < 0.3);
+            // drivers already on their way change their minds, so a loss is seen crossing the road
+            cars.forEach(c => { if (c.i === i) c.to = c.r < s.sh ? -1 : 1; });
+            s.peak = Math.max(s.sh, s.peak || 0);
+            if (game.phase === 'play' && s.peak - s.sh > 0.24) { s.peak = s.sh; popAt(s, 'Customers crossing'); if (was - s.sh > 0.15) say('There go your customers.'); }
+            else if (s.sh > was) s.peak = s.sh;
+        }
+        function setPrice(i, p) {
+            const s = G.sites[i]; p = Math.round(clamp(p, LOW, HIGH));
+            if (p === s.p) return;
+            s.p = p; game.look = i; paintSite(i); shareChanged(i);
+        }
+        function paintSite(i) {
+            const s = G.sites[i];
+            s.price.textContent = fmtPrice(s.p);
+            s.rival.textContent = fmtPrice(game.phase === 'reveal' || game.phase === 'end' ? s.best : s.r);
+            s.el.setAttribute('aria-valuenow', s.p / 100);
+            s.el.setAttribute('aria-valuetext', `${fmtPrice(s.p)}, rival ${fmtPrice(s.r)}`);
+        }
+
+        function resetRound() {
+            const m = game.m = makeMarket(Math.random), start = game.goal === 'margin' ? 164 : 184;   // both begin badly priced
+            Object.assign(game, { at: 0, next: 0, you: 0, robot: 0, close: 0, flare: 0, look: 2, bot: m.rival0.map(() => start), botAt: HEAD_START, warned: false, ahead: false, under: 0 });
+            game.scale = 0;
+            G.sites.forEach((s, i) => { s.p = start; s.r = m.rival0[i]; s.peak = 0; s.rival.classList.remove('best'); shareChanged(i); paintSite(i); });
+        }
+        function setPhase(p) {
+            game.phase = p; game.t = 0; sayLock = 0;
+            G.intro.hidden = p !== 'pick'; G.race.hidden = p === 'pick' || p === 'off'; G.end.hidden = p !== 'end';
+            G.box.dataset.phase = p;
+            G.floor.hidden = game.goal !== 'volume' || p === 'end' || p === 'reveal';
+            G.time.classList.remove('hot');
+            G.sites.forEach(s => s.el.setAttribute('aria-disabled', p !== 'play'));
+        }
+        function openGame() {
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            armed = true; t0 = Math.min(t0, performance.now() - 6000);
+            resetRound(); setPhase('pick');
+            G.goal.textContent = 'Beat the Robot'; G.time.textContent = '';
+            hero.classList.add('playing'); G.box.hidden = false; G.dare.classList.remove('on');
+            layout();
+            say("Margin or volume? Pick one. I'll beat you at either.");
+            play(); G.intro.querySelector('button').focus({ preventScroll: true });
+        }
+        function startRound(goal) {
+            game.goal = goal; resetRound(); setPhase('play'); game.plays++;
+            G.goal.textContent = goal === 'margin' ? 'Goal: make the most money' : 'Goal: sell the most, stay in profit';
+            say(goal === 'margin' ? "You're too cheap everywhere. I'll give you a head start." : "You're too expensive everywhere. I'll give you a head start.", 3);
+            G.sites[0].el.focus({ preventScroll: true });
+        }
+        function closeGame() {
+            setPhase('off'); game.close = 0;
+            hero.classList.remove('playing'); G.box.hidden = true;
+            layout(); t0 = performance.now() - 300;                 // the robot goes back to conjuring the chart
+            if (reduce) { game.k = 0; still(); }
+            game.refocus = true;
+        }
+        function finish() {
+            const rs = rivals(), best = game.m.solve(game.goal, rs);
+            G.sites.forEach((s, i) => {
+                s.best = best[i]; s.by = s.y;
+                const f = p => game.goal === 'margin' ? game.m.profit(i, p, s.r) : game.m.litres(i, p, s.r);
+                s.curve = Array.from({ length: CARS }, (_, j) => f(LOW + (HIGH - LOW) * j / (CARS - 1)));
+                const mx = Math.max(...s.curve); s.curve = s.curve.map(v => v / mx);
+            });
+            cars.forEach(c => { c.fx = c.x; c.fy = c.y; });
+            setPhase('reveal'); G.time.textContent = '0';
+            say('Time. Let me check your work.', 9);
+        }
+        function verdict() {
+            const d = game.robot - game.you, r = game.you / game.robot, amt = game.goal === 'margin' ? fmtScore(Math.abs(d)) : short(Math.abs(d)) + ' litres';
+            const win = d <= 0;
+            setPhase('end');
+            say(win ? `You beat me by ${amt}. We should talk.`
+                : r > 0.95 ? `${amt} short. Annoyingly good.`
+                : r > 0.7 ? (game.goal === 'margin' ? `You left ${amt} on the table. I do this for a living.` : `You sold ${amt} less than me. I do this for a living.`)
+                : `${amt} behind me. Your rival sends their thanks.`, 9);
+            let top = 0; const key = 'beat-robot-' + game.goal, pct = Math.floor(r * 100);
+            try { top = +localStorage.getItem(key) || 0; if (pct > top) localStorage.setItem(key, pct); } catch (e) {}
+            G.goal.textContent = `${pct}% of my score`;
+            G.time.textContent = '';
+            G.swap.textContent = game.goal === 'margin' ? 'Try volume' : 'Try margin';
+            G.real.textContent = win ? "Let's talk" : 'See how I do it for real';
+            G.real.dataset.to = win ? 'contact' : 'case';
+            G.note.textContent = `Red line: the best prices at the end. Every station reacts differently.${top ? ` Your best so far: ${Math.max(top, pct)}%.` : ''} Illustrative market.`;
+            G.again.focus({ preventScroll: true });
+        }
+
+        function stepGame(now) {
+            const dt = Math.min(0.1, Math.max(0, (now - game.last) / 1000)); game.last = now;
+            const on = game.phase !== 'off';
+            game.k = clamp(game.k + (on ? dt : -dt) / (reduce ? 0.01 : 0.7));
+            if (!on) return;
+            game.t += dt;
+            game.flare = Math.max(0, game.flare - dt * 1.6);
+            game.gaze += (((game.look ?? 2) - 2) * 0.17 - game.gaze) * Math.min(1, dt * 6);
+            if (game.phase === 'pick') game.look = 2 + Math.sin(game.t * 0.9) * 2;
+            game.tilt += ((game.phase === 'end' && game.robot > game.you ? 0.13 : 0) - game.tilt) * Math.min(1, dt * 4);
+            if (game.phase === 'play') {
+                const m = game.m; game.at += dt;
+                while (game.next < m.moves.length && m.moves[game.next].t <= game.at) {
+                    const mv = m.moves[game.next++], s = G.sites[mv.i], cut = mv.to < s.r;
+                    s.r = mv.to; s.hit = 1; game.look = mv.i;
+                    game.botAt = Math.max(HEAD_START, mv.t + REACT);
+                    paintSite(mv.i); shareChanged(mv.i);
+                    if (!s.pop.classList.contains('go') || s.pop.textContent !== 'Customers crossing') popAt(s, cut ? 'Rival cut' : 'Rival raised');
+                    say(cut ? `Rival cut at ${s.name}. Match it, or hold?` : `Rival raised at ${s.name}. Go on, take it.`);
+                }
+                if (game.at >= game.botAt) {
+                    if (game.botAt === HEAD_START) say('Right. My turn.', 2);
+                    game.bot = m.solve(game.goal, rivals()); game.botAt = Infinity; game.flare = 1;
+                }
+                game.you += m.rate(game.goal, prices(), rivals()) * dt;
+                game.robot += m.rate(game.goal, game.bot, rivals()) * dt;
+                const left = Math.max(0, ROUND - game.at);
+                G.time.textContent = Math.ceil(left);
+                if (left < 10 && !game.warned) { game.warned = true; G.time.classList.add('hot'); say('Ten seconds. Still confident?', 2); }
+                if (game.at > 12 && !game.ahead && game.you > game.robot) { game.ahead = true; say("You're ahead. Enjoy it while it lasts."); }
+                if (game.goal === 'volume') {
+                    const cushion = m.total(m.profit, prices(), rivals()) / m.floor, under = cushion < 1;
+                    G.floor.classList.toggle('under', under);
+                    G.floor.querySelector('i').style.transform = `scaleX(${clamp(cushion / 2).toFixed(3)})`;
+                    G.floor.querySelector('b').textContent = under ? 'Too low' : 'OK';
+                    if (under && !game.under) say("Below the profit line, sales don't count.", 2);
+                    game.under = under;
+                }
+                paintRace();
+                if (left <= 0) finish();
+            } else if (game.phase === 'reveal') {
+                const t = game.t;
+                game.close = reduce ? 0 : t < 0.7 ? easeIO(clamp(t / 0.6)) : 1 - ease(clamp((t - 0.8) / 0.7));
+                if (t > 0.8 && t - dt <= 0.8) game.flare = 1.6;
+                if (t > 1.5 && !G.sites[0].rival.classList.contains('best')) G.sites.forEach((s, i) => { s.rival.classList.add('best'); paintSite(i); });
+                if (t > 2.9) { game.close = 0; verdict(); }
+            }
+        }
+        function paintRace() {
+            // the track grows with the round, so the two bars stay easy to compare
+            const full = Math.max(game.you, game.robot, 1) / Math.max(0.08, Math.min(1, game.at / ROUND));
+            [[G.you, game.you], [G.bot, game.robot]].forEach(([el, v]) => {
+                el.querySelector('i').style.transform = `scaleX(${(v / full).toFixed(4)})`;
+                el.querySelector('b').textContent = fmtScore(v);
+            });
+        }
+
+        const nameEnd = () => (1 - nameSpot.y) / 2 * H - 12;           // bottom edge of the painted name
+        const lineY = (key, u) => { const i = Math.min(3, Math.floor(u)), f = u - i; return railY(lerp(G.sites[i][key], G.sites[i + 1][key], f * f * (3 - 2 * f))); };
+        function drawGame(tt, live) {
+            const vis = game.k, on = vis > 0.01, now = performance.now() / 1000;
+            game.pts.visible = rails.visible = on; game.sprites.forEach(s => { s.visible = on; });
+            // the dare sits beside the robot's head once the chart is drawn
+            const ready = started && game.phase === 'off' && (armed || !live) && scrollY < H * 0.35 && (!live || performance.now() - t0 > 4300);
+            G.dare.classList.toggle('on', ready);
+            if (ready && game.refocus) { game.refocus = false; if (document.activeElement === document.body) G.dare.focus({ preventScroll: true }); }
+            if (game.phase === 'off') {
+                const [x, y] = pxAt(0.115, 0.735, 0);
+                G.dare.style.translate = `${Math.min(x, W - G.dare.offsetWidth - 10).toFixed(1)}px ${Math.max(y - 60, nameEnd() + 6).toFixed(1)}px`;
+            }
+            if (!on) return;
+            const dt = Math.min(0.1, now - (game.drawn || now)); game.drawn = now;
+            const chase = 1 - Math.exp(-dt * 14), reveal = game.phase === 'reveal' || game.phase === 'end';
+            const rt = game.phase === 'end' ? 9 : reveal ? (reduce ? 9 : game.t) : 0;
+            const gather = reveal ? easeIO(clamp(rt / 0.7)) : 0, bloomOut = reveal ? ease(clamp((rt - 0.85) / 1.1)) : 0;
+
+            const pos = game.pts.geometry.attributes.position, size = game.pts.geometry.attributes.size, alpha = game.pts.geometry.attributes.alpha, col = game.pts.geometry.attributes.color;
+            const put = (n, x, y, z, s, a, c) => { pos.setXYZ(n, x, y, z); size.setX(n, s); alpha.setX(n, a * vis); c.toArray(col.array, n * 3); };
+            const rp = rails.geometry.attributes.position;
+            G.sites.forEach((s, i) => {
+                s.y += (s.p - s.y) * chase; s.ry += (s.r - s.ry) * (1 - Math.exp(-dt * 9)); s.hit = Math.max(0, (s.hit || 0) - dt * 1.5);
+                const x = railX(i);
+                rp.setXYZ(i * 2, x, railY(LOW), RZ); rp.setXYZ(i * 2 + 1, x, railY(HIGH), RZ);
+                knobs[i].position.set(x, railY(s.y), RZ); const f = game.goal === 'margin' ? game.m.profit : game.m.litres, now1 = f(i, s.p, s.r);      // the better a station does, the bigger it glows
+                s.glow = lerp(s.glow ?? 0.5, clamp(now1 / (game.goal === 'margin' ? 4200 : 34000)), chase * 0.5);
+                knobs[i].scale.setScalar(0.065 + 0.075 * s.glow);
+                knobs[i].material.color.copy(theme.ember); knobs[i].material.opacity = vis;
+                rings[i].position.set(x, railY(s.ry), RZ); rings[i].scale.setScalar(0.042 * (1 + s.hit * 0.8));
+                rings[i].material.color.copy(theme.ink); rings[i].material.opacity = vis * (1 - gather * 0.7);
+            });
+            rp.needsUpdate = true; rails.material.color.copy(theme.ink); rails.material.opacity = 0.3 * vis;
+
+            const hub = tmpV.set(0, 0.42, 0.3);
+            cars.forEach((c, n) => {
+                const s = G.sites[c.i], x0 = railX(c.i);
+                if (!reveal) {
+                    c.f += dt * c.v * (reduce ? 0 : 1);
+                    if (c.f >= 1) { c.f = 0; c.r = Math.random(); c.to = c.side = c.r < s.sh ? -1 : 1; }
+                    c.side += (c.to - c.side) * (1 - Math.exp(-dt * 5));
+                    const yh = railY(lerp(s.ry, s.y, (1 - c.side) / 2)), e = c.f;
+                    c.x = x0 + c.side * 0.034 * Math.sin(Math.PI * Math.min(1, e * 1.02)) + c.jx * 0.016 * (1 - e);
+                    c.y = lerp(ROAD, yh, e);
+                    const mine = c.side < 0;
+                    const shown = c.j < CARS * game.m.size(c.i) / 1.35;          // busier stations get more traffic
+                    put(n, c.x, c.y, RZ, 8.5, shown ? Math.min(1, e * 6, (1 - e) * 5) * (mine ? 0.95 : 0.6) : 0, mine ? theme.ember : theme.ink);
+                } else {
+                    // everything is pulled into the palms, then opens out as each station's hidden curve
+                    const p = LOW + (HIGH - LOW) * c.j / (CARS - 1), tx = x0 + 0.012 + gap() * 0.42 * s.curve[c.j], ty = railY(p);
+                    const a = (1 - gather) * 3 + c.r * 6.28, r = 0.05 * Math.sin(Math.PI * Math.max(gather * (1 - bloomOut), 0));
+                    const gx = lerp(c.fx ?? tx, hub.x, gather) + Math.cos(a) * r, gy = lerp(c.fy ?? ty, hub.y, gather) + Math.sin(a) * r;
+                    put(n, lerp(gx, tx, bloomOut), lerp(gy, ty, bloomOut), RZ, 7, 0.9, theme.ink);
+                }
+            });
+            const base = cars.length;
+            for (let j = 0; j < LINE; j++) {
+                const u = j / (LINE - 1) * 4, x = (u - 2) * gap(), tw = 1 + 0.25 * Math.sin(tt * 2 + j * 1.7), big = j % 9 === 0 ? 1.5 : 1;
+                put(base + j, x, lineY('y', u), RZ, 7.5 * tw * big, 0.9, theme.ember);
+                put(base + LINE + j, x, lineY('ry', u), RZ, 6 * big, 0.6 * (1 - gather * 0.75), theme.ink);
+                const b = reveal ? ease(clamp((rt - 1.1 - Math.abs(u - 2) * 0.18) / 0.8)) : 0;
+                put(base + LINE * 2 + j, lerp(hub.x, x, b), reveal ? lerp(hub.y, lineY('best', u), b) + Math.sin(b * Math.PI) * 0.05 : 0, RZ, 9 * tw * big, b > 0 ? 1 : 0, theme.accent);
+            }
+            pos.needsUpdate = size.needsUpdate = alpha.needsUpdate = col.needsUpdate = true;
+
+            // keep the touch areas and labels on top of the drawing
+            G.sites.forEach((s, i) => {
+                const [x, top] = pxAt(railX(i), railY(HIGH)), bot = pxAt(railX(i), ROAD)[1], wide = pxAt(railX(0) + gap(), 0.4)[0] - pxAt(railX(0), 0.4)[0];
+                const oy = top - 26;
+                s.el.style.width = wide.toFixed(1) + 'px'; s.el.style.height = (bot - oy).toFixed(1) + 'px';
+                s.el.style.transform = `translate(${(x - wide / 2).toFixed(1)}px, ${oy.toFixed(1)}px)`;
+                s.py = pxAt(railX(i), railY(s.y))[1] - oy;
+                const ry = pxAt(railX(i), railY(reveal && s.rival.classList.contains('best') ? s.best : s.ry))[1] - oy;
+                if (W <= 820) {                                     // narrow screens: labels sit above and below the orbs
+                    const up = s.py <= ry;
+                    s.price.style.transform = `translate(-50%, calc(${s.py.toFixed(1)}px + ${up ? '-100% - 13px' : '13px'}))`;
+                    s.rival.style.transform = `translate(-50%, calc(${ry.toFixed(1)}px + ${up ? '11px' : '-100% - 11px'}))`;
+                    return;
+                }
+                s.price.style.transform = `translate(calc(-100% - 15px), calc(${s.py.toFixed(1)}px - 50%))`;
+                s.rival.style.transform = `translate(15px, calc(${ry.toFixed(1)}px - 50%))`;
+            });
+            const [hx, hy] = pxAt(0.115, 0.735, 0);
+            if (W <= 820) G.say.style.translate = `${((W - G.say.offsetWidth) / 2).toFixed(1)}px ${(hy - G.say.offsetHeight - (H < 740 ? 20 : 34)).toFixed(1)}px`;
+            else G.say.style.translate = `${hx.toFixed(1)}px ${(hy - G.say.offsetHeight / 2 - 24).toFixed(1)}px`;
+        }
+
+        G.dare.addEventListener('click', openGame);
+        G.quit.addEventListener('click', closeGame);
+        G.box.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeGame();
+            if (e.key !== 'Tab') return;                            // Tab cycles inside the game, Escape leaves it
+            const all = [...G.box.querySelectorAll('button, [tabindex]')].filter(x => x.offsetParent), i = all.indexOf(document.activeElement);
+            e.preventDefault(); all[(i + (e.shiftKey ? -1 : 1) + all.length) % all.length].focus({ preventScroll: true });
+        });
+        G.intro.querySelectorAll('[data-goal]').forEach(b => b.addEventListener('click', () => startRound(b.dataset.goal)));
+        G.again.addEventListener('click', () => startRound(game.goal));
+        G.swap.addEventListener('click', () => startRound(game.goal === 'margin' ? 'volume' : 'margin'));
+        G.real.addEventListener('click', () => {
+            const to = G.real.dataset.to; closeGame();
+            if (to === 'contact') document.getElementById('contact').scrollIntoView();
+            else document.querySelector('[data-case="case-optiml"]').click();
+        });
+
+
+        const stageBottom = () => game.phase !== 'off' ? H : Math.min(H, W <= 820 ? view.cy * H * 2 : view.cy * H + H * 0.32);
         // on phones the stage starts below the fold: hold the intro until the chart scrolls into view
         let armed = false;
         const stageInView = () => scrollY + innerHeight > view.cy * H + 40;
@@ -3133,9 +3657,10 @@
         function loop(now) {
             keepFluid(now);
             if (!armed) { if (stageInView()) armed = true; else t0 = now; }
-            frame(now, true); raf = visible && !document.hidden && !reduce ? requestAnimationFrame(loop) : 0; }
+            frame(now, !reduce); raf = visible && !document.hidden && moving() ? requestAnimationFrame(loop) : 0; }
         let started = false;
-        const play = () => { if (started && !raf && !reduce) raf = requestAnimationFrame(loop); };
+        const moving = () => !reduce || game.phase !== 'off';
+        const play = () => { if (started && !raf && moving()) raf = requestAnimationFrame(loop); };
         const still = () => frame(performance.now(), false);
 
         applyTheme(); layout();
@@ -3154,7 +3679,7 @@
         let rt;
         addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { layout(); if (reduce) still(); }, 120); });
         addEventListener('themechange', () => { applyTheme(); skyTick = 0; if (reduce) still(); });
-        reduceMQ.addEventListener('change', e => { reduce = e.matches; if (reduce) { cancelAnimationFrame(raf); raf = 0; still(); } else play(); });
+        reduceMQ.addEventListener('change', e => { reduce = e.matches; if (!moving()) { cancelAnimationFrame(raf); raf = 0; still(); } else play(); });
         if (document.fonts) document.fonts.ready.then(() => { drawName(); if (reduce) still(); });
         document.getElementById('refit').addEventListener('click', () => {
             t0 = performance.now() - 300; armed = true;   // replay from the hands rising
